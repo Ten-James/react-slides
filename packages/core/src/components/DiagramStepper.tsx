@@ -11,6 +11,7 @@ import type { DiagramStepperContextValue, DiagramStepperProps } from '../types.j
 export function DiagramStepper({
   children,
   steps,
+  animation,
 }: DiagramStepperProps): ReactNode {
   const { stepIndex } = useSlide()
 
@@ -42,6 +43,7 @@ export function DiagramStepper({
       visibleRegions: visible,
       highlightedRegions: highlighted,
       className: currentStep?.className,
+      animation,
     }
   }, [stepIndex, steps])
 

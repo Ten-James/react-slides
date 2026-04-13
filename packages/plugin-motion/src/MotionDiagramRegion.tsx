@@ -5,8 +5,8 @@ import { useDiagramRegion, usePresentation } from '@react-slides/core'
 import { fadeIn } from './presets.js'
 import type { MotionPreset } from './types.js'
 
-export interface MotionDiagramRegionProps extends DiagramRegionProps {
-  /** Animation preset for the region. Defaults to fadeIn. */
+export interface MotionDiagramRegionProps extends Omit<DiagramRegionProps, 'animation'> {
+  /** Framer Motion preset for the region. Defaults to fadeIn. */
   animation?: MotionPreset
 }
 

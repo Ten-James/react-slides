@@ -47,5 +47,6 @@ export type {
   DiagramStepperProps,
   DiagramRegionProps,
   DiagramStepperContextValue,
+  RegionAnimation,
   AnimationConfig,
 } from './types.js'

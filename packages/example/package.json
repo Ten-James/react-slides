@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "react-slides dev",
+    "preview": "react-slides preview",
     "build": "react-slides build",
     "export:pdf": "react-slides export --format pdf",
     "export:html": "react-slides export --format html"

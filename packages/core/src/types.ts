@@ -179,15 +179,23 @@ export interface DiagramStep {
   className?: string
 }
 
+export interface RegionAnimation {
+  hidden: Record<string, string | number>
+  visible: Record<string, string | number>
+  transition?: string
+}
+
 export interface DiagramStepperProps {
   children: ReactNode
   steps: DiagramStep[]
+  animation?: RegionAnimation
 }
 
 export interface DiagramRegionProps {
   id: string
   children: ReactNode
   as?: 'g' | 'div'
+  animation?: RegionAnimation
 }
 
 // ---------- Diagram context ----------
@@ -196,6 +204,7 @@ export interface DiagramStepperContextValue {
   visibleRegions: Set<string>
   highlightedRegions: Set<string>
   className?: string
+  animation?: RegionAnimation
 }
 
 // ---------- Animation (extensibility) ----------

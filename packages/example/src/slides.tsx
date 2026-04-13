@@ -11,7 +11,7 @@ import { PresentationViewer, keyboard, touch } from '@react-slides/viewer'
 import { ThemeProvider, dark } from '@react-slides/themes'
 import { ShikiHighlighter } from '@react-slides/plugin-shiki'
 import { MermaidAdapter } from '@react-slides/plugin-mermaid'
-import { MotionFragment, fadeIn, slideUp, scaleIn } from '@react-slides/plugin-motion'
+import { MotionFragment, fadeIn, slideUp, scaleIn, regionFadeIn } from '@react-slides/plugin-motion'
 
 function SlideCounter() {
   const { slideIndex, totalSlides } = usePresentation()
@@ -37,12 +37,12 @@ export default function DemoPresentation() {
         }}
       >
 
-        <Slide>
+        <Slide notes="Welcome everyone. Introduce the project and its goals.">
           <h1>react-slides</h1>
           <Fragment><p>A React meta-framework for presentations</p></Fragment>
         </Slide>
 
-        <Slide>
+        <Slide notes="Explain fragment auto-inference — render order determines step order.">
           <h2>Fragments</h2>
           <p>Content reveals step-by-step. No step prop needed — order is inferred.</p>
           <Fragment><p>First point appears</p></Fragment>
@@ -50,7 +50,7 @@ export default function DemoPresentation() {
           <Fragment><p>Third point appears</p></Fragment>
         </Slide>
 
-        <Slide>
+        <Slide notes="Show how exit prop makes fragments disappear. Useful for replace-in-place effects.">
           <h2>Explicit Steps &amp; Exit</h2>
           <Fragment step={1} exit={3}><p>Visible on steps 1–2, then disappears</p></Fragment>
           <Fragment step={2} exit={3}><p>Visible on step 2, then disappears</p></Fragment>
@@ -89,6 +89,7 @@ function Counter() {
           <h2>DiagramStepper</h2>
           <p>SVG diagrams with progressive region reveal.</p>
           <DiagramStepper
+            animation={regionFadeIn}
             steps={[
               { show: ['client'] },
               { show: ['api', 'arrow1'] },
@@ -122,6 +123,7 @@ function Counter() {
           <h2>MermaidAdapter</h2>
           <p>Mermaid diagrams with progressive region reveal.</p>
           <DiagramStepper
+            animation={regionFadeIn}
             steps={[
               { show: ['comp'] },
               { show: ['hook', 'edge1'] },

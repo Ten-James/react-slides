@@ -6,3 +6,5 @@ dist/
 coverage/
 .DS_Store
 *.local
+.react-slides-*
+speaker.html

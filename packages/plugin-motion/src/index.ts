@@ -16,6 +16,9 @@ export {
   typewriter,
 } from './presets.js'
 
+// Region presets (CSS transitions for DiagramStepper/MermaidAdapter)
+export { regionFadeIn, regionScaleIn, regionSlideUp } from './region-presets.js'
+
 // Utils
 export { createMotionPreset } from './create-motion-preset.js'
 

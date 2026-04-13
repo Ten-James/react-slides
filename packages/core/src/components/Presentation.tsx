@@ -75,6 +75,14 @@ export function Presentation({
     [],
   )
 
+  // --- Expose global API for external tools (speaker view, PDF export) ---
+  useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).__reactSlides = { next, prev, goTo, setMode, getState: () => state }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return () => { delete (window as any).__reactSlides }
+  })
+
   // --- Fire change callbacks ---
   useEffect(() => {
     const p = prevRef.current

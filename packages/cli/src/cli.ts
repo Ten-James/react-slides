@@ -5,6 +5,7 @@ import { dev } from './commands/dev.js';
 import { build } from './commands/build.js';
 import { exportPresentation } from './commands/export-cmd.js';
 import { init } from './commands/init.js';
+import { preview } from './commands/preview.js';
 
 const cli = cac('react-slides');
 
@@ -44,6 +45,17 @@ cli
       out: options.out,
       width: options.width,
       height: options.height,
+    });
+  });
+
+cli
+  .command('preview [entry]', 'Start presenter mode with speaker view')
+  .option('--port <port>', 'Port number', { default: 3000 })
+  .option('--host', 'Expose to network')
+  .action(async (entry: string | undefined, options: { port: number; host: boolean }) => {
+    await preview(entry, {
+      port: options.port,
+      host: options.host,
     });
   });
 

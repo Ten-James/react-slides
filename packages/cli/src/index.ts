@@ -12,5 +12,8 @@ export type { BuildOptions } from './commands/build.js';
 export { exportPresentation } from './commands/export-cmd.js';
 export type { ExportOptions } from './commands/export-cmd.js';
 
+export { preview } from './commands/preview.js';
+export type { PreviewOptions } from './commands/preview.js';
+
 export { init } from './commands/init.js';
 export type { InitOptions } from './commands/init.js';

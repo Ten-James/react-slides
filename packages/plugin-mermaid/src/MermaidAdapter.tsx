@@ -27,7 +27,7 @@ export function MermaidAdapter({
   className,
 }: MermaidAdapterProps): ReactNode {
   const containerRef = useRef<HTMLDivElement>(null)
-  const { visibleRegions, highlightedRegions } = useDiagramStepperContext()
+  const { visibleRegions, highlightedRegions, animation } = useDiagramStepperContext()
 
   // Render Mermaid SVG on mount and when chart/config changes
   useEffect(() => {
@@ -59,7 +59,7 @@ export function MermaidAdapter({
           const elements = findMermaidElements(container, mermaidId)
           if (elements.length > 0) {
             for (const element of elements) {
-              wrapWithRegionGroup(element, regionId)
+              wrapWithRegionGroup(element, regionId, animation?.hidden)
             }
           } else {
             console.warn(
@@ -81,7 +81,7 @@ export function MermaidAdapter({
     return () => {
       cancelled = true
     }
-  }, [chart, config, regionMap])
+  }, [chart, config, regionMap, animation])
 
   // Update region visibility/highlight attributes when step context changes
   useEffect(() => {
@@ -99,7 +99,17 @@ export function MermaidAdapter({
         'data-region-highlighted',
         String(highlightedRegions.has(regionId)),
       )
-      ;(group as HTMLElement).style.visibility = isVisible ? 'visible' : 'hidden'
+
+      const el = group as SVGGElement
+      if (animation) {
+        const styles = isVisible ? animation.visible : animation.hidden
+        el.style.transition = animation.transition ?? 'all 0.3s ease'
+        for (const [k, v] of Object.entries(styles)) {
+          el.style.setProperty(k === 'opacity' ? 'opacity' : k, String(v))
+        }
+      } else {
+        el.style.visibility = isVisible ? 'visible' : 'hidden'
+      }
     }
   }, [visibleRegions, highlightedRegions])
 

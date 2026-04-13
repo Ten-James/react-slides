@@ -9,6 +9,7 @@
   "scripts": {
     "build": "pnpm -r run build",
     "dev": "pnpm --filter @react-slides/example dev",
+    "preview": "pnpm --filter @react-slides/example preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

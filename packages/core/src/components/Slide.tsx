@@ -111,6 +111,9 @@ export function Slide({
     <SlideContext value={ctxValue}>
       <div data-slide={slideId} data-slide-active={isActive} style={presentation.slideStyle}>
         {inner}
+        {notes && (
+          <div data-slide-notes style={{ display: 'none' }}>{notes}</div>
+        )}
       </div>
     </SlideContext>
   )
