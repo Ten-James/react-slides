@@ -1,5 +1,5 @@
 import { useEffect, useId } from 'react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { useSlide } from '../hooks.js'
 import type { FragmentProps } from '../types.js'
 import { isFragmentVisible } from '../utils.js'
@@ -47,13 +47,18 @@ export function Fragment({
     .filter(Boolean)
     .join(' ') || undefined
 
+  const mergedStyle: CSSProperties = {
+    ...style,
+    visibility: visible ? 'visible' : 'hidden',
+  }
+
   return (
     <Component
       data-fragment-visible={visible}
       data-fragment-step={Array.isArray(step) ? step.join(',') : step}
       data-fragment-state={fragmentState}
       className={classes}
-      style={style}
+      style={mergedStyle}
     >
       {children}
     </Component>

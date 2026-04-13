@@ -4,13 +4,13 @@
  */
 export interface MotionPreset {
   /** Properties applied when the element is hidden / initial state */
-  hidden: Record<string, unknown>
+  hidden: Record<string, string | number>
   /** Properties applied when the element is visible / animate state */
-  visible: Record<string, unknown>
+  visible: Record<string, string | number>
   /** Properties applied on exit (defaults to hidden if omitted) */
-  exit?: Record<string, unknown>
+  exit?: Record<string, string | number>
   /** Framer Motion Transition configuration */
-  transition?: Record<string, unknown>
+  transition?: Record<string, string | number>
 }
 
 /**

@@ -24,6 +24,7 @@ export function Presentation({
   onSlideChange,
   onStepChange,
   startAt,
+  slideStyle,
 }: PresentationProps): ReactNode {
   const [state, dispatch] = useReducer(
     presentationReducer,
@@ -156,13 +157,23 @@ export function Presentation({
       setMode,
       registry,
       updateSlideSteps,
+      slideStyle,
     }),
-    [state.slideIndex, state.stepIndex, state.totalSlides, state.mode, next, prev, goTo, setMode, registry, updateSlideSteps],
+    [state.slideIndex, state.stepIndex, state.totalSlides, state.mode, next, prev, goTo, setMode, registry, updateSlideSteps, slideStyle],
   )
 
   return (
     <PresentationContext value={ctxValue}>
-      {children}
+      <div
+        data-presentation
+        data-slide-index={state.slideIndex}
+        data-step-index={state.stepIndex}
+        data-total-slides={state.totalSlides}
+        data-steps-for-slide={state.stepsForSlide.join(',')}
+        style={{ display: 'contents' }}
+      >
+        {children}
+      </div>
     </PresentationContext>
   )
 }

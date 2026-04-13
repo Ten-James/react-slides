@@ -22,14 +22,13 @@ export interface DevOptions {
 export async function dev(entry?: string, options: DevOptions = {}): Promise<void> {
   const config = await loadConfig();
   const resolvedEntry = resolveEntry(entry ?? config.entry);
-  const viewport = config.viewport ?? { width: 1920, height: 1080 };
 
   // Write a temporary index.html for Vite to use as the entry
   const root = process.cwd();
   const indexHtmlPath = path.resolve(root, 'index.html');
   const hadExistingIndexHtml = fs.existsSync(indexHtmlPath);
   if (!hadExistingIndexHtml) {
-    fs.writeFileSync(indexHtmlPath, generateIndexHtml(), 'utf-8');
+    fs.writeFileSync(indexHtmlPath, generateIndexHtml('.react-slides-entry.jsx'), 'utf-8');
   }
 
   const viteConfig: InlineConfig = {
@@ -42,7 +41,7 @@ export async function dev(entry?: string, options: DevOptions = {}): Promise<voi
     },
     plugins: [
       react(),
-      reactSlidesPlugin({ entry: resolvedEntry, viewport }),
+      reactSlidesPlugin({ entry: resolvedEntry }),
     ],
     // Merge user's vite config overrides
     ...(config.vite as InlineConfig | undefined),

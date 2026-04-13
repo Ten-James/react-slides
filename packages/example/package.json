@@ -10,14 +10,17 @@
     "export:html": "react-slides export --format html"
   },
   "dependencies": {
+    "@react-slides/cli": "workspace:*",
     "@react-slides/core": "workspace:*",
-    "@react-slides/viewer": "workspace:*",
-    "@react-slides/themes": "workspace:*",
-    "@react-slides/plugin-shiki": "workspace:*",
     "@react-slides/plugin-mermaid": "workspace:*",
     "@react-slides/plugin-motion": "workspace:*",
-    "@react-slides/cli": "workspace:*",
+    "@react-slides/plugin-shiki": "workspace:*",
+    "@react-slides/themes": "workspace:*",
+    "@react-slides/viewer": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.59.1"
   }
 }

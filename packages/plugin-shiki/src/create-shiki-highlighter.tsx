@@ -32,7 +32,8 @@ export async function createShikiHighlighter(
     lines,
   }: HighlighterProps) {
     // Ensure the language is loaded — loadLanguage is sync once pre-loaded
-    const tokens = highlighter.codeToTokens(code, { lang: language, theme })
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const tokens = highlighter.codeToTokens(code, { lang: language as any, theme: theme as any })
 
     return (
       <pre data-language={language} style={{ margin: 0 }}>

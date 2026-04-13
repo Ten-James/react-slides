@@ -18,6 +18,7 @@ export function DiagramRegion({
       data-region={id}
       data-region-visible={visible}
       data-region-highlighted={highlighted}
+      style={{ visibility: visible ? 'visible' : 'hidden' }}
     >
       {children}
     </Component>

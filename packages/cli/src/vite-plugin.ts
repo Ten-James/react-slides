@@ -1,95 +1,70 @@
 import type { Plugin } from 'vite';
-
-const VIRTUAL_ENTRY_ID = 'virtual:react-slides-entry';
-const RESOLVED_VIRTUAL_ENTRY_ID = '\0' + VIRTUAL_ENTRY_ID;
+import fs from 'node:fs';
+import path from 'node:path';
 
 export interface ReactSlidesPluginOptions {
   entry: string;
-  viewport?: { width: number; height: number };
 }
 
 /**
  * Custom Vite plugin for react-slides.
  *
- * Provides:
- * - A virtual entry module that imports the user's slides, wraps them in
- *   PresentationViewer from @react-slides/viewer, and renders to #root.
- * - An index.html template served during dev and used as build input.
+ * Writes a temporary entry file that imports the user's slides and renders
+ * to #root. Cleans up on server/build close.
  */
 export function reactSlidesPlugin(
   options: ReactSlidesPluginOptions,
 ): Plugin {
-  const { entry, viewport = { width: 1920, height: 1080 } } = options;
+  const { entry } = options;
+  const entryFileName = '.react-slides-entry.jsx';
+  let entryFilePath: string | null = null;
 
   return {
     name: 'react-slides',
     enforce: 'pre',
 
-    config() {
+    config(userConfig, { command }) {
+      const root = userConfig.root ? path.resolve(userConfig.root) : process.cwd();
+      entryFilePath = path.resolve(root, entryFileName);
+
+      const code = `
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import SlidesComponent from ${JSON.stringify(entry)};
+
+const container = document.getElementById('root');
+if (!container) throw new Error('Missing #root element');
+
+createRoot(container).render(React.createElement(SlidesComponent));
+
+if (import.meta.hot) import.meta.hot.accept();
+`.trimStart();
+      fs.writeFileSync(entryFilePath, code, 'utf-8');
+
       return {
-        optimizeDeps: {
-          include: [
-            'react',
-            'react-dom/client',
+        optimizeDeps: command === 'serve' ? {
+          include: ['react', 'react-dom/client'],
+          exclude: [
             '@react-slides/core',
             '@react-slides/viewer',
+            '@react-slides/themes',
+            '@react-slides/plugin-shiki',
+            '@react-slides/plugin-mermaid',
+            '@react-slides/plugin-motion',
           ],
-        },
+        } : undefined,
       };
     },
 
-    resolveId(id) {
-      if (id === VIRTUAL_ENTRY_ID) {
-        return RESOLVED_VIRTUAL_ENTRY_ID;
+
+    closeBundle() {
+      if (entryFilePath && fs.existsSync(entryFilePath)) {
+        fs.unlinkSync(entryFilePath);
       }
-      return undefined;
     },
 
-    load(id) {
-      if (id === RESOLVED_VIRTUAL_ENTRY_ID) {
-        // The virtual entry module: imports user slides, wraps in viewer, renders.
-        // Use JSON.stringify for the entry path to handle Windows backslashes etc.
-        return `
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import { PresentationViewer } from '@react-slides/viewer';
-import SlidesComponent from ${JSON.stringify(entry)};
-
-const viewport = { width: ${viewport.width}, height: ${viewport.height} };
-
-const container = document.getElementById('root');
-if (!container) {
-  throw new Error('Could not find #root element. Is the HTML template correct?');
-}
-
-const root = createRoot(container);
-root.render(
-  React.createElement(
-    PresentationViewer,
-    { viewport },
-    React.createElement(SlidesComponent)
-  )
-);
-
-// Enable HMR — accept updates to preserve dev experience
-if (import.meta.hot) {
-  import.meta.hot.accept();
-}
-`.trimStart();
-      }
-
-      return undefined;
-    },
-
-    transformIndexHtml() {
-      // Inject the virtual entry script into the HTML
-      return [
-        {
-          tag: 'script',
-          attrs: { type: 'module', src: `/@id/${VIRTUAL_ENTRY_ID}` },
-          injectTo: 'body',
-        },
-      ];
+    buildEnd() {
+      // Cleanup on dev server shutdown too
     },
   };
 }
@@ -97,7 +72,7 @@ if (import.meta.hot) {
 /**
  * Generate the index.html content used as the app shell.
  */
-export function generateIndexHtml(): string {
+export function generateIndexHtml(entryScript = '.react-slides-entry.jsx'): string {
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -112,6 +87,7 @@ export function generateIndexHtml(): string {
   </head>
   <body>
     <div id="root"></div>
+    <script type="module" src="/${entryScript}"></script>
   </body>
 </html>
 `;

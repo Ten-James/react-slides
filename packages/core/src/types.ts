@@ -37,6 +37,8 @@ export interface PresentationContextValue {
   stepIndex: number
   /** @internal — update step count for a slide */
   updateSlideSteps(slideIndex: number, steps: number): void
+  /** Default CSS applied to every slide wrapper */
+  slideStyle?: CSSProperties
 }
 
 export interface SlideContextValue {
@@ -116,6 +118,7 @@ export interface PresentationProps {
   onSlideChange?: (e: NavigationEvent) => void
   onStepChange?: (e: NavigationEvent) => void
   startAt?: { slide: number; step?: number }
+  slideStyle?: CSSProperties
 }
 
 export interface SlideProps {
@@ -138,14 +141,6 @@ export interface FragmentProps {
   style?: CSSProperties
 }
 
-export interface FragmentGroupProps {
-  children: ReactNode
-  step?: number
-  as?: ElementType
-  className?: string
-  activeClassName?: string
-  style?: CSSProperties
-}
 
 // ---------- Code primitives ----------
 

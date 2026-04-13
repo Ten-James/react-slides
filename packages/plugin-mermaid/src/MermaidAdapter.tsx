@@ -4,7 +4,7 @@ import { DiagramStepperContext, type DiagramStepperContextValue } from '@react-s
 import mermaid from 'mermaid'
 
 import type { MermaidAdapterProps } from './types.js'
-import { findMermaidElement, wrapWithRegionGroup } from './utils.js'
+import { findMermaidElements, wrapWithRegionGroup } from './utils.js'
 
 let idCounter = 0
 
@@ -31,7 +31,7 @@ export function MermaidAdapter({
 
   // Render Mermaid SVG on mount and when chart/config changes
   useEffect(() => {
-    const container = containerRef.current
+    const container = containerRef.current!
     if (!container) return
 
     let cancelled = false
@@ -56,9 +56,11 @@ export function MermaidAdapter({
 
         // Walk SVG and wrap matched elements with region groups
         for (const [mermaidId, regionId] of Object.entries(regionMap)) {
-          const element = findMermaidElement(container, mermaidId)
-          if (element) {
-            wrapWithRegionGroup(element, regionId)
+          const elements = findMermaidElements(container, mermaidId)
+          if (elements.length > 0) {
+            for (const element of elements) {
+              wrapWithRegionGroup(element, regionId)
+            }
           } else {
             console.warn(
               `[MermaidAdapter] Could not find Mermaid element for ID "${mermaidId}" (region "${regionId}")`,
@@ -91,14 +93,13 @@ export function MermaidAdapter({
       const regionId = group.getAttribute('data-region')
       if (!regionId) continue
 
-      group.setAttribute(
-        'data-region-visible',
-        String(visibleRegions.has(regionId)),
-      )
+      const isVisible = visibleRegions.has(regionId)
+      group.setAttribute('data-region-visible', String(isVisible))
       group.setAttribute(
         'data-region-highlighted',
         String(highlightedRegions.has(regionId)),
       )
+      ;(group as HTMLElement).style.visibility = isVisible ? 'visible' : 'hidden'
     }
   }, [visibleRegions, highlightedRegions])
 

@@ -21,7 +21,6 @@ export interface BuildOptions {
 export async function build(entry?: string, options: BuildOptions = {}): Promise<void> {
   const config = await loadConfig();
   const resolvedEntry = resolveEntry(entry ?? config.entry);
-  const viewport = config.viewport ?? { width: 1920, height: 1080 };
   const outDir = options.out ?? 'dist';
 
   const root = process.cwd();
@@ -43,7 +42,7 @@ export async function build(entry?: string, options: BuildOptions = {}): Promise
     },
     plugins: [
       react(),
-      reactSlidesPlugin({ entry: resolvedEntry, viewport }),
+      reactSlidesPlugin({ entry: resolvedEntry }),
     ],
     // Merge user's vite config overrides
     ...(config.vite as InlineConfig | undefined),

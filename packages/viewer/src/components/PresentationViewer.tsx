@@ -44,6 +44,7 @@ export function PresentationViewer({
     transform: `scale(${scaleFactor})`,
     transformOrigin: 'top left',
     position: 'relative',
+    overflow: 'hidden',
   };
 
   return (

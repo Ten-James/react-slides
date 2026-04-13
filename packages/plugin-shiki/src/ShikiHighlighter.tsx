@@ -65,7 +65,8 @@ export function ShikiHighlighter({ code, language, lines }: HighlighterProps) {
     setLoadedLang(null)
 
     let cancelled = false
-    highlighter.loadLanguage(language).then(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    highlighter.loadLanguage(language as any).then(() => {
       if (!cancelled) setLoadedLang(language)
     })
 
@@ -83,8 +84,9 @@ export function ShikiHighlighter({ code, language, lines }: HighlighterProps) {
     )
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tokens = highlighter.codeToTokens(code, {
-    lang: language,
+    lang: language as any,
     theme: DEFAULT_THEME,
   })
 

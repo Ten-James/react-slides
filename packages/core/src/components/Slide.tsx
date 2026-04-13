@@ -37,6 +37,11 @@ export function Slide({
     const existing = fragmentMapRef.current.get(fragmentId)
     if (existing !== undefined) return existing
 
+    // Reset auto-step counter when map was cleared (fragments remounting after slide reactivation)
+    if (fragmentMapRef.current.size === 0) {
+      nextAutoStepRef.current = 1
+    }
+
     const step = explicitStep ?? nextAutoStepRef.current++
     fragmentMapRef.current.set(fragmentId, step)
     return step
@@ -64,12 +69,14 @@ export function Slide({
 
   const totalSteps = explicitSteps ?? computedSteps
 
-  // Sync step count to presentation state machine
+  // Sync step count to presentation state machine — only when active.
+  // When inactive (returning null), don't reset steps to 0 so prev() navigation
+  // can still jump to correct last step of previous slides.
   useEffect(() => {
-    if (slideIndex >= 0) {
+    if (slideIndex >= 0 && isActive) {
       presentation.updateSlideSteps(slideIndex, totalSteps)
     }
-  }, [slideIndex, totalSteps, presentation])
+  }, [slideIndex, totalSteps, isActive, presentation])
 
   // --- Context value ---
   const ctxValue: SlideContextValue = useMemo(
@@ -88,12 +95,11 @@ export function Slide({
   )
 
   // --- Render ---
-  // In overview mode, render all slides. In present/speaker mode, only active.
   if (!isActive && presentation.mode === 'present') {
     return null
   }
 
-  const content = Layout ? (
+  const inner = Layout ? (
     <Layout slideIndex={slideIndex} totalSlides={presentation.totalSlides}>
       {children}
     </Layout>
@@ -103,7 +109,9 @@ export function Slide({
 
   return (
     <SlideContext value={ctxValue}>
-      {content}
+      <div data-slide={slideId} data-slide-active={isActive} style={presentation.slideStyle}>
+        {inner}
+      </div>
     </SlideContext>
   )
 }
