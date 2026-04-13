@@ -1,0 +1,170 @@
+import path from 'node:path';
+import fs from 'node:fs';
+
+export interface InitOptions {
+  template?: 'minimal' | 'full';
+}
+
+/**
+ * Scaffold a new react-slides presentation project.
+ *
+ * Creates the target directory (if needed) and writes starter files
+ * based on the chosen template.
+ */
+export async function init(dir?: string, options: InitOptions = {}): Promise<void> {
+  const template = options.template ?? 'minimal';
+  const targetDir = path.resolve(process.cwd(), dir ?? 'my-slides');
+  const dirName = path.basename(targetDir);
+
+  if (fs.existsSync(targetDir)) {
+    const contents = fs.readdirSync(targetDir);
+    if (contents.length > 0) {
+      throw new Error(
+        `Directory "${dirName}" already exists and is not empty. ` +
+        `Choose a different name or remove the existing directory.`,
+      );
+    }
+  } else {
+    fs.mkdirSync(targetDir, { recursive: true });
+  }
+
+  // Write package.json
+  const packageJson = {
+    name: dirName,
+    version: '0.0.1',
+    private: true,
+    type: 'module',
+    scripts: {
+      dev: 'react-slides dev',
+      build: 'react-slides build',
+      export: 'react-slides export',
+    },
+    dependencies: {
+      react: '^19.0.0',
+      'react-dom': '^19.0.0',
+      '@react-slides/core': 'latest',
+      '@react-slides/viewer': 'latest',
+    },
+    devDependencies: {
+      '@react-slides/cli': 'latest',
+      typescript: '^5.5.0',
+      '@types/react': '^19.0.0',
+      '@types/react-dom': '^19.0.0',
+    },
+  };
+
+  fs.writeFileSync(
+    path.join(targetDir, 'package.json'),
+    JSON.stringify(packageJson, null, 2) + '\n',
+    'utf-8',
+  );
+
+  // Write tsconfig.json
+  const tsconfig = {
+    compilerOptions: {
+      target: 'ES2022',
+      module: 'ESNext',
+      moduleResolution: 'bundler',
+      jsx: 'react-jsx',
+      strict: true,
+      esModuleInterop: true,
+      skipLibCheck: true,
+      forceConsistentCasingInFileNames: true,
+      isolatedModules: true,
+    },
+    include: template === 'full' ? ['src'] : ['.'],
+  };
+
+  fs.writeFileSync(
+    path.join(targetDir, 'tsconfig.json'),
+    JSON.stringify(tsconfig, null, 2) + '\n',
+    'utf-8',
+  );
+
+  if (template === 'full') {
+    // Full template: src/ directory with slides and theme
+    fs.mkdirSync(path.join(targetDir, 'src'), { recursive: true });
+    fs.mkdirSync(path.join(targetDir, 'public', 'images'), { recursive: true });
+
+    fs.writeFileSync(
+      path.join(targetDir, 'src', 'slides.tsx'),
+      generateSlidesTemplate(),
+      'utf-8',
+    );
+
+    fs.writeFileSync(
+      path.join(targetDir, 'src', 'theme.css'),
+      generateThemeCss(),
+      'utf-8',
+    );
+  } else {
+    // Minimal template: slides.tsx at root
+    fs.writeFileSync(
+      path.join(targetDir, 'slides.tsx'),
+      generateSlidesTemplate(),
+      'utf-8',
+    );
+  }
+
+  console.log();
+  console.log(`  Project scaffolded in ${targetDir}`);
+  console.log();
+  console.log('  Next steps:');
+  console.log();
+  console.log(`    cd ${dirName}`);
+  console.log('    pnpm install');
+  console.log('    pnpm dev');
+  console.log();
+}
+
+function generateSlidesTemplate(): string {
+  return `import { Presentation, Slide, Fragment } from '@react-slides/core'
+
+export default function MySlides() {
+  return (
+    <Presentation>
+      <Slide>
+        <h1>Welcome</h1>
+        <Fragment>
+          <p>Built with react-slides</p>
+        </Fragment>
+      </Slide>
+
+      <Slide>
+        <h2>Second Slide</h2>
+        <Fragment order={1}>
+          <p>First point</p>
+        </Fragment>
+        <Fragment order={2}>
+          <p>Second point</p>
+        </Fragment>
+      </Slide>
+
+      <Slide>
+        <h2>Thank You</h2>
+      </Slide>
+    </Presentation>
+  )
+}
+`;
+}
+
+function generateThemeCss(): string {
+  return `/* Custom theme overrides */
+
+:root {
+  --slide-bg: #1a1a2e;
+  --slide-fg: #eee;
+  --accent: #e94560;
+}
+
+body {
+  background: var(--slide-bg);
+  color: var(--slide-fg);
+}
+
+h1, h2, h3 {
+  color: var(--accent);
+}
+`;
+}

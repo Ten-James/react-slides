@@ -1,0 +1,213 @@
+import type { ComponentType, CSSProperties, ElementType, ReactNode } from 'react'
+
+// ---------- Presentation modes ----------
+
+export type PresentationMode = 'present' | 'overview' | 'speaker'
+
+// ---------- State ----------
+
+export interface PresentationState {
+  slideIndex: number
+  stepIndex: number
+  totalSlides: number
+  stepsForSlide: number[]
+  mode: PresentationMode
+}
+
+// ---------- Context values ----------
+
+export interface SlideRegistry {
+  register(id: string): void
+  unregister(id: string): void
+  indexOf(id: string): number
+  getSlideCount(): number
+}
+
+export interface PresentationContextValue {
+  slideIndex: number
+  totalSlides: number
+  mode: PresentationMode
+  next(): void
+  prev(): void
+  goTo(slide: number, step?: number): void
+  setMode(mode: PresentationMode): void
+  /** @internal */
+  registry: SlideRegistry
+  /** @internal — current step for the active slide */
+  stepIndex: number
+  /** @internal — update step count for a slide */
+  updateSlideSteps(slideIndex: number, steps: number): void
+}
+
+export interface SlideContextValue {
+  slideId: string
+  slideIndex: number
+  stepIndex: number
+  totalSteps: number
+  isActive: boolean
+  /** @internal */
+  registerFragment(id: string, explicitStep?: number): number
+  unregisterFragment(id: string): void
+  notes?: ReactNode
+  meta?: Record<string, unknown>
+}
+
+// ---------- Events ----------
+
+export interface NavigationEvent {
+  slideIndex: number
+  stepIndex: number
+  previousSlideIndex: number
+  previousStepIndex: number
+}
+
+export interface SlideChangeEvent extends NavigationEvent {
+  type: 'slideChange'
+}
+
+export interface StepChangeEvent extends NavigationEvent {
+  type: 'stepChange'
+}
+
+export interface ModeChangeEvent {
+  type: 'modeChange'
+  mode: PresentationMode
+  previousMode: PresentationMode
+}
+
+// ---------- Plugin / Control ----------
+
+export interface PluginContext {
+  getState(): PresentationState
+  on(event: 'slideChange' | 'stepChange' | 'modeChange', handler: (e: SlideChangeEvent | StepChangeEvent | ModeChangeEvent) => void): void
+  registerControl(adapter: ControlAdapter): void
+  registerRenderer(name: string, renderer: ComponentType): void
+}
+
+export interface Plugin {
+  name: string
+  setup(ctx: PluginContext): void | (() => void)
+}
+
+export interface NavigationActions {
+  next(): void
+  prev(): void
+  goTo(slide: number, step?: number): void
+  setMode(mode: PresentationMode): void
+}
+
+export interface ControlAdapter {
+  name: string
+  setup(actions: NavigationActions): void | (() => void)
+}
+
+// ---------- Component props ----------
+
+export interface LayoutProps {
+  children: ReactNode
+  slideIndex: number
+  totalSlides: number
+}
+
+export interface PresentationProps {
+  children: ReactNode
+  plugins?: Plugin[]
+  controls?: ControlAdapter[]
+  onSlideChange?: (e: NavigationEvent) => void
+  onStepChange?: (e: NavigationEvent) => void
+  startAt?: { slide: number; step?: number }
+}
+
+export interface SlideProps {
+  children: ReactNode
+  id?: string
+  steps?: number
+  layout?: ComponentType<LayoutProps>
+  notes?: ReactNode
+  meta?: Record<string, unknown>
+}
+
+export interface FragmentProps {
+  children: ReactNode
+  step?: number | number[]
+  exit?: number
+  as?: ElementType
+  className?: string
+  activeClassName?: string
+  exitClassName?: string
+  style?: CSSProperties
+}
+
+export interface FragmentGroupProps {
+  children: ReactNode
+  step?: number
+  as?: ElementType
+  className?: string
+  activeClassName?: string
+  style?: CSSProperties
+}
+
+// ---------- Code primitives ----------
+
+export interface HighlighterProps {
+  code: string
+  language: string
+  lines: { number: number; highlighted: boolean; dimmed: boolean }[]
+}
+
+export interface CodeStep {
+  lines?: [number, number]
+  highlight?: number[]
+  focus?: [number, number]
+  annotation?: ReactNode
+  annotationLine?: number
+}
+
+export interface CodeStepperProps {
+  children: string
+  language?: string
+  highlighter?: ComponentType<HighlighterProps>
+  steps: CodeStep[]
+}
+
+export interface CodeDiffProps {
+  highlighter?: ComponentType<HighlighterProps>
+  steps: { code: string; highlight?: number[] }[]
+}
+
+// ---------- Diagram primitives ----------
+
+export interface DiagramStep {
+  show?: string[]
+  hide?: string[]
+  highlight?: string[]
+  className?: string
+}
+
+export interface DiagramStepperProps {
+  children: ReactNode
+  steps: DiagramStep[]
+}
+
+export interface DiagramRegionProps {
+  id: string
+  children: ReactNode
+  as?: 'g' | 'div'
+}
+
+// ---------- Diagram context ----------
+
+export interface DiagramStepperContextValue {
+  visibleRegions: Set<string>
+  highlightedRegions: Set<string>
+  className?: string
+}
+
+// ---------- Animation (extensibility) ----------
+
+export interface AnimationConfig {
+  enter?: string
+  exit?: string
+  duration?: number
+  [key: string]: unknown
+}

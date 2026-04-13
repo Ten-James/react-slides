@@ -1,0 +1,36 @@
+{
+  "name": "@react-slides/cli",
+  "version": "0.0.1",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "react-slides": "bin/react-slides.mjs",
+    "rslides": "bin/react-slides.mjs"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@react-slides/core": "workspace:*",
+    "@react-slides/viewer": "workspace:*",
+    "@vitejs/plugin-react": "^4.3.0",
+    "cac": "^6.7.14",
+    "tsx": "^4.19.0",
+    "vite": "^6.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

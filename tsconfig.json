@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/viewer" },
+    { "path": "packages/cli" },
+    { "path": "packages/themes" },
+    { "path": "packages/plugin-shiki" },
+    { "path": "packages/plugin-mermaid" },
+    { "path": "packages/plugin-motion" },
+    { "path": "packages/example" }
+  ]
+}

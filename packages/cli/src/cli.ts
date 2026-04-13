@@ -1,0 +1,62 @@
+#!/usr/bin/env node
+
+import cac from 'cac';
+import { dev } from './commands/dev.js';
+import { build } from './commands/build.js';
+import { exportPresentation } from './commands/export-cmd.js';
+import { init } from './commands/init.js';
+
+const cli = cac('react-slides');
+
+cli
+  .command('dev [entry]', 'Start development server with HMR')
+  .option('--port <port>', 'Port number', { default: 3000 })
+  .option('--open', 'Open browser on start')
+  .option('--host', 'Expose to network')
+  .action(async (entry: string | undefined, options: { port: number; open: boolean; host: boolean }) => {
+    await dev(entry, {
+      port: options.port,
+      open: options.open,
+      host: options.host,
+    });
+  });
+
+cli
+  .command('build [entry]', 'Production build')
+  .option('--out <dir>', 'Output directory', { default: 'dist' })
+  .option('--base <path>', 'Base URL for deployment', { default: '/' })
+  .action(async (entry: string | undefined, options: { out: string; base: string }) => {
+    await build(entry, {
+      out: options.out,
+      base: options.base,
+    });
+  });
+
+cli
+  .command('export [entry]', 'Export to PDF or static HTML')
+  .option('--format <format>', 'Export format: pdf or html', { default: 'pdf' })
+  .option('--out <file>', 'Output file or directory')
+  .option('--width <width>', 'Viewport width', { default: 1920 })
+  .option('--height <height>', 'Viewport height', { default: 1080 })
+  .action(async (entry: string | undefined, options: { format: string; out: string; width: number; height: number }) => {
+    await exportPresentation(entry, {
+      format: options.format as 'pdf' | 'html',
+      out: options.out,
+      width: options.width,
+      height: options.height,
+    });
+  });
+
+cli
+  .command('init [dir]', 'Scaffold a new presentation project')
+  .option('--template <template>', 'Template: minimal or full', { default: 'minimal' })
+  .action(async (dir: string | undefined, options: { template: string }) => {
+    await init(dir, {
+      template: options.template as 'minimal' | 'full',
+    });
+  });
+
+cli.help();
+cli.version('0.0.1');
+
+cli.parse();

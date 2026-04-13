@@ -1,0 +1,149 @@
+/* @react-slides/themes base reset */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+[data-theme] {
+  background: var(--rs-bg);
+  color: var(--rs-fg);
+  font-family: var(--rs-font-body);
+  font-size: var(--rs-font-size-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--rs-font-heading);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--rs-font-size-h1);
+}
+
+h2 {
+  font-size: var(--rs-font-size-h2);
+}
+
+h3 {
+  font-size: var(--rs-font-size-h3);
+}
+
+p {
+  font-family: var(--rs-font-body);
+  font-size: var(--rs-font-size-body);
+  overflow-wrap: break-word;
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--rs-font-code);
+  font-size: var(--rs-font-size-code);
+}
+
+pre {
+  font-family: var(--rs-font-code);
+  font-size: var(--rs-font-size-code);
+  background: var(--rs-code-bg);
+  border-radius: var(--rs-radius);
+  padding: 1em;
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+code {
+  background: var(--rs-code-bg);
+  border-radius: calc(var(--rs-radius) / 2);
+  padding: 0.15em 0.35em;
+}
+
+a {
+  color: var(--rs-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  padding-left: 1.5em;
+}
+
+li {
+  margin-bottom: 0.25em;
+}
+
+blockquote {
+  border-left: 3px solid var(--rs-accent);
+  padding-left: 1em;
+  color: var(--rs-muted);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--rs-border);
+  margin: 1.5em 0;
+}
+
+mark {
+  background: var(--rs-highlight-bg);
+  color: inherit;
+  padding: 0.1em 0.25em;
+  border-radius: calc(var(--rs-radius) / 2);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid var(--rs-border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
+}
+
+[data-fragment] {
+  transition: var(--rs-fragment-transition);
+}

@@ -1,0 +1,106 @@
+import { useContext, useEffect, useRef } from 'react'
+import type { ReactNode } from 'react'
+import { DiagramStepperContext, type DiagramStepperContextValue } from '@react-slides/core'
+import mermaid from 'mermaid'
+
+import type { MermaidAdapterProps } from './types.js'
+import { findMermaidElement, wrapWithRegionGroup } from './utils.js'
+
+let idCounter = 0
+
+function useDiagramStepperContext(): DiagramStepperContextValue {
+  const ctx = useContext(DiagramStepperContext)
+  if (ctx === null) {
+    throw new Error('MermaidAdapter must be used inside <DiagramStepper>')
+  }
+  return ctx
+}
+
+/**
+ * Renders a Mermaid chart into SVG and bridges its elements with the
+ * DiagramStepper region system for progressive reveal.
+ */
+export function MermaidAdapter({
+  chart,
+  regionMap,
+  config,
+  className,
+}: MermaidAdapterProps): ReactNode {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const { visibleRegions, highlightedRegions } = useDiagramStepperContext()
+
+  // Render Mermaid SVG on mount and when chart/config changes
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    let cancelled = false
+
+    async function renderMermaid(): Promise<void> {
+      // Generate a unique ID per render to avoid conflicts with multiple diagrams
+      idCounter += 1
+      const renderId = `mermaid-adapter-${idCounter}`
+
+      if (config) {
+        mermaid.initialize({ startOnLoad: false, ...config })
+      } else {
+        mermaid.initialize({ startOnLoad: false })
+      }
+
+      try {
+        const { svg } = await mermaid.render(renderId, chart)
+
+        if (cancelled) return
+
+        container.innerHTML = svg
+
+        // Walk SVG and wrap matched elements with region groups
+        for (const [mermaidId, regionId] of Object.entries(regionMap)) {
+          const element = findMermaidElement(container, mermaidId)
+          if (element) {
+            wrapWithRegionGroup(element, regionId)
+          } else {
+            console.warn(
+              `[MermaidAdapter] Could not find Mermaid element for ID "${mermaidId}" (region "${regionId}")`,
+            )
+          }
+        }
+      } catch (error: unknown) {
+        if (cancelled) return
+
+        console.error('[MermaidAdapter] Failed to render Mermaid chart:', error)
+
+        container.innerHTML = ''
+      }
+    }
+
+    void renderMermaid()
+
+    return () => {
+      cancelled = true
+    }
+  }, [chart, config, regionMap])
+
+  // Update region visibility/highlight attributes when step context changes
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    const regionGroups = container.querySelectorAll<Element>('[data-region]')
+    for (const group of regionGroups) {
+      const regionId = group.getAttribute('data-region')
+      if (!regionId) continue
+
+      group.setAttribute(
+        'data-region-visible',
+        String(visibleRegions.has(regionId)),
+      )
+      group.setAttribute(
+        'data-region-highlighted',
+        String(highlightedRegions.has(regionId)),
+      )
+    }
+  }, [visibleRegions, highlightedRegions])
+
+  return <div ref={containerRef} className={className} />
+}
