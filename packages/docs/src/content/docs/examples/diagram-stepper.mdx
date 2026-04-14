@@ -1,0 +1,31 @@
+---
+title: Diagram Stepper
+description: Progressively reveal SVG regions for architecture walkthroughs.
+---
+
+import Demo from '~/components/Demo.astro'
+
+<Demo
+  demoId="diagram-stepper-arch"
+  code={`<DiagramStepper
+  animation={regionFadeIn}
+  steps={[
+    { show: ['client'] },
+    { show: ['api', 'arrow1'] },
+    { show: ['db', 'arrow2'], highlight: ['db'] },
+  ]}
+>
+  <svg viewBox="0 0 600 100" width="600">
+    <DiagramRegion id="client">
+      <rect … />
+      <text>Client</text>
+    </DiagramRegion>
+    <DiagramRegion id="arrow1"><line … /></DiagramRegion>
+    <DiagramRegion id="api">…</DiagramRegion>
+    <DiagramRegion id="arrow2"><line … /></DiagramRegion>
+    <DiagramRegion id="db">…</DiagramRegion>
+  </svg>
+</DiagramStepper>`}
+/>
+
+Each step lists `show`, `hide`, and `highlight` arrays of region IDs. Combine with `regionFadeIn` / `regionScaleIn` / `regionSlideUp` from `@react-slides/plugin-motion` for animated transitions.

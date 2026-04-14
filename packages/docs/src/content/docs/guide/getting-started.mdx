@@ -1,0 +1,113 @@
+---
+title: Getting Started
+description: Install react-slides, create your first presentation, run the dev server.
+---
+
+import Demo from '~/components/Demo.astro'
+
+## Scaffold via CLI
+
+The fastest way — one command scaffolds `package.json`, entry file, and starter slide:
+
+```bash
+pnpm dlx @react-slides/cli init my-slides
+cd my-slides
+pnpm install
+pnpm dev
+```
+
+Pass `--template full` to include `@react-slides/components`, `plugin-shiki`, `plugin-motion`, and themes pre-wired:
+
+```bash
+pnpm dlx @react-slides/cli init my-slides --template full
+```
+
+## Manual install
+
+If you prefer to drop react-slides into an existing project. The minimum you need: `core` (state + components), `viewer` (browser scaling + controls), `cli` (Vite-based dev server).
+
+```bash
+pnpm add @react-slides/core @react-slides/viewer @react-slides/themes
+pnpm add -D @react-slides/cli
+```
+
+Optional add-ons:
+
+```bash
+pnpm add @react-slides/components       # pre-built layouts + chrome
+pnpm add @react-slides/plugin-shiki     # Shiki syntax highlighting
+pnpm add @react-slides/plugin-motion    # Framer Motion presets
+pnpm add @react-slides/plugin-mermaid   # Mermaid diagrams
+```
+
+## Your first presentation
+
+Create `slides.tsx` in your project root:
+
+```tsx
+import { Slide, Fragment } from '@react-slides/core'
+import { PresentationViewer, keyboard, touch } from '@react-slides/viewer'
+import { ThemeProvider, dark } from '@react-slides/themes'
+
+export default function MySlides() {
+  return (
+    <ThemeProvider theme={dark}>
+      <PresentationViewer controls={[keyboard(), touch()]}>
+        <Slide>
+          <h1>Hello</h1>
+          <Fragment><p>World</p></Fragment>
+        </Slide>
+      </PresentationViewer>
+    </ThemeProvider>
+  )
+}
+```
+
+Live preview:
+
+<Demo
+  demoId="getting-started-hello"
+  code={`<Slide>
+  <h1>Hello</h1>
+  <Fragment><p>World</p></Fragment>
+</Slide>`}
+/>
+
+## Run
+
+```bash
+react-slides dev
+```
+
+The CLI auto-detects entry files (`slides.tsx`, `src/slides.tsx`, `presentation.tsx`) and wraps a raw `<Presentation>` in `<PresentationViewer>` if you skipped it.
+
+## Build & export
+
+```bash
+react-slides build               # static HTML to ./dist
+react-slides export --format pdf # requires playwright as peer dep
+react-slides export --format html
+```
+
+## Project layout
+
+You can stop here. The CLI handles everything. If you want a config file:
+
+```ts
+// react-slides.config.ts
+import { defineConfig } from '@react-slides/cli'
+
+export default defineConfig({
+  entry: 'src/slides.tsx',
+  viewport: { width: 1920, height: 1080 },
+  vite: {
+    // Custom Vite overrides
+  },
+})
+```
+
+## Next steps
+
+- [Core concepts](../core-concepts/) — the two-context model, fragments, plugin pattern.
+- [Writing slides](../writing-slides/) — layouts, code reveals, diagrams, animations.
+- [API reference](../../api/core/) — full surface for every package.

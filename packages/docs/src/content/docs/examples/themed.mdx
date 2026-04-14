@@ -1,0 +1,67 @@
+---
+title: Themed
+description: Switching themes and overriding individual variables.
+---
+
+import Demo from '~/components/Demo.astro'
+
+## Built-in themes
+
+<Demo
+  demoId="theme-hacker"
+  code={`<ThemeProvider theme={hacker}>
+  <Slide>
+    <h1>Terminal vibes</h1>
+    <Fragment><p>Green on black</p></Fragment>
+  </Slide>
+</ThemeProvider>`}
+/>
+
+<Demo
+  demoId="theme-light"
+  code={`<ThemeProvider theme={light}>…</ThemeProvider>`}
+/>
+
+## Override one variable
+
+```tsx
+import { dark, defineTheme, ThemeProvider } from '@react-slides/themes'
+
+const orangeAccent = defineTheme({
+  ...dark,
+  name: 'dark-orange',
+  variables: {
+    ...dark.variables,
+    '--rs-accent': '#ff5722',
+  },
+})
+
+<ThemeProvider theme={orangeAccent}>…</ThemeProvider>
+```
+
+## Runtime override
+
+```tsx
+function AccentSwitcher() {
+  const { setVariable } = useTheme()
+  return (
+    <button onClick={() => setVariable('--rs-accent', '#22c55e')}>
+      Green accent
+    </button>
+  )
+}
+```
+
+## Custom theme
+
+```tsx
+const ocean = defineTheme({
+  name: 'ocean',
+  variables: {
+    '--rs-bg': '#001f3f',
+    '--rs-fg': '#7fdbff',
+    '--rs-accent': '#39cccc',
+    '--rs-muted': '#39476a',
+  },
+})
+```

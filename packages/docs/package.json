@@ -1,0 +1,40 @@
+{
+  "name": "@react-slides/docs",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "node scripts/gen-api.mjs && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "gen:api": "node scripts/gen-api.mjs",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/react": "^4.1.0",
+    "@astrojs/starlight": "^0.30.0",
+    "@react-slides/components": "workspace:*",
+    "@react-slides/core": "workspace:*",
+    "@react-slides/plugin-mermaid": "workspace:*",
+    "@react-slides/plugin-motion": "workspace:*",
+    "@react-slides/plugin-shiki": "workspace:*",
+    "@react-slides/themes": "workspace:*",
+    "@react-slides/viewer": "workspace:*",
+    "astro": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "shiki": "^1.24.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typedoc": "^0.28.0",
+    "typedoc-plugin-markdown": "^4.11.0",
+    "typescript": "^5.7.0"
+  }
+}

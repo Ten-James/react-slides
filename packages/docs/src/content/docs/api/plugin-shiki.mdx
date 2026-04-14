@@ -1,0 +1,67 @@
+---
+title: '@react-slides/plugin-shiki'
+description: Shiki syntax highlighter for CodeStepper / CodeDiff.
+---
+
+import Demo from '~/components/Demo.astro'
+import { ApiTable } from '~/components/ApiTable'
+
+```bash
+pnpm add @react-slides/plugin-shiki shiki
+```
+
+## `<ShikiHighlighter>`
+
+Lazy-loading highlighter component. Default theme `github-dark`. Loads languages on demand and caches the highlighter instance globally.
+
+<Demo
+  demoId="code-stepper-shiki"
+  code={`<CodeStepper
+  language="ts"
+  highlighter={ShikiHighlighter}
+  steps={[{ lines: [1, 5] }]}
+>{code}</CodeStepper>`}
+/>
+
+Implements `HighlighterProps` from `@react-slides/core`. Pass it to `CodeStepper` / `CodeDiff` via the `highlighter` prop.
+
+## `createShikiHighlighter(config?)`
+
+Factory returning a pre-initialised highlighter component. Useful when you want to choose theme and preload languages up front.
+
+```tsx
+import { createShikiHighlighter } from '@react-slides/plugin-shiki'
+
+const Highlighter = await createShikiHighlighter({
+  theme: 'one-dark-pro',
+  langs: ['typescript', 'rust'],
+})
+
+<CodeStepper language="rust" highlighter={Highlighter} steps={[…]}>…</CodeStepper>
+```
+
+<ApiTable client:load rows={[
+  { name: 'theme', type: 'string', default: "'github-dark'", description: 'Single Shiki theme name.' },
+  { name: 'themes', type: '{ light: string; dark: string }', description: 'Dual-theme dark / light pair.' },
+  { name: 'langs', type: 'string[]', default: '[]', description: 'Languages to preload.' },
+]} />
+
+## Types
+
+```ts
+interface ShikiConfig {
+  theme?: string
+  themes?: { light: string; dark: string }
+  langs?: string[]
+}
+```
+
+`HighlighterProps` (from `@react-slides/core`):
+
+```ts
+interface HighlighterProps {
+  code: string
+  language: string
+  lines: { number: number; highlighted: boolean; dimmed: boolean }[]
+}
+```

@@ -1,0 +1,65 @@
+---
+title: react-slides
+description: React meta-framework for presentations. State machine + primitives, no opinions.
+template: splash
+hero:
+  title: react-slides
+  tagline: A React meta-framework for presentations. State machine + primitives — bring your own everything else.
+  actions:
+    - text: Get started
+      link: ./guide/getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: API reference
+      link: ./api/core/
+      icon: open-book
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components'
+
+## What it is
+
+React-first toolkit where slides are just components. Like Radix is to MUI — primitives, not prescriptions. Core has zero non-React deps. Everything else is opt-in.
+
+<CardGrid>
+  <Card title="Composable" icon="puzzle">
+    `Presentation`, `Slide`, `Fragment`, `CodeStepper`, `DiagramStepper` — small pieces, infinite combinations.
+  </Card>
+  <Card title="State-machine driven" icon="setting">
+    Pure reducer for navigation. `usePresentation()` / `useSlide()` expose everything. Build custom UI from the same hooks.
+  </Card>
+  <Card title="Plugin system" icon="seti:plugin">
+    Drop-in adapters for Shiki, Mermaid, Framer Motion. Write your own — `Plugin` and `ControlAdapter` are tiny interfaces.
+  </Card>
+  <Card title="Themes are CSS variables" icon="seti:css">
+    No theme engine, no runtime cost. Built-ins: `minimal`, `dark`, `light`, `corporate`, `hacker`. Override one variable or all.
+  </Card>
+</CardGrid>
+
+## Quick install
+
+```bash
+pnpm add @react-slides/core @react-slides/viewer @react-slides/themes
+pnpm add -D @react-slides/cli
+```
+
+```tsx
+import { Slide, Fragment } from '@react-slides/core'
+import { PresentationViewer, keyboard } from '@react-slides/viewer'
+import { ThemeProvider, dark } from '@react-slides/themes'
+
+export default function MySlides() {
+  return (
+    <ThemeProvider theme={dark}>
+      <PresentationViewer controls={[keyboard()]}>
+        <Slide>
+          <h1>Hello</h1>
+          <Fragment><p>World</p></Fragment>
+        </Slide>
+      </PresentationViewer>
+    </ThemeProvider>
+  )
+}
+```
+
+Run `react-slides dev` and you have a presentation.

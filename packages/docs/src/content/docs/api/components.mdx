@@ -1,0 +1,138 @@
+---
+title: '@react-slides/components'
+description: Pre-built layouts and slide chrome.
+---
+
+import Demo from '~/components/Demo.astro'
+import { ApiTable } from '~/components/ApiTable'
+
+```bash
+pnpm add @react-slides/components
+```
+
+All components honor `--rs-bg`, `--rs-fg`, and other theme variables. They accept `className` and `style` for overrides.
+
+## Layouts
+
+### `<CenteredLayout>`
+
+<Demo
+  demoId="layout-centered"
+  code={`<CenteredLayout gap="2rem">
+  <h1>Centered</h1>
+  <p>Vertically + horizontally.</p>
+</CenteredLayout>`}
+/>
+
+<ApiTable client:load rows={[
+  { name: 'children', type: 'ReactNode', required: true, description: 'Centered content.' },
+  { name: 'gap', type: 'string', default: "'1rem'", description: 'Gap between children.' },
+  { name: 'padding', type: 'string', default: "'4rem'", description: 'Outer padding.' },
+  { name: 'className', type: 'string', description: 'Class name.' },
+  { name: 'style', type: 'CSSProperties', description: 'Inline styles.' },
+]} />
+
+### `<TwoColumnLayout>`
+
+<Demo
+  demoId="layout-two-column"
+  code={`<TwoColumnLayout
+  left={<h2>Left</h2>}
+  right={<p>Right</p>}
+  ratio="1fr 2fr"
+/>`}
+/>
+
+<ApiTable client:load rows={[
+  { name: 'left', type: 'ReactNode', required: true, description: 'Left column.' },
+  { name: 'right', type: 'ReactNode', required: true, description: 'Right column.' },
+  { name: 'ratio', type: 'string', default: "'1fr 1fr'", description: 'CSS grid-template-columns.' },
+  { name: 'gap', type: 'string', default: "'2rem'", description: 'Column gap.' },
+  { name: 'align', type: "'start' | 'center' | 'end' | 'stretch'", default: "'start'", description: 'Vertical alignment.' },
+]} />
+
+### `<SplitLayout>`
+
+Two panels with independent backgrounds — for cover-style splits.
+
+<ApiTable client:load rows={[
+  { name: 'left', type: 'ReactNode', required: true, description: 'Left panel.' },
+  { name: 'right', type: 'ReactNode', required: true, description: 'Right panel.' },
+  { name: 'leftBg', type: 'string', description: 'Left panel background.' },
+  { name: 'rightBg', type: 'string', description: 'Right panel background.' },
+  { name: 'ratio', type: 'string', default: "'1fr 1fr'", description: 'Column ratio.' },
+]} />
+
+### `<TitleLayout>`
+
+<Demo
+  demoId="layout-title"
+  code={`<TitleLayout
+  subtitle="A React meta-framework for presentations"
+  footer="2026"
+>
+  <h1>react-slides</h1>
+</TitleLayout>`}
+/>
+
+<ApiTable client:load rows={[
+  { name: 'children', type: 'ReactNode', required: true, description: 'Title content (typically an h1).' },
+  { name: 'subtitle', type: 'ReactNode', description: 'Sub-line under the title.' },
+  { name: 'footer', type: 'ReactNode', description: 'Bottom-anchored footer text.' },
+]} />
+
+### `<SectionLayout>`
+
+For chapter dividers.
+
+<ApiTable client:load rows={[
+  { name: 'children', type: 'ReactNode', required: true, description: 'Section title.' },
+  { name: 'number', type: 'string | number', description: 'Optional number/label above the title.' },
+]} />
+
+### `<StackLayout>`
+
+Vertical stack with configurable alignment.
+
+<ApiTable client:load rows={[
+  { name: 'children', type: 'ReactNode', required: true, description: 'Stacked items.' },
+  { name: 'gap', type: 'string', default: "'1rem'", description: 'Gap between items.' },
+  { name: 'padding', type: 'string', default: "'4rem'", description: 'Outer padding.' },
+  { name: 'align', type: "'left' | 'center' | 'right'", default: "'left'", description: 'Cross-axis alignment.' },
+]} />
+
+## Chrome
+
+### `<SlideHeader>`
+
+Persistent top bar — title, logo, slide number.
+
+<ApiTable client:load rows={[
+  { name: 'title', type: 'string', description: 'Center text.' },
+  { name: 'logo', type: 'ReactNode', description: 'Left-side logo.' },
+  { name: 'showSlideNumber', type: 'boolean', default: 'false', description: 'Render "current / total" on the right.' },
+  { name: 'children', type: 'ReactNode', description: 'Extra right-side content (rendered before the slide number).' },
+]} />
+
+### `<SlideFooter>`
+
+Persistent bottom bar.
+
+<ApiTable client:load rows={[
+  { name: 'left', type: 'ReactNode', description: 'Left section.' },
+  { name: 'center', type: 'ReactNode', description: 'Center section.' },
+  { name: 'right', type: 'ReactNode', description: 'Right section.' },
+  { name: 'showSlideNumber', type: 'boolean', default: 'false', description: 'Append "current / total" on the right.' },
+  { name: 'showDate', type: 'boolean', default: 'false', description: 'Append today\'s date on the left.' },
+  { name: 'children', type: 'ReactNode', description: 'If provided, replaces left/center/right entirely.' },
+]} />
+
+### `<ProgressBar>`
+
+<ApiTable client:load rows={[
+  { name: 'position', type: "'top' | 'bottom'", default: "'bottom'", description: 'Edge to anchor to.' },
+  { name: 'height', type: 'number | string', default: '4', description: 'Bar height (px or any CSS length).' },
+  { name: 'color', type: 'string', default: "'var(--rs-accent)'", description: 'Fill color.' },
+]} />
+
+Place chrome components inside any slide to render them above content. To get them on every slide, render them once outside `<Slide>` (they read the active index from `usePresentation()`).

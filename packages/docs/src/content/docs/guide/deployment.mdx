@@ -1,0 +1,106 @@
+---
+title: Deployment
+description: Build, export, and host your presentation.
+---
+
+## Static HTML
+
+```bash
+react-slides build
+```
+
+Outputs to `./dist`. Drop on any static host — Netlify, Vercel, GitHub Pages, S3 + CloudFront, plain nginx.
+
+### Custom output dir / base path
+
+```bash
+react-slides build --out public --base /my-talk/
+```
+
+Or via config:
+
+```ts
+// react-slides.config.ts
+import { defineConfig } from '@react-slides/cli'
+
+export default defineConfig({
+  vite: { base: '/my-talk/' },
+})
+```
+
+## PDF export
+
+Requires `playwright` as a peer dependency:
+
+```bash
+pnpm add -D playwright
+pnpm exec playwright install chromium
+react-slides export --format pdf --out slides.pdf
+```
+
+## HTML export
+
+```bash
+react-slides export --format html --out slides.html
+```
+
+Single self-contained HTML file — useful for offline distribution.
+
+## GitHub Pages
+
+The simplest workflow:
+
+```yaml
+# .github/workflows/deploy-slides.yml
+name: Deploy slides
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: ./dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+Set the `base` in `react-slides.config.ts` to `/<repo-name>/`.
+
+## Speaker / presenter window
+
+Open two windows. Add the `presenterMode()` plugin:
+
+```tsx
+import { presenterMode, SpeakerView } from '@react-slides/viewer'
+
+// Stage window — drives state
+<PresentationViewer plugins={[presenterMode({ role: 'stage' })]}>…</PresentationViewer>
+
+// Speaker window — receives state via BroadcastChannel
+<SpeakerView connection={presenterMode({ role: 'speaker' })} />
+```
+
+The CLI's generated index.html sets up the BroadcastChannel automatically. Open `?speaker=1` for the presenter view.

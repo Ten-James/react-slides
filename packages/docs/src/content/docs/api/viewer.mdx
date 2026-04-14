@@ -1,0 +1,142 @@
+---
+title: '@react-slides/viewer'
+description: Viewport scaling, controls, plugins, speaker view.
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+```bash
+pnpm add @react-slides/viewer
+```
+
+## Components
+
+### `<PresentationViewer>`
+
+Wraps `<Presentation>` with viewport-aware scaling. Fixed authoring resolution (default 1920×1080) scales to fill any screen.
+
+```tsx
+import { PresentationViewer, keyboard } from '@react-slides/viewer'
+
+<PresentationViewer
+  controls={[keyboard()]}
+  viewport={{ width: 1920, height: 1080 }}
+>
+  <Slide>…</Slide>
+</PresentationViewer>
+```
+
+Inherits all `<Presentation>` props, plus:
+
+<ApiTable rows={[
+  { name: 'viewport', type: '{ width: number; height: number }', default: '{ width: 1920, height: 1080 }', description: 'Authoring resolution.' },
+  { name: 'className', type: 'string', description: 'Class on the outer container.' },
+  { name: 'style', type: 'CSSProperties', description: 'Style on the outer container.' },
+]} />
+
+### `<SlideFrame>`
+
+Renders a single slide at fixed dimensions — for thumbnails or embeds.
+
+<ApiTable rows={[
+  { name: 'slideIndex', type: 'number', required: true, description: 'Index of the slide to render.' },
+  { name: 'step', type: 'number', description: 'Specific step to render.' },
+  { name: 'width', type: 'number', required: true, description: 'Container width (px).' },
+  { name: 'height', type: 'number', required: true, description: 'Container height (px).' },
+  { name: 'interactive', type: 'boolean', default: 'false', description: 'Enable pointer events.' },
+]} />
+
+### `<OverviewGrid>`
+
+Grid of slide thumbnails. Click a thumbnail to navigate and exit overview mode.
+
+<ApiTable rows={[
+  { name: 'columns', type: 'number', default: '4', description: 'Grid columns.' },
+  { name: 'gap', type: 'number', default: '16', description: 'Px gap between thumbnails.' },
+  { name: 'className', type: 'string', description: 'Class name.' },
+]} />
+
+### `<SpeakerView>`
+
+Presenter display: current slide, next-slide preview, notes, timer, slide counter.
+
+```tsx
+import { SpeakerView, presenterMode } from '@react-slides/viewer'
+
+<SpeakerView connection={presenterMode({ role: 'speaker' })} />
+```
+
+<ApiTable rows={[
+  { name: 'connection', type: 'Plugin', required: true, description: 'A presenterMode() plugin in speaker role (provides the channel name).' },
+  { name: 'className', type: 'string', description: 'Class on the outer container.' },
+]} />
+
+## Controls
+
+Each control is a factory returning a `ControlAdapter`. Pass them in the `controls` prop of `<PresentationViewer>` / `<Presentation>`.
+
+### `keyboard(customKeymap?)`
+
+```ts
+keyboard({
+  next: ['ArrowRight', 'ArrowDown', ' ', 'PageDown'],
+  prev: ['ArrowLeft', 'ArrowUp', 'PageUp'],
+  overview: ['Escape'],
+})
+```
+
+Defaults shown above. Pass a partial keymap to override only specific bindings.
+
+### `touch(options?)`
+
+Swipe navigation.
+
+<ApiTable rows={[
+  { name: 'swipeThreshold', type: 'number', default: '50', description: 'Min px traveled to register a swipe.' },
+  { name: 'direction', type: "'horizontal' | 'vertical' | 'both'", default: "'horizontal'", description: 'Allowed swipe axes.' },
+]} />
+
+### `hashRouter()`
+
+Sync state to `#/slide/N` or `#/slide/N/M`. Reads on mount, listens to `hashchange`.
+
+### `remoteControl(url)`
+
+WebSocket client. Server pushes `{ action: 'next' | 'prev' | 'goTo', slide?, step? }` JSON. Auto-reconnects on close.
+
+## Plugins
+
+### `presenterMode(options?)`
+
+Sync state between two windows over `BroadcastChannel`.
+
+<ApiTable rows={[
+  { name: 'role', type: "'stage' | 'speaker'", default: "'stage'", description: '`stage` broadcasts; `speaker` listens and follows.' },
+  { name: 'channel', type: 'string', default: "'react-slides'", description: 'BroadcastChannel name.' },
+]} />
+
+### `autoplay(intervalMs)`
+
+Auto-advance every `intervalMs` milliseconds.
+
+```tsx
+plugins={[autoplay(8000)]}
+```
+
+## Hooks
+
+### `useViewport(width?, height?)`
+
+```ts
+const { width, height, scaleFactor, isFullscreen } = useViewport(1920, 1080)
+```
+
+Recomputes on `resize` and `fullscreenchange`. `scaleFactor = min(window.w / width, window.h / height)`.
+
+### `useFullscreen()`
+
+```ts
+const { isFullscreen, enter, exit, toggle } = useFullscreen()
+```
+
+Wraps the Fullscreen API on `document.documentElement`.

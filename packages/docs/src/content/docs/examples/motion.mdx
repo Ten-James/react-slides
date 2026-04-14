@@ -1,0 +1,46 @@
+---
+title: Motion
+description: Animated reveals with Framer Motion presets.
+---
+
+import Demo from '~/components/Demo.astro'
+
+## Built-in presets
+
+<Demo
+  demoId="motion-presets"
+  code={`<MotionFragment animation={fadeIn}><p>fadeIn</p></MotionFragment>
+<MotionFragment animation={slideUp}><p>slideUp</p></MotionFragment>
+<MotionFragment animation={slideLeft}><p>slideLeft</p></MotionFragment>
+<MotionFragment animation={scaleIn}><p>scaleIn</p></MotionFragment>
+<MotionFragment animation={blur}><p>blur</p></MotionFragment>`}
+/>
+
+## Custom preset
+
+```tsx
+import { createMotionPreset, MotionFragment } from '@react-slides/plugin-motion'
+
+const flipIn = createMotionPreset({
+  hidden: { opacity: 0, rotateY: 90 },
+  visible: { opacity: 1, rotateY: 0 },
+  transition: { duration: 0.6 },
+})
+
+<MotionFragment animation={flipIn}>
+  <h2>3D entrance</h2>
+</MotionFragment>
+```
+
+## Separate enter / exit
+
+Pass a `MotionConfig` object instead of a single preset.
+
+```tsx
+<MotionFragment
+  exit={3}
+  animation={{ enter: slideUp, exit: blur, stagger: 0.1 }}
+>
+  <p>Slides up on enter, blurs on exit</p>
+</MotionFragment>
+```

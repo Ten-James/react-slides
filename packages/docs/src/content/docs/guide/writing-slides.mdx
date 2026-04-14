@@ -1,0 +1,87 @@
+---
+title: Writing Slides
+description: Layouts, code reveals, diagrams, and animations.
+---
+
+import Demo from '~/components/Demo.astro'
+
+## Layouts
+
+`@react-slides/components` ships layout primitives. Pass one as `layout` on `<Slide>` or use it directly inside slide content.
+
+<Demo
+  demoId="layout-two-column"
+  code={`<Slide>
+  <TwoColumnLayout
+    left={<h2>Left column</h2>}
+    right={<p>Right column with longer text content.</p>}
+    ratio="2fr 3fr"
+  />
+</Slide>`}
+/>
+
+Available: `CenteredLayout`, `TwoColumnLayout`, `SplitLayout`, `TitleLayout`, `SectionLayout`, `StackLayout`. See the [components reference](../../api/components/).
+
+## Code reveals
+
+`CodeStepper` shows a snippet and reveals or highlights lines step by step. Pair with `ShikiHighlighter` from `@react-slides/plugin-shiki`.
+
+<Demo
+  demoId="code-stepper-counter"
+  code={`<CodeStepper
+  language="tsx"
+  highlighter={ShikiHighlighter}
+  steps={[
+    { lines: [1, 3], highlight: [1] },
+    { lines: [1, 6], highlight: [4, 5, 6] },
+    { lines: [1, 14], highlight: [9, 10, 11, 12, 13] },
+  ]}
+>{code}</CodeStepper>`}
+/>
+
+For side-by-side snapshot comparisons use `CodeDiff` instead.
+
+## Diagrams
+
+`DiagramStepper` orchestrates region visibility for SVGs (and Mermaid via `MermaidAdapter`).
+
+<Demo
+  demoId="diagram-stepper-simple"
+  code={`<DiagramStepper
+  steps={[
+    { show: ['client'] },
+    { show: ['api'] },
+    { show: ['db'], highlight: ['db'] },
+  ]}
+>
+  <svg viewBox="0 0 600 100" width="600">
+    <DiagramRegion id="client">…</DiagramRegion>
+    <DiagramRegion id="api">…</DiagramRegion>
+    <DiagramRegion id="db">…</DiagramRegion>
+  </svg>
+</DiagramStepper>`}
+/>
+
+For Mermaid charts: pass a `MermaidAdapter` as the child and map node IDs via `regionMap`.
+
+## Animations
+
+Replace `Fragment` with `MotionFragment` from `@react-slides/plugin-motion` for Framer Motion animations.
+
+<Demo
+  demoId="writing-motion"
+  code={`<MotionFragment animation={fadeIn}>fadeIn</MotionFragment>
+<MotionFragment animation={slideUp}>slideUp</MotionFragment>`}
+/>
+
+## Speaker notes
+
+Pass `notes` to a `<Slide>` for presenter view.
+
+```tsx
+<Slide notes="Remember to mention the migration deadline.">
+  <h1>Migration plan</h1>
+</Slide>
+```
+
+The `<SpeakerView>` component (from `@react-slides/viewer`) reads notes from the synced state when paired with `presenterMode()`.

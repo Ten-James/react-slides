@@ -1,0 +1,113 @@
+---
+title: Themes
+description: CSS variables, built-in themes, and overrides.
+---
+
+import Demo from '~/components/Demo.astro'
+
+## How themes work
+
+A `Theme` is just a name plus a `Record<string, string>` of CSS variables.
+
+```ts
+interface Theme {
+  name: string
+  variables: Record<string, string>
+  styles?: string  // optional inline CSS injected once
+}
+```
+
+`<ThemeProvider>` wraps children in a `<div data-theme="...">` with the variables applied as inline style. No theme engine, no runtime cost.
+
+## Built-in themes
+
+Five ship from `@react-slides/themes`: `minimal`, `dark`, `light`, `corporate`, `hacker`.
+
+<Demo
+  demoId="theme-dark"
+  code={`<ThemeProvider theme={dark}>
+  <Slide>
+    <h1>Dark theme</h1>
+    <p>Background, foreground, accent — all CSS variables.</p>
+  </Slide>
+</ThemeProvider>`}
+/>
+
+<Demo
+  demoId="theme-minimal"
+  code={`<ThemeProvider theme={minimal}>
+  <Slide>
+    <h1>Minimal theme</h1>
+    <p>Clean, white, blue accent.</p>
+  </Slide>
+</ThemeProvider>`}
+/>
+
+## Standard variables
+
+Every built-in theme provides at least:
+
+| Variable | Purpose |
+|---|---|
+| `--rs-bg` | Slide background |
+| `--rs-fg` | Default foreground/text |
+| `--rs-accent` | Brand/highlight color |
+| `--rs-muted` | Secondary text |
+| `--rs-border` | Hairlines |
+| `--rs-shadow` | Drop shadows |
+| `--rs-radius` | Border radius default |
+| `--rs-code-bg` | Code block background |
+| `--rs-highlight-bg` | Line highlight in CodeStepper |
+| `--rs-fragment-transition` | Fragment fade transition |
+| `--rs-spacing-slide` | Slide padding default |
+| `--rs-font-heading` / `--rs-font-body` / `--rs-font-code` | Type stacks |
+| `--rs-font-size-h1` / `h2` / `h3` / `body` / `code` | Type scale |
+
+## Overriding
+
+Compose with object spread — themes are plain data.
+
+```tsx
+import { dark, defineTheme } from '@react-slides/themes'
+
+const myTheme = defineTheme({
+  ...dark,
+  name: 'my-dark',
+  variables: {
+    ...dark.variables,
+    '--rs-accent': '#ff5722',
+  },
+})
+```
+
+Or change one variable at runtime:
+
+```tsx
+const { setVariable } = useTheme()
+setVariable('--rs-accent', '#ff5722')
+```
+
+## Custom theme from scratch
+
+```tsx
+import { defineTheme, ThemeProvider } from '@react-slides/themes'
+
+const ocean = defineTheme({
+  name: 'ocean',
+  variables: {
+    '--rs-bg': '#001f3f',
+    '--rs-fg': '#7fdbff',
+    '--rs-accent': '#39cccc',
+  },
+})
+
+<ThemeProvider theme={ocean}>…</ThemeProvider>
+```
+
+## Reset CSS
+
+Optionally import the bundled reset:
+
+```tsx
+import '@react-slides/themes/reset.css'
+```
