@@ -8,3 +8,4 @@ coverage/
 *.local
 .react-slides-*
 speaker.html
+packages/docs/src/content/docs/api/generated/
