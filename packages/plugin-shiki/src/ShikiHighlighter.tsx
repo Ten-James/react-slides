@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { createHighlighter } from 'shiki'
+import type { BundledLanguage } from 'shiki'
 import type { HighlighterProps } from '@react-slides/core'
 
 const DEFAULT_THEME = 'github-dark'
@@ -84,9 +85,8 @@ export function ShikiHighlighter({ code, language, lines }: HighlighterProps) {
     )
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const tokens = highlighter.codeToTokens(code, {
-    lang: language as any,
+    lang: language as BundledLanguage,
     theme: DEFAULT_THEME,
   })
 

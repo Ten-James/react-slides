@@ -199,7 +199,7 @@ describe('Fragment visibility integration', () => {
   })
 
   it('fragment with exit disappears', async () => {
-    const { container, next } = renderPresentation(
+    const { next } = renderPresentation(
       <Slide>
         <Fragment exit={3}>
           <span>Temporary</span>
@@ -238,7 +238,7 @@ describe('Fragment visibility integration', () => {
 
 describe('Multi-slide navigation', () => {
   it('navigates between slides after fragments exhausted', async () => {
-    const { container, next } = renderPresentation(
+    const { next } = renderPresentation(
       <>
         <Slide>
           <Fragment>

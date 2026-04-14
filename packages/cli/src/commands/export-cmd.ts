@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import { loadConfig } from '../config.js';
 import { resolveEntry } from '../resolve-entry.js';
 import { reactSlidesPlugin, generateIndexHtml } from '../vite-plugin.js';
+import type { BrowserType } from 'playwright';
 
 async function mergePdfs(inputPaths: string[], outputPath: string): Promise<void> {
   const merged = await PDFDocument.create();
@@ -43,7 +44,7 @@ export async function exportPresentation(
   }
 
   // Dynamic import — playwright is an optional dependency
-  let chromium: typeof import('playwright').chromium;
+  let chromium: BrowserType;
   try {
     const { createRequire } = await import('node:module');
     const req = createRequire(path.resolve(process.cwd(), 'package.json'));
@@ -138,7 +139,6 @@ export async function exportPresentation(
       content: `@media print { @page { size: ${width}px ${height}px; margin: 0; } body { margin: 0; } }`,
     });
 
-    // eslint-disable-next-line no-constant-condition
     while (true) {
       const currentState = await page.evaluate(() => {
         const el = document.querySelector('[data-presentation]');
