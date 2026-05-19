@@ -91,16 +91,10 @@ Set the `base` in `react-slides.config.ts` to `/<repo-name>/`.
 
 ## Speaker / presenter window
 
-Open two windows. Add the `presenterMode()` plugin:
+Use the CLI preview command:
 
-```tsx
-import { presenterMode, SpeakerView } from '@react-slides/viewer'
-
-// Stage window — drives state
-<PresentationViewer plugins={[presenterMode({ role: 'stage' })]}>…</PresentationViewer>
-
-// Speaker window — receives state via BroadcastChannel
-<SpeakerView connection={presenterMode({ role: 'speaker' })} />
+```bash
+react-slides preview
 ```
 
-The CLI's generated index.html sets up the BroadcastChannel automatically. Open `?speaker=1` for the presenter view.
+It serves the presentation and a speaker view, wrapping your slide entry with the same runtime viewer used by `dev`, `build`, and `export`.

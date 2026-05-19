@@ -5,7 +5,8 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { loadConfig } from '../config.js';
 import { resolveEntry } from '../resolve-entry.js';
-import { reactSlidesPlugin, generateIndexHtml } from '../vite-plugin.js';
+import { reactSlidesPlugin, generateIndexHtml, resolveThemeHref } from '../vite-plugin.js';
+import { runRestartableServer } from './restartable-server.js';
 
 export interface DevOptions {
   port?: number;
@@ -20,34 +21,38 @@ export interface DevOptions {
  * and the user's vite config merged in.
  */
 export async function dev(entry?: string, options: DevOptions = {}): Promise<void> {
-  const config = await loadConfig();
-  const resolvedEntry = resolveEntry(entry ?? config.entry);
-
-  // Write a temporary index.html for Vite to use as the entry
   const root = process.cwd();
   const indexHtmlPath = path.resolve(root, 'index.html');
-  const hadExistingIndexHtml = fs.existsSync(indexHtmlPath);
-  if (!hadExistingIndexHtml) {
-    fs.writeFileSync(indexHtmlPath, generateIndexHtml('.react-slides-entry.jsx'), 'utf-8');
-  }
+  const ownsIndexHtml = !fs.existsSync(indexHtmlPath);
 
-  const viteConfig: InlineConfig = {
-    root,
-    configFile: false,
-    server: {
-      port: options.port ?? 3000,
-      open: options.open ?? false,
-      host: options.host ?? false,
-    },
-    plugins: [
-      react(),
-      reactSlidesPlugin({ entry: resolvedEntry }),
-    ],
-    // Merge user's vite config overrides
-    ...(config.vite as InlineConfig | undefined),
-  };
+  async function startServer() {
+    const config = await loadConfig();
+    const resolvedEntry = resolveEntry(entry ?? config.entry);
 
-  try {
+    if (ownsIndexHtml) {
+      fs.writeFileSync(
+        indexHtmlPath,
+        generateIndexHtml('.react-slides-entry.jsx', resolveThemeHref(root, resolvedEntry)),
+        'utf-8',
+      );
+    }
+
+    const viteConfig: InlineConfig = {
+      root,
+      configFile: false,
+      server: {
+        port: options.port ?? 3000,
+        open: options.open ?? false,
+        host: options.host ?? false,
+      },
+      plugins: [
+        react(),
+        reactSlidesPlugin({ entry: resolvedEntry }),
+      ],
+      // Merge user's vite config overrides
+      ...(config.vite as InlineConfig | undefined),
+    };
+
     const server = await createServer(viteConfig);
     await server.listen();
 
@@ -66,19 +71,22 @@ export async function dev(entry?: string, options: DevOptions = {}): Promise<voi
     console.log(`  > Entry:   ${resolvedEntry}`);
     console.log();
 
-    // Clean up temporary index.html on server close
-    if (!hadExistingIndexHtml) {
-      server.httpServer?.on('close', () => {
-        try {
+    return server;
+  }
+
+  try {
+    await runRestartableServer({
+      root,
+      commandName: 'react-slides dev',
+      start: startServer,
+      cleanup: () => {
+        if (ownsIndexHtml && fs.existsSync(indexHtmlPath)) {
           fs.unlinkSync(indexHtmlPath);
-        } catch {
-          // ignore cleanup errors
         }
-      });
-    }
+      },
+    });
   } catch (error) {
-    // Clean up temp index.html on error
-    if (!hadExistingIndexHtml && fs.existsSync(indexHtmlPath)) {
+    if (ownsIndexHtml && fs.existsSync(indexHtmlPath)) {
       fs.unlinkSync(indexHtmlPath);
     }
     throw error;

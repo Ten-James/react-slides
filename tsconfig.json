@@ -5,6 +5,7 @@
   },
   "references": [
     { "path": "packages/core" },
+    { "path": "packages/components" },
     { "path": "packages/viewer" },
     { "path": "packages/cli" },
     { "path": "packages/themes" },

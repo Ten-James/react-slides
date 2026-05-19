@@ -3,9 +3,11 @@ dist/
 *.tsbuildinfo
 .turbo/
 .vite/
+.astro/
 coverage/
 .DS_Store
 *.local
 .react-slides-*
 speaker.html
 packages/docs/src/content/docs/api/generated/
+packages/example/slides.pdf

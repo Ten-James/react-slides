@@ -7,7 +7,6 @@ import {
   usePresentation,
   useSlide,
 } from '@react-slides/core'
-import { PresentationViewer, keyboard, touch } from '@react-slides/viewer'
 import { ThemeProvider, dark } from '@react-slides/themes'
 import { ShikiHighlighter } from '@react-slides/plugin-shiki'
 import { MermaidAdapter } from '@react-slides/plugin-mermaid'
@@ -27,16 +26,7 @@ function SlideCounter() {
 export default function DemoPresentation() {
   return (
     <ThemeProvider theme={dark}>
-      <PresentationViewer
-        controls={[keyboard(), touch()]}
-        slideStyle={{
-          width: '100%', height: '100%',
-          display: 'flex', flexDirection: 'column',
-          justifyContent: 'center', alignItems: 'center', textAlign: 'center',
-          padding: '4rem', boxSizing: 'border-box',
-        }}
-      >
-
+      <>
         <Slide notes="Welcome everyone. Introduce the project and its goals.">
           <h1>react-slides</h1>
           <Fragment><p>A React meta-framework for presentations</p></Fragment>
@@ -181,8 +171,7 @@ function Counter() {
           <h1>react-slides</h1>
           <Fragment><p>pnpm add @react-slides/core @react-slides/viewer</p></Fragment>
         </Slide>
-
-      </PresentationViewer>
+      </>
     </ThemeProvider>
   )
 }

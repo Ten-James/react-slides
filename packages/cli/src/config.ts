@@ -27,7 +27,7 @@ export function defineConfig(config: ReactSlidesConfig): ReactSlidesConfig {
   return config;
 }
 
-const CONFIG_FILENAMES = [
+export const CONFIG_FILENAMES = [
   'react-slides.config.ts',
   'react-slides.config.js',
   'react-slides.config.mjs',

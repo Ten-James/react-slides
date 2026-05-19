@@ -16,7 +16,11 @@
     "format:check": "prettier --check .",
     "test": "pnpm -r run test",
     "typecheck": "pnpm -r run typecheck",
-    "clean": "pnpm -r run clean"
+    "clean": "pnpm -r run clean",
+    "editor": "pnpm --filter @react-slides/editor dev",
+    "docs:dev": "pnpm --filter @react-slides/docs dev",
+    "docs:build": "pnpm --filter @react-slides/docs build",
+    "docs:preview": "pnpm --filter @react-slides/docs preview"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

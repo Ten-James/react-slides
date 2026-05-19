@@ -5,7 +5,8 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { loadConfig } from '../config.js';
 import { resolveEntry } from '../resolve-entry.js';
-import { reactSlidesPlugin, generateIndexHtml } from '../vite-plugin.js';
+import { reactSlidesPlugin, generateIndexHtml, resolveThemeHref } from '../vite-plugin.js';
+import { runRestartableServer } from './restartable-server.js';
 
 export interface PreviewOptions {
   port?: number;
@@ -13,32 +14,37 @@ export interface PreviewOptions {
 }
 
 export async function preview(entry?: string, options: PreviewOptions = {}): Promise<void> {
-  const config = await loadConfig();
-  const resolvedEntry = resolveEntry(entry ?? config.entry);
-
   const root = process.cwd();
   const indexHtmlPath = path.resolve(root, 'index.html');
-  const hadExistingIndexHtml = fs.existsSync(indexHtmlPath);
-  if (!hadExistingIndexHtml) {
-    fs.writeFileSync(indexHtmlPath, generateIndexHtml(), 'utf-8');
-  }
+  const ownsIndexHtml = !fs.existsSync(indexHtmlPath);
 
-  const viteConfig: InlineConfig = {
-    root,
-    configFile: false,
-    server: {
-      port: options.port ?? 3000,
-      open: false,
-      host: options.host ?? false,
-    },
-    plugins: [
-      react(),
-      reactSlidesPlugin({ entry: resolvedEntry, speaker: true }),
-    ],
-    ...(config.vite as InlineConfig | undefined),
-  };
+  async function startServer() {
+    const config = await loadConfig();
+    const resolvedEntry = resolveEntry(entry ?? config.entry);
 
-  try {
+    if (ownsIndexHtml) {
+      fs.writeFileSync(
+        indexHtmlPath,
+        generateIndexHtml('.react-slides-entry.jsx', resolveThemeHref(root, resolvedEntry)),
+        'utf-8',
+      );
+    }
+
+    const viteConfig: InlineConfig = {
+      root,
+      configFile: false,
+      server: {
+        port: options.port ?? 3000,
+        open: false,
+        host: options.host ?? false,
+      },
+      plugins: [
+        react(),
+        reactSlidesPlugin({ entry: resolvedEntry, speaker: true }),
+      ],
+      ...(config.vite as InlineConfig | undefined),
+    };
+
     const server = await createServer(viteConfig);
     await server.listen();
 
@@ -54,13 +60,22 @@ export async function preview(entry?: string, options: PreviewOptions = {}): Pro
     console.log(`  > Entry:        ${resolvedEntry}`);
     console.log();
 
-    if (!hadExistingIndexHtml) {
-      server.httpServer?.on('close', () => {
-        try { fs.unlinkSync(indexHtmlPath); } catch { /* ignore */ }
-      });
-    }
+    return server;
+  }
+
+  try {
+    await runRestartableServer({
+      root,
+      commandName: 'react-slides preview',
+      start: startServer,
+      cleanup: () => {
+        if (ownsIndexHtml && fs.existsSync(indexHtmlPath)) {
+          fs.unlinkSync(indexHtmlPath);
+        }
+      },
+    });
   } catch (error) {
-    if (!hadExistingIndexHtml && fs.existsSync(indexHtmlPath)) {
+    if (ownsIndexHtml && fs.existsSync(indexHtmlPath)) {
       fs.unlinkSync(indexHtmlPath);
     }
     throw error;

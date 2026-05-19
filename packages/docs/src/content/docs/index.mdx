@@ -45,18 +45,17 @@ pnpm add -D @react-slides/cli
 
 ```tsx
 import { Slide, Fragment } from '@react-slides/core'
-import { PresentationViewer, keyboard } from '@react-slides/viewer'
 import { ThemeProvider, dark } from '@react-slides/themes'
 
 export default function MySlides() {
   return (
     <ThemeProvider theme={dark}>
-      <PresentationViewer controls={[keyboard()]}>
+      <>
         <Slide>
           <h1>Hello</h1>
           <Fragment><p>World</p></Fragment>
         </Slide>
-      </PresentationViewer>
+      </>
     </ThemeProvider>
   )
 }

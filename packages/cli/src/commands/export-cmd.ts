@@ -7,7 +7,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { loadConfig } from '../config.js';
 import { resolveEntry } from '../resolve-entry.js';
-import { reactSlidesPlugin, generateIndexHtml } from '../vite-plugin.js';
+import { reactSlidesPlugin, generateIndexHtml, resolveThemeHref } from '../vite-plugin.js';
 import type { BrowserType } from 'playwright';
 
 async function mergePdfs(inputPaths: string[], outputPath: string): Promise<void> {
@@ -78,7 +78,11 @@ export async function exportPresentation(
   const indexHtmlPath = path.resolve(root, 'index.html');
   const hadExisting = fs.existsSync(indexHtmlPath);
   if (!hadExisting) {
-    fs.writeFileSync(indexHtmlPath, generateIndexHtml(), 'utf-8');
+    fs.writeFileSync(
+      indexHtmlPath,
+      generateIndexHtml('.react-slides-entry.jsx', resolveThemeHref(root, resolvedEntry)),
+      'utf-8',
+    );
   }
 
   const viteConfig: InlineConfig = {

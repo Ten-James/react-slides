@@ -15,6 +15,8 @@ pnpm add @react-slides/viewer
 
 Wraps `<Presentation>` with viewport-aware scaling. Fixed authoring resolution (default 1920×1080) scales to fill any screen.
 
+When you use the `react-slides` CLI, it creates this wrapper for `dev`, `build`, `preview`, and `export`. Your `slides.tsx` should export slide content, not its own `<PresentationViewer>`.
+
 ```tsx
 import { PresentationViewer, keyboard } from '@react-slides/viewer'
 

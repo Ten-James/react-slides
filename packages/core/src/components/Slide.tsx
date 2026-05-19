@@ -72,11 +72,12 @@ export function Slide({
   // Sync step count to presentation state machine — only when active.
   // When inactive (returning null), don't reset steps to 0 so prev() navigation
   // can still jump to correct last step of previous slides.
+  const { updateSlideSteps } = presentation
   useEffect(() => {
     if (slideIndex >= 0 && isActive) {
-      presentation.updateSlideSteps(slideIndex, totalSteps)
+      updateSlideSteps(slideIndex, totalSteps)
     }
-  }, [slideIndex, totalSteps, isActive, presentation])
+  }, [slideIndex, totalSteps, isActive, updateSlideSteps])
 
   // --- Context value ---
   const ctxValue: SlideContextValue = useMemo(

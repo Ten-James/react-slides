@@ -8,18 +8,17 @@ import Demo from '~/components/Demo.astro'
 <Demo
   demoId="getting-started-hello"
   code={`import { Slide, Fragment } from '@react-slides/core'
-import { PresentationViewer, keyboard } from '@react-slides/viewer'
 import { ThemeProvider, dark } from '@react-slides/themes'
 
 export default function MySlides() {
   return (
     <ThemeProvider theme={dark}>
-      <PresentationViewer controls={[keyboard()]}>
+      <>
         <Slide>
           <h1>My talk</h1>
           <Fragment><p>Subtitle appears on next step</p></Fragment>
         </Slide>
-      </PresentationViewer>
+      </>
     </ThemeProvider>
   )
 }`}

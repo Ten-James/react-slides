@@ -5,7 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { loadConfig } from '../config.js';
 import { resolveEntry } from '../resolve-entry.js';
-import { reactSlidesPlugin, generateIndexHtml } from '../vite-plugin.js';
+import { reactSlidesPlugin, generateIndexHtml, resolveThemeHref } from '../vite-plugin.js';
 
 export interface BuildOptions {
   out?: string;
@@ -29,7 +29,11 @@ export async function build(entry?: string, options: BuildOptions = {}): Promise
 
   // Write a temporary index.html for Vite to use as the build input
   if (!hadExistingIndexHtml) {
-    fs.writeFileSync(indexHtmlPath, generateIndexHtml(), 'utf-8');
+    fs.writeFileSync(
+      indexHtmlPath,
+      generateIndexHtml('.react-slides-entry.jsx', resolveThemeHref(root, resolvedEntry)),
+      'utf-8',
+    );
   }
 
   const viteConfig: InlineConfig = {

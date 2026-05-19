@@ -1,6 +1,7 @@
 import type { Plugin } from 'vite';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export interface ReactSlidesPluginOptions {
   entry: string;
@@ -18,6 +19,24 @@ export function reactSlidesPlugin(options: ReactSlidesPluginOptions): Plugin {
     tmpFiles.push(p);
   }
 
+  function resolveCliFile(...segments: string[]): string {
+    return path.resolve(path.dirname(fileURLToPath(import.meta.url)), ...segments);
+  }
+
+  function resolveSanitizeUrlShim(): string {
+    const candidates = [
+      resolveCliFile('shims', 'sanitize-url.js'),
+      resolveCliFile('shims', 'sanitize-url.ts'),
+    ];
+
+    const shim = candidates.find((candidate) => fs.existsSync(candidate));
+    if (!shim) {
+      throw new Error('Missing @react-slides/cli sanitize-url shim.');
+    }
+
+    return shim;
+  }
+
   return {
     name: 'react-slides',
     enforce: 'pre',
@@ -30,10 +49,17 @@ export function reactSlidesPlugin(options: ReactSlidesPluginOptions): Plugin {
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import SlidesComponent from ${JSON.stringify(entry)};
+import { PresentationViewer, keyboard, touch } from '@react-slides/viewer';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element');
-createRoot(container).render(React.createElement(SlidesComponent));
+createRoot(container).render(
+  React.createElement(
+    PresentationViewer,
+    { controls: [keyboard(), touch()] },
+    React.createElement(SlidesComponent),
+  ),
+);
 
 // Support ?slide=N&step=S for speaker view iframes
 const params = new URLSearchParams(window.location.search);
@@ -58,6 +84,18 @@ if (import.meta.hot) import.meta.hot.accept();
       }
 
       return {
+        resolve: {
+          alias: [
+            {
+              find: '@braintree/sanitize-url',
+              replacement: resolveSanitizeUrlShim(),
+            },
+            {
+              find: /^dayjs$/,
+              replacement: 'dayjs/esm/index.js',
+            },
+          ],
+        },
         optimizeDeps: command === 'serve' ? {
           include: ['react', 'react-dom/client'],
           exclude: [
@@ -91,18 +129,35 @@ if (import.meta.hot) import.meta.hot.accept();
   };
 }
 
-export function generateIndexHtml(entryScript = '.react-slides-entry.jsx'): string {
+export function resolveThemeHref(root: string, entry: string): string | undefined {
+  const resolvedRoot = path.resolve(root);
+  const entryDir = path.dirname(path.resolve(resolvedRoot, entry));
+  const candidates = [
+    path.resolve(entryDir, 'theme.css'),
+    path.resolve(resolvedRoot, 'theme.css'),
+  ];
+
+  const themePath = candidates.find((candidate) => fs.existsSync(candidate));
+  if (!themePath) return undefined;
+
+  return `/${path.relative(resolvedRoot, themePath).split(path.sep).join('/')}`;
+}
+
+export function generateIndexHtml(
+  entryScript = '.react-slides-entry.jsx',
+  themeHref?: string,
+): string {
+  const themeLink = themeHref
+    ? `    <link rel="stylesheet" href="${themeHref}" />\n`
+    : '';
+
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>React Slides</title>
-    <style>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body, #root { width: 100%; height: 100%; overflow: hidden; }
-      body { background: #000; color: #fff; font-family: system-ui, sans-serif; }
-    </style>
+${themeLink.trimEnd()}
   </head>
   <body>
     <div id="root"></div>

@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { Theme } from './types.js'
 import { ThemeContext } from './context.js'
 import type { ThemeContextValue } from './context.js'
+import './reset.css'
 
 export interface ThemeProviderProps {
   theme: Theme
@@ -31,7 +32,10 @@ export function ThemeProvider({ theme, children }: ThemeProviderProps) {
     [theme.name, mergedVariables, theme.styles, setVariable],
   )
 
-  const style = mergedVariables as CSSProperties
+  const style = {
+    ...(mergedVariables as CSSProperties),
+    display: 'contents',
+  }
 
   return (
     <ThemeContext value={contextValue}>

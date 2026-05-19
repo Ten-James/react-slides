@@ -1,0 +1,173 @@
+---
+title: Components
+description: Layout primitives and slide chrome — when to reach for which.
+---
+
+import Demo from '~/components/Demo.astro'
+
+`@react-slides/components` is a set of presentational primitives that sit on top of `@react-slides/core`. They don't manage state — they compose content inside a `<Slide>`.
+
+```bash
+pnpm add @react-slides/components
+```
+
+All components honour theme variables (`--rs-bg`, `--rs-fg`, `--rs-accent`, `--rs-spacing-slide`) and accept `className` + `style` overrides.
+
+## Layouts
+
+Pick the layout that matches the slide's intent. Each one fills the slide area (`100%` width and height) and applies its own padding.
+
+| Layout              | Use when                                                   |
+|---------------------|------------------------------------------------------------|
+| `CenteredLayout`    | One block of content centred vertically and horizontally.  |
+| `StackLayout`       | Vertical list with controlled gap + alignment.             |
+| `TwoColumnLayout`   | Two grid columns that share a background.                  |
+| `SplitLayout`       | Two panels that need independent backgrounds.              |
+| `TitleLayout`       | Cover or title slide with subtitle and optional footer.    |
+| `SectionLayout`     | Chapter divider with an optional number/label.             |
+
+### Centered
+
+Centres children on both axes. Default padding `4rem`, gap `1rem`.
+
+<Demo
+  demoId="layout-centered"
+  code={`<Slide>
+  <CenteredLayout gap="2rem">
+    <h1>Hello</h1>
+    <p>Centered content.</p>
+  </CenteredLayout>
+</Slide>`}
+/>
+
+### Stack
+
+Vertical flex stack with explicit `gap`, `padding`, and cross-axis alignment (`left` / `center` / `right`). Reach for this when you need deterministic spacing between a few items.
+
+```tsx
+<StackLayout gap="1.5rem" align="left">
+  <h2>Agenda</h2>
+  <ul>
+    <li>State machine</li>
+    <li>Primitives</li>
+    <li>Themes</li>
+  </ul>
+</StackLayout>
+```
+
+### Two-Column
+
+CSS-grid layout with a configurable ratio. `ratio="1fr 2fr"` biases the right column. `align` controls vertical alignment of each cell (`start` / `center` / `end` / `stretch`).
+
+<Demo
+  demoId="layout-two-column"
+  code={`<Slide>
+  <TwoColumnLayout
+    left={<h2>Left</h2>}
+    right={<p>Right column.</p>}
+    ratio="1fr 2fr"
+  />
+</Slide>`}
+/>
+
+### Split
+
+Like `TwoColumnLayout` but each half owns its background — useful for cover-style contrasts (e.g. photo on one side, text on the other).
+
+```tsx
+<SplitLayout
+  left={<h1>Left</h1>}
+  right={<p>Right</p>}
+  leftBg="#0a0a0a"
+  rightBg="var(--rs-accent)"
+  ratio="2fr 3fr"
+/>
+```
+
+### Title
+
+Cover slide: large children at the top, optional `subtitle` below, optional `footer` anchored to the bottom.
+
+<Demo
+  demoId="layout-title"
+  code={`<Slide>
+  <TitleLayout
+    subtitle="A React meta-framework for presentations"
+    footer="2026"
+  >
+    <h1>react-slides</h1>
+  </TitleLayout>
+</Slide>`}
+/>
+
+### Section
+
+Chapter divider. `number` renders above the title (e.g. `"01"`, `"Chapter 2"`).
+
+```tsx
+<SectionLayout number="02">
+  <h1>Primitives</h1>
+</SectionLayout>
+```
+
+## Composing layouts
+
+Layouts nest. Put a `StackLayout` inside a `TwoColumnLayout`'s `left` prop to get a column with controlled item spacing:
+
+```tsx
+<TwoColumnLayout
+  left={
+    <StackLayout gap="0.75rem" align="left">
+      <h2>Features</h2>
+      <ul>…</ul>
+    </StackLayout>
+  }
+  right={<img src="/screenshot.png" alt="" />}
+  ratio="1fr 1fr"
+/>
+```
+
+The editor treats `StackLayout` and the layout components as **containers**: any layer can be nested inside them via the layer tree sidebar.
+
+## Slide chrome
+
+Chrome components render on top of slide content. To get them on every slide, put them inside a shared `<Slide>` wrapper — or render them outside of `<Slide>` once; they read the active index from `usePresentation()`.
+
+### SlideHeader
+
+Top bar with optional logo, title, extra right-side content, and a slide counter.
+
+```tsx
+<SlideHeader
+  logo={<img src="/logo.svg" alt="" height={20} />}
+  title="Talk title"
+  showSlideNumber
+/>
+```
+
+### SlideFooter
+
+Bottom bar with three slots (`left`, `center`, `right`) or a free-form `children`. `showDate` stamps today's date on the left; `showSlideNumber` appends the counter on the right.
+
+```tsx
+<SlideFooter
+  left="© 2026 Example"
+  center="react-slides"
+  right="@handle"
+  showSlideNumber
+/>
+```
+
+### ProgressBar
+
+A thin bar tracking slide progress. Pin to `top` or `bottom`.
+
+```tsx
+<ProgressBar position="top" height={3} color="var(--rs-accent)" />
+```
+
+## See also
+
+- [API reference](../../api/components/) — full prop tables.
+- [Themes](../themes/) — CSS variables that every component reads.
+- [Writing Slides](../writing-slides/) — layouts in context with code reveals and diagrams.

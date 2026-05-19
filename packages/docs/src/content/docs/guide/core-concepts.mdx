@@ -90,11 +90,7 @@ interface NavigationActions {
 
 Built-in controls in `@react-slides/viewer`: `keyboard()`, `touch()`, `hashRouter()`, `remoteControl(url)`.
 
-```tsx
-<PresentationViewer controls={[keyboard(), touch(), hashRouter()]}>
-  …
-</PresentationViewer>
-```
+The CLI installs `keyboard()` and `touch()` for every command (`dev`, `build`, `preview`, `export`) by wrapping your slide entry in `<PresentationViewer>`. Use `<Presentation>` / `<PresentationViewer>` directly only when embedding react-slides without the CLI.
 
 ## Modes
 

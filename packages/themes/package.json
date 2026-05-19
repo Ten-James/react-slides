@@ -1,23 +1,23 @@
 {
   "name": "@react-slides/themes",
-  "version": "0.0.1",
+  "version": "0.0.4",
   "type": "module",
   "license": "MIT",
   "sideEffects": ["*.css"],
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "default": "./src/index.ts"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
-    "./reset.css": "./src/reset.css"
+    "./reset.css": "./dist/reset.css"
   },
-  "main": "src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
-    "dist",
-    "src/reset.css"
+    "dist"
   ],
   "scripts": {
-    "build": "tsc -b",
+    "build": "tsc -b && cp src/reset.css dist/reset.css",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist *.tsbuildinfo"
   },

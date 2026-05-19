@@ -20,6 +20,7 @@ export default defineConfig({
             { label: 'Getting Started', slug: 'guide/getting-started' },
             { label: 'Core Concepts', slug: 'guide/core-concepts' },
             { label: 'Writing Slides', slug: 'guide/writing-slides' },
+            { label: 'Components', slug: 'guide/components' },
             { label: 'Themes', slug: 'guide/themes' },
             { label: 'Deployment', slug: 'guide/deployment' },
           ],

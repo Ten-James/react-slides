@@ -46,18 +46,17 @@ Create `slides.tsx` in your project root:
 
 ```tsx
 import { Slide, Fragment } from '@react-slides/core'
-import { PresentationViewer, keyboard, touch } from '@react-slides/viewer'
 import { ThemeProvider, dark } from '@react-slides/themes'
 
 export default function MySlides() {
   return (
     <ThemeProvider theme={dark}>
-      <PresentationViewer controls={[keyboard(), touch()]}>
+      <>
         <Slide>
           <h1>Hello</h1>
           <Fragment><p>World</p></Fragment>
         </Slide>
-      </PresentationViewer>
+      </>
     </ThemeProvider>
   )
 }
@@ -79,7 +78,7 @@ Live preview:
 react-slides dev
 ```
 
-The CLI auto-detects entry files (`slides.tsx`, `src/slides.tsx`, `presentation.tsx`) and wraps a raw `<Presentation>` in `<PresentationViewer>` if you skipped it.
+The CLI auto-detects entry files (`slides.tsx`, `src/slides.tsx`, `presentation.tsx`) and renders them inside `<PresentationViewer>` with keyboard and touch controls. Do not put `<PresentationViewer>` in your slide file when using the CLI.
 
 ## Build & export
 

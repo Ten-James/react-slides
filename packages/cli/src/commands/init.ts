@@ -98,10 +98,16 @@ export async function init(dir?: string, options: InitOptions = {}): Promise<voi
       'utf-8',
     );
   } else {
-    // Minimal template: slides.tsx at root
+    // Minimal template: slides.tsx and theme.css at root
     fs.writeFileSync(
       path.join(targetDir, 'slides.tsx'),
       generateSlidesTemplate(),
+      'utf-8',
+    );
+
+    fs.writeFileSync(
+      path.join(targetDir, 'theme.css'),
+      generateThemeCss(),
       'utf-8',
     );
   }
@@ -118,11 +124,11 @@ export async function init(dir?: string, options: InitOptions = {}): Promise<voi
 }
 
 function generateSlidesTemplate(): string {
-  return `import { Presentation, Slide, Fragment } from '@react-slides/core'
+  return `import { Slide, Fragment } from '@react-slides/core'
 
 export default function MySlides() {
   return (
-    <Presentation>
+    <>
       <Slide>
         <h1>Welcome</h1>
         <Fragment>
@@ -143,14 +149,24 @@ export default function MySlides() {
       <Slide>
         <h2>Thank You</h2>
       </Slide>
-    </Presentation>
+    </>
   )
 }
 `;
 }
 
 function generateThemeCss(): string {
-  return `/* Custom theme overrides */
+  return `*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
 
 :root {
   --slide-bg: #1a1a2e;

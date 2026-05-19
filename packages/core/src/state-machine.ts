@@ -68,6 +68,7 @@ export function presentationReducer(
         totalSlides: Math.max(0, state.totalSlides - 1),
       }
     case 'UPDATE_SLIDE_STEPS': {
+      if (state.stepsForSlide[action.slideIndex] === action.steps) return state
       const stepsForSlide = [...state.stepsForSlide]
       stepsForSlide[action.slideIndex] = action.steps
       return { ...state, stepsForSlide }
