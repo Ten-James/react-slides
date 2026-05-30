@@ -33,12 +33,17 @@ function CodeStepperWithShiki(props: Omit<CodeStepperProps, 'highlighter'>) {
 export const DEMOS: Record<string, DemoEntry> = {
   // ---------- Guide ----------
   'getting-started-hello': {
-    steps: 1,
+    steps: 2,
     render: () => (
-      <>
-        <h1 style={fg}>Hello</h1>
-        <Fragment><p style={fg}>World</p></Fragment>
-      </>
+      <TitleLayout
+        subtitle={<p style={fg}>The developer-first presentation framework</p>}
+        footer={<p style={fg}>v0.1.0</p>}
+      >
+        <h1 style={fg}>Welcome to React Slides</h1>
+        <Fragment>
+          <p style={fg}>Built with React, Vite, and ❤️</p>
+        </Fragment>
+      </TitleLayout>
     ),
   },
 

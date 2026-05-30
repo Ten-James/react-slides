@@ -1,6 +1,6 @@
 {
   "name": "@react-slides/viewer",
-  "version": "0.0.3",
+  "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
   "license": "MIT",

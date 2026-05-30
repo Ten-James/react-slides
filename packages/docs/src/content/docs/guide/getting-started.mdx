@@ -1,120 +1,96 @@
 ---
 title: Getting Started
-description: Install react-slides, create your first presentation, run the dev server.
+description: Build your first interactive presentation with react-slides in minutes.
 ---
 
 import Demo from '~/components/Demo.astro'
 import { slidesExample } from '~/components/slidesExample'
 
-## Scaffold via CLI
+Welcome to **react-slides**! This tutorial will guide you through creating your first interactive, high-performance presentation using React.
 
-The fastest way — one command scaffolds `package.json`, `react-slides.config.ts`, entry file, and starter slides:
+## Quick Start with the CLI
 
-```bash
-pnpm dlx @react-slides/cli init my-slides
-cd my-slides
-pnpm install
-pnpm dev
-```
+The fastest way to get started is by using our CLI to scaffold a new project. We will create a fresh presentation with everything pre-configured.
 
-Pass `--template full` to include `@react-slides/components`, `plugin-shiki`, `plugin-motion`, and themes pre-wired:
+### 1. Initialize your project
+
+Run the following command in your terminal. We will use the `full` template to include themes and syntax highlighting out of the box:
 
 ```bash
 pnpm dlx @react-slides/cli init my-slides --template full
+cd my-slides
+pnpm install
 ```
 
-## Manual install
+### 2. Start the development server
 
-If you prefer to drop react-slides into an existing project. The minimum you need: `core` (state + components), `viewer` (browser scaling + controls), `cli` (Vite-based dev server).
+Launch the dev server to see your slides in action:
+
+```bash
+pnpm dev
+```
+
+Your browser should automatically open to `http://localhost:3000`. You'll see a starter presentation ready for editing.
+
+## Create your first slide
+
+Open `slides.tsx` (or `src/slides.tsx` if you used the `full` template) in your project root. This is the entry point for your presentation. 
+
+Let's try a more realistic example. Switch to the **Code** tab in the preview below, copy the snippet, and replace the content of your `slides.tsx`:
+
+<Demo
+  demoId="getting-started-hello"
+  code={slidesExample(
+    "import { Slide, Fragment } from '@react-slides/core'\nimport { TitleLayout } from '@react-slides/components'",
+    `<Slide>
+  <TitleLayout
+    subtitle={<p>The developer-first presentation framework</p>}
+    footer={<p>v0.1.0</p>}
+  >
+    <h1>Welcome to React Slides</h1>
+    <Fragment>
+      <p>Built with React, Vite, and ❤️</p>
+    </Fragment>
+  </TitleLayout>
+</Slide>`,
+  )}
+/>
+
+Notice how the `<Fragment>` component automatically creates a new "step" in your slide. When you press the spacebar or right arrow in your browser, the paragraph will appear!
+
+## Common Tasks
+
+### Manual Installation
+
+If you prefer to add `react-slides` to an existing project, install the core packages:
 
 ```bash
 pnpm add @react-slides/core @react-slides/viewer @react-slides/themes
 pnpm add -D @react-slides/cli
 ```
 
-Optional add-ons:
+### Building for Production
+
+When you are ready to share your presentation, build it as a static website:
 
 ```bash
-pnpm add @react-slides/components       # pre-built layouts + chrome
-pnpm add @react-slides/plugin-shiki     # Shiki syntax highlighting
-pnpm add @react-slides/plugin-motion    # Framer Motion presets
-pnpm add @react-slides/plugin-mermaid   # Mermaid diagrams
+pnpm build
 ```
 
-## Your first presentation
+The output will be in the `dist/` folder, ready to be hosted on any static site provider like Netlify or GitHub Pages.
 
-Create `slides.tsx` in your project root:
+### Exporting to PDF
 
-```tsx
-import { Slide, Fragment } from '@react-slides/core'
-import { ThemeProvider, dark } from '@react-slides/themes'
-
-const slides = () => {
-  return (
-    <ThemeProvider theme={dark}>
-      <>
-        <Slide>
-          <h1>Hello</h1>
-          <Fragment><p>World</p></Fragment>
-        </Slide>
-      </>
-    </ThemeProvider>
-  )
-}
-
-export default slides
-```
-
-Live preview:
-
-<Demo
-  demoId="getting-started-hello"
-  code={slidesExample(
-    "import { Slide, Fragment } from '@react-slides/core'",
-    '<Slide>\n  <h1>Hello</h1>\n  <Fragment><p>World</p></Fragment>\n</Slide>',
-  )}
-/>
-
-## Run
+Need a static version of your slides? You can export them to PDF (this requires [Playwright](https://playwright.dev/)):
 
 ```bash
-react-slides dev
+pnpm exec react-slides export --format pdf
 ```
 
-The CLI auto-detects entry files (`slides.tsx`, `src/slides.tsx`, `presentation.tsx`) and renders them inside `<PresentationViewer>` using `controls` and `plugins` from `react-slides.config.ts`. Do not put `<PresentationViewer>` in your slide file when using the CLI.
+## Next Steps
 
-## Build & export
+Now that you have your first presentation running, explore what else you can do:
 
-```bash
-react-slides build               # static HTML to ./dist
-react-slides export --format pdf # requires playwright as peer dep
-react-slides export --format html
-```
-
-## Configuration
-
-`react-slides init` creates `react-slides.config.ts` at the project root. Customize controls, plugins, viewport, and Vite overrides there:
-
-```ts
-// react-slides.config.ts
-import { defineConfig } from '@react-slides/cli'
-import { keyboard, touch } from '@react-slides/viewer'
-
-export default defineConfig({
-  entry: 'slides.tsx',
-  viewport: { width: 1920, height: 1080 },
-  controls: [keyboard(), touch()],
-  plugins: [],
-  vite: {
-    // Custom Vite overrides
-  },
-})
-```
-
-Without a config file, the CLI warns and uses `keyboard()` + `touch()` as defaults.
-
-## Next steps
-
-- [Core concepts](../core-concepts/) — the two-context model, fragments, plugin pattern.
-- [Writing slides](../writing-slides/) — layouts, code reveals, diagrams, animations.
-- [Docs](../../docs/core/) — full surface for every package.
+- [Core Concepts](../core-concepts/) — Understand the state machine and plugin model.
+- [Writing Slides](../writing-slides/) — Master layouts, code reveals, and animations.
+- [Themes](../themes/) — Customise the look and feel of your presentation.

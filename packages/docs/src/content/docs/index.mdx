@@ -1,66 +1,77 @@
 ---
 title: react-slides
-description: React meta-framework for presentations. State machine + primitives, no opinions.
+description: The developer-first React meta-framework for high-performance presentations.
 template: splash
 hero:
   title: react-slides
-  tagline: A React meta-framework for presentations. State machine + primitives — bring your own everything else.
+  tagline: The developer-first React meta-framework for high-performance presentations. State-machine primitives — built for speed, customization, and impact.
   actions:
     - text: Get started
       link: ./guide/getting-started/
       icon: right-arrow
       variant: primary
-    - text: Docs
+    - text: Core API
       link: ./docs/core/
       icon: open-book
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components'
 
-## What it is
+## Why react-slides?
 
-React-first toolkit where slides are just components. Like Radix is to MUI — primitives, not prescriptions. Core has zero non-React deps. Everything else is opt-in.
+A React-first toolkit where slides are just components. Think of it as the Radix UI of presentations—primitives, not prescriptions. The core is lightweight, dependency-free, and built to scale with your ideas.
 
 <CardGrid>
-  <Card title="Composable" icon="puzzle">
-    `Presentation`, `Slide`, `Fragment`, `CodeStepper`, `DiagramStepper` — small pieces, infinite combinations.
+  <Card title="Fully Composable" icon="puzzle">
+    Use `Slide`, `Fragment`, `CodeStepper`, and `DiagramStepper` as building blocks. Infinite flexibility, zero boilerplate.
   </Card>
-  <Card title="State-machine driven" icon="setting">
-    Pure reducer for navigation. `usePresentation()` / `useSlide()` expose everything. Build custom UI from the same hooks.
+  <Card title="State-Driven Logic" icon="setting">
+    A robust state machine handles navigation. Use `usePresentation()` and `useSlide()` hooks to build completely custom interfaces.
   </Card>
-  <Card title="Plugin system" icon="seti:plugin">
-    Drop-in adapters for Shiki, Mermaid, Framer Motion. Write your own — `Plugin` and `ControlAdapter` are tiny interfaces.
+  <Card title="Extensible Plugin System" icon="seti:plugin">
+    First-class support for Shiki, Mermaid, and Framer Motion. Register custom controls or renderers via a tiny, powerful interface.
   </Card>
-  <Card title="Themes are CSS variables" icon="seti:css">
-    No theme engine, no runtime cost. Built-ins: `minimal`, `dark`, `light`, `corporate`, `hacker`. Override one variable or all.
+  <Card title="Zero-Runtime Themes" icon="seti:css">
+    Powered by CSS variables. Choose from built-in themes like `hacker` or `corporate`, or design your own with zero performance cost.
   </Card>
 </CardGrid>
 
-## Quick install
+## Quick Start
+
+The fastest way to launch is with our CLI. It scaffolds a complete project with everything you need:
 
 ```bash
-pnpm add @react-slides/core @react-slides/viewer @react-slides/themes
-pnpm add -D @react-slides/cli
+pnpm dlx @react-slides/cli init my-slides --template full
+cd my-slides && pnpm install && pnpm dev
 ```
+
+### Your first slide
+
+Write your presentation using standard React components and our layout primitives:
 
 ```tsx
 import { Slide, Fragment } from '@react-slides/core'
-import { ThemeProvider, dark } from '@react-slides/themes'
+import { TitleLayout } from '@react-slides/components'
 
 const slides = () => {
   return (
-    <ThemeProvider theme={dark}>
-      <>
-        <Slide>
-          <h1>Hello</h1>
-          <Fragment><p>World</p></Fragment>
-        </Slide>
-      </>
-    </ThemeProvider>
+    <>
+      <Slide>
+        <TitleLayout
+          subtitle={<p>The developer-first presentation framework</p>}
+          footer={<p>v0.1.0</p>}
+        >
+          <h1>Welcome to React Slides</h1>
+          <Fragment>
+            <p>Built with React, Vite, and ❤️</p>
+          </Fragment>
+        </TitleLayout>
+      </Slide>
+    </>
   )
 }
 
 export default slides
 ```
 
-Run `react-slides dev` and you have a presentation.
+Run `pnpm dev` and start building.
