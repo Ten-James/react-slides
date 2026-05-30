@@ -6,7 +6,8 @@ import react from '@astrojs/react'
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
 
 export default defineConfig({
-  site: 'https://example.github.io',
+  site: 'https://ten-james.github.io',
+  base: '/react-slides/',
   integrations: [
     react(),
     starlight({
