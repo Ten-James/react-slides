@@ -24,13 +24,15 @@ Available: `CenteredLayout`, `TwoColumnLayout`, `SplitLayout`, `TitleLayout`, `S
 
 ## Code reveals
 
-`CodeStepper` shows a snippet and reveals or highlights lines step by step. Pair with `ShikiHighlighter` from `@react-slides/plugin-shiki`.
+`CodeStepper` shows a snippet and reveals or highlights lines step by step. Pair with `useShikiHighlighter()` from `@react-slides/plugin-shiki`.
 
 <Demo
   demoId="code-stepper-counter"
-  code={`<CodeStepper
+  code={`const Highlighter = useShikiHighlighter()
+
+<CodeStepper
   language="tsx"
-  highlighter={ShikiHighlighter}
+  highlighter={Highlighter}
   steps={[
     { lines: [1, 3], highlight: [1] },
     { lines: [1, 6], highlight: [4, 5, 6] },

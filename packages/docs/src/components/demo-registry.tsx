@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react'
-import { Fragment, CodeStepper, DiagramStepper, DiagramRegion } from '@react-slides/core'
+import {
+  Fragment, CodeStepper, DiagramStepper, DiagramRegion,
+  type CodeStepperProps,
+} from '@react-slides/core'
 import {
   CenteredLayout, TwoColumnLayout, TitleLayout,
 } from '@react-slides/components'
 import {
   MotionFragment, fadeIn, slideUp, slideLeft, scaleIn, blur, regionFadeIn,
 } from '@react-slides/plugin-motion'
-import { ShikiHighlighter } from '@react-slides/plugin-shiki'
+import { useShikiHighlighter } from '@react-slides/plugin-shiki'
 import { MermaidAdapter } from '@react-slides/plugin-mermaid'
 import { dark, light, minimal, hacker, corporate } from '@react-slides/themes'
 import type { Theme } from '@react-slides/themes'
@@ -21,6 +24,11 @@ export interface DemoEntry {
 }
 
 const fg = { color: 'var(--rs-fg)' }
+
+function CodeStepperWithShiki(props: Omit<CodeStepperProps, 'highlighter'>) {
+  const Highlighter = useShikiHighlighter()
+  return <CodeStepper {...props} highlighter={Highlighter} />
+}
 
 export const DEMOS: Record<string, DemoEntry> = {
   // ---------- Guide ----------
@@ -81,9 +89,8 @@ export const DEMOS: Record<string, DemoEntry> = {
   'code-stepper-basic': {
     steps: 2,
     render: () => (
-      <CodeStepper
+      <CodeStepperWithShiki
         language="ts"
-        highlighter={ShikiHighlighter}
         steps={[
           { lines: [1, 2] },
           { lines: [1, 5], highlight: [3, 4, 5] },
@@ -92,16 +99,15 @@ export const DEMOS: Record<string, DemoEntry> = {
 const b = 2
 function add() {
   return a + b
-}`}</CodeStepper>
+}`}</CodeStepperWithShiki>
     ),
   },
 
   'code-stepper-counter': {
     steps: 3,
     render: () => (
-      <CodeStepper
+      <CodeStepperWithShiki
         language="tsx"
-        highlighter={ShikiHighlighter}
         steps={[
           { lines: [1, 3], highlight: [1] },
           { lines: [1, 6], highlight: [4, 5, 6] },
@@ -121,22 +127,21 @@ function Counter() {
       <button onClick={inc}>+</button>
     </div>
   )
-}`}</CodeStepper>
+}`}</CodeStepperWithShiki>
     ),
   },
 
   'code-stepper-shiki': {
     steps: 1,
     render: () => (
-      <CodeStepper
+      <CodeStepperWithShiki
         language="ts"
-        highlighter={ShikiHighlighter}
         steps={[{ lines: [1, 5] }]}
       >{`function greet(name: string) {
   return 'Hello, ' + name
 }
 
-console.log(greet('world'))`}</CodeStepper>
+console.log(greet('world'))`}</CodeStepperWithShiki>
     ),
   },
 

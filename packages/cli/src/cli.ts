@@ -69,6 +69,6 @@ cli
   });
 
 cli.help();
-cli.version('0.0.8');
+cli.version('0.0.9');
 
 cli.parse();

@@ -177,11 +177,12 @@ function generateSpeakerHtml(): string {
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #111; color: #eee; font-family: system-ui, sans-serif; }
-    .layout { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr auto; height: 100vh; gap: 8px; padding: 8px; }
-    .prev { grid-column: 1; grid-row: 1; border: 2px solid #333; border-radius: 6px; overflow: hidden; opacity: 0.6; position: relative; }
-    .current { grid-column: 2; grid-row: 1; border: 2px solid #38bdf8; border-radius: 6px; overflow: hidden; position: relative; }
-    .next { grid-column: 1; grid-row: 2; border: 2px solid #333; border-radius: 6px; overflow: hidden; opacity: 0.6; position: relative; }
-    .notes { grid-column: 2; grid-row: 2; padding: 16px; background: #1a1a1a; border-radius: 6px; overflow: auto; font-size: 20px; line-height: 1.6; }
+    .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 0.7fr); grid-template-rows: 1fr auto; height: 100vh; gap: 10px; padding: 10px; }
+    .current { grid-column: 1; grid-row: 1; border: 2px solid #38bdf8; border-radius: 6px; overflow: hidden; position: relative; background: #000; }
+    .sidebar { grid-column: 2; grid-row: 1; display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
+    .next { padding: 16px; background: #1a1a1a; border: 1px solid #333; border-radius: 6px; font-size: 18px; line-height: 1.4; }
+    .next strong { display: block; margin-bottom: 8px; color: #38bdf8; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+    .notes { padding: 16px; background: #1a1a1a; border-radius: 6px; overflow: auto; font-size: 20px; line-height: 1.6; }
     .notes:empty::after { content: 'No notes for this slide'; color: #555; font-style: italic; }
     .footer { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-top: 1px solid #333; font-size: 18px; }
     .timer { font-family: monospace; font-size: 28px; color: #38bdf8; }
@@ -191,19 +192,17 @@ function generateSpeakerHtml(): string {
 </head>
 <body>
   <div class="layout">
-    <div class="prev">
-      <span class="label">Previous</span>
-      <iframe id="frame-prev" src="/?slide=0&step=0"></iframe>
-    </div>
     <div class="current">
       <span class="label">Current</span>
       <iframe id="frame-current" src="/"></iframe>
     </div>
-    <div class="next">
-      <span class="label">Next</span>
-      <iframe id="frame-next" src="/?slide=1&step=0"></iframe>
+    <div class="sidebar">
+      <div class="next" id="next">
+        <strong>Next</strong>
+        <span id="next-info">Waiting for slides…</span>
+      </div>
+      <div class="notes" id="notes"></div>
     </div>
-    <div class="notes" id="notes"></div>
     <div class="footer">
       <span id="info">Slide 1 / ?</span>
       <span class="timer" id="timer">00:00</span>
@@ -211,10 +210,9 @@ function generateSpeakerHtml(): string {
   </div>
   <script type="module">
     const frameCurrent = document.getElementById('frame-current');
-    const framePrev = document.getElementById('frame-prev');
-    const frameNext = document.getElementById('frame-next');
     const notesEl = document.getElementById('notes');
     const infoEl = document.getElementById('info');
+    const nextInfoEl = document.getElementById('next-info');
     const timerEl = document.getElementById('timer');
     const startTime = Date.now();
 
@@ -230,9 +228,13 @@ function generateSpeakerHtml(): string {
       if (!NAV_KEYS.includes(e.key)) return;
       e.preventDefault();
       try {
-        frameCurrent.contentWindow.document.dispatchEvent(
-          new KeyboardEvent('keydown', { key: e.key, bubbles: true })
-        );
+        const api = frameCurrent.contentWindow.__reactSlides;
+        if (!api) return;
+        if (['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)) {
+          api.next();
+        } else {
+          api.prev();
+        }
       } catch(err) { /* ignore */ }
     });
 
@@ -257,25 +259,14 @@ function generateSpeakerHtml(): string {
 
         // Update info
         infoEl.textContent = 'Slide ' + (si+1) + ' / ' + total + '  ·  Step ' + step + '/' + maxStep;
+        nextInfoEl.textContent = si + 1 < total
+          ? 'Slide ' + (si + 2) + ' / ' + total
+          : 'End of deck';
 
         // Update notes
         const activeSlide = doc.querySelector('[data-slide-active="true"]');
         const noteEl = activeSlide ? activeSlide.querySelector('[data-slide-notes]') : null;
         notesEl.innerHTML = noteEl ? noteEl.innerHTML : '';
-
-        // Update prev/next iframes via goTo API
-        const prevIdx = Math.max(0, si - 1);
-        const nextIdx = Math.min(si + 1, total - 1);
-
-        try {
-          const prevApi = framePrev.contentWindow.__reactSlides;
-          if (prevApi) prevApi.goTo(prevIdx, 0);
-        } catch(e) {}
-
-        try {
-          const nextApi = frameNext.contentWindow.__reactSlides;
-          if (nextApi) nextApi.goTo(nextIdx, 0);
-        } catch(e) {}
 
       } catch(err) { /* cross-origin or not ready */ }
     }, 200);

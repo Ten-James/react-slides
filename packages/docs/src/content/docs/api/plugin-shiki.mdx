@@ -10,34 +10,39 @@ import { ApiTable } from '~/components/ApiTable'
 pnpm add @react-slides/plugin-shiki shiki
 ```
 
-## `<ShikiHighlighter>`
+## `useShikiHighlighter(config?)`
 
-Lazy-loading highlighter component. Default theme `github-dark`. Loads languages on demand and caches the highlighter instance globally.
+Hook that loads Shiki in the background and returns a `ComponentType<HighlighterProps>` for `CodeStepper` / `CodeDiff`. Call it from a React component (e.g. your presentation root). Default theme `github-dark`; languages load on demand unless preloaded via `langs`.
 
 <Demo
   demoId="code-stepper-shiki"
-  code={`<CodeStepper
-  language="ts"
-  highlighter={ShikiHighlighter}
-  steps={[{ lines: [1, 5] }]}
->{code}</CodeStepper>`}
+  code={`function Slides() {
+  const Highlighter = useShikiHighlighter()
+  return (
+    <CodeStepper
+      language="ts"
+      highlighter={Highlighter}
+      steps={[{ lines: [1, 5] }]}
+    >{code}</CodeStepper>
+  )
+}`}
 />
 
-Implements `HighlighterProps` from `@react-slides/core`. Pass it to `CodeStepper` / `CodeDiff` via the `highlighter` prop.
-
-## `createShikiHighlighter(config?)`
-
-Factory returning a pre-initialised highlighter component. Useful when you want to choose theme and preload languages up front.
-
 ```tsx
-import { createShikiHighlighter } from '@react-slides/plugin-shiki'
+import { useShikiHighlighter } from '@react-slides/plugin-shiki'
 
-const Highlighter = await createShikiHighlighter({
-  theme: 'one-dark-pro',
-  langs: ['typescript', 'rust'],
-})
+export default function Slides() {
+  const Highlighter = useShikiHighlighter({
+    theme: 'one-dark-pro',
+    langs: ['typescript', 'rust'],
+  })
 
-<CodeStepper language="rust" highlighter={Highlighter} steps={[…]}>…</CodeStepper>
+  return (
+    <CodeStepper language="rust" highlighter={Highlighter} steps={[…]}>
+      …
+    </CodeStepper>
+  )
+}
 ```
 
 <ApiTable client:load rows={[

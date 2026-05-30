@@ -8,7 +8,7 @@ import {
   useSlide,
 } from '@react-slides/core'
 import { ThemeProvider, dark } from '@react-slides/themes'
-import { ShikiHighlighter } from '@react-slides/plugin-shiki'
+import { useShikiHighlighter } from '@react-slides/plugin-shiki'
 import { MermaidAdapter } from '@react-slides/plugin-mermaid'
 import { MotionFragment, fadeIn, slideUp, scaleIn, regionFadeIn } from '@react-slides/plugin-motion'
 
@@ -24,6 +24,8 @@ function SlideCounter() {
 }
 
 export default function DemoPresentation() {
+  const Highlighter = useShikiHighlighter()
+
   return (
     <ThemeProvider theme={dark}>
       <>
@@ -52,7 +54,7 @@ export default function DemoPresentation() {
           <p>Progressive code reveal with syntax highlighting via Shiki.</p>
           <CodeStepper
             language="tsx"
-            highlighter={ShikiHighlighter}
+            highlighter={Highlighter}
             steps={[
               { lines: [1, 3] as [number, number], highlight: [1] },
               { lines: [1, 6] as [number, number], highlight: [4, 5, 6] },
