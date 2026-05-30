@@ -1,0 +1,11 @@
+---
+title: "remoteControl()"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+WebSocket client. Server pushes `{ action: 'next' | 'prev' | 'goTo', slide?, step? }` JSON. Auto-reconnects on close.
+
+```ts
+remoteControl('ws://localhost:3001')
+```

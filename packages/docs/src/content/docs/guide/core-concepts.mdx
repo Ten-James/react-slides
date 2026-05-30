@@ -4,6 +4,7 @@ description: The two-context model, fragment auto-inference, plugins, controls.
 ---
 
 import Demo from '~/components/Demo.astro'
+import { slidesExample } from '~/components/slidesExample'
 
 ## Two contexts
 
@@ -35,19 +36,34 @@ Fragments are step-gated children. They register with `SlideContext` in render o
 
 <Demo
   demoId="fragments-auto"
-  code={`<Slide>
+  code={slidesExample(
+    "import { Slide, Fragment } from '@react-slides/core'",
+    `<Slide>
   <h2>Auto-inferred steps</h2>
   <Fragment><p>First</p></Fragment>
   <Fragment><p>Second</p></Fragment>
   <Fragment><p>Third</p></Fragment>
-</Slide>`}
+</Slide>`,
+  )}
 />
 
 `exit` makes a fragment disappear at a later step — useful for replace-in-place reveals.
 
 ```tsx
-<Fragment step={1} exit={3}>Visible on 1–2, gone on 3</Fragment>
-<Fragment step={3}>Replaces the line above</Fragment>
+import { Slide, Fragment } from '@react-slides/core'
+
+const slides = () => {
+  return (
+    <>
+      <Slide>
+        <Fragment step={1} exit={3}>Visible on 1–2, gone on 3</Fragment>
+        <Fragment step={3}>Replaces the line above</Fragment>
+      </Slide>
+    </>
+  )
+}
+
+export default slides
 ```
 
 ## Plugins
@@ -90,7 +106,7 @@ interface NavigationActions {
 
 Built-in controls in `@react-slides/viewer`: `keyboard()`, `touch()`, `hashRouter()`, `remoteControl(url)`.
 
-The CLI installs `keyboard()` and `touch()` for every command (`dev`, `build`, `preview`, `export`) by wrapping your slide entry in `<PresentationViewer>`. Use `<Presentation>` / `<PresentationViewer>` directly only when embedding react-slides without the CLI.
+When using the CLI, controls and plugins come from `react-slides.config.ts` (scaffolded by `react-slides init` with `keyboard()` and `touch()`). The CLI wraps your slide entry in `<PresentationViewer>` and passes `controls` and `plugins` from that file. If no config exists, it warns and falls back to the same defaults. Use `<Presentation>` / `<PresentationViewer>` directly only when embedding react-slides without the CLI.
 
 ## Modes
 

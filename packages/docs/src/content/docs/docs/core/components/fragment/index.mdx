@@ -1,0 +1,25 @@
+---
+title: "<Fragment>"
+---
+
+import Demo from '~/components/Demo.astro'
+import { ApiTable } from '~/components/ApiTable'
+import { slidesExample } from '~/components/slidesExample'
+
+Step-gated child. Auto-assigns a step number based on render order. Pass `step` to override.
+
+<Demo
+  demoId="core-fragment-explicit"
+  code={slidesExample("import { Slide, Fragment } from '@react-slides/core'", "<Slide>\n  <Fragment><p>First (step 1)</p></Fragment>\n  <Fragment><p>Second (step 2)</p></Fragment>\n  <Fragment step={2}><p>Also step 2</p></Fragment>\n  <Fragment><p>Third (step 3)</p></Fragment>\n</Slide>")}
+/>
+
+<ApiTable client:load rows={[
+  { name: "children", type: "ReactNode", required: true, description: "Content shown when active." },
+  { name: "step", type: "number | number[]", description: "Step(s) on which the fragment is visible. Auto-inferred if omitted." },
+  { name: "exit", type: "number", description: "Step on which the fragment disappears." },
+  { name: "as", type: "ElementType", default: "'div'", description: "Element to render." },
+  { name: "className", type: "string", description: "Class always applied." },
+  { name: "activeClassName", type: "string", description: "Class applied when visible." },
+  { name: "exitClassName", type: "string", description: "Class applied after exit." },
+  { name: "style", type: "CSSProperties", description: "Inline styles." },
+]} />

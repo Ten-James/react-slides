@@ -1,0 +1,28 @@
+---
+title: "<PresentationViewer>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Wraps `<Presentation>` with viewport-aware scaling. Fixed authoring resolution (default 1920×1080) scales to fill any screen.
+
+When you use the `react-slides` CLI, it creates this wrapper for `dev`, `build`, `preview`, and `export`. Your `slides.tsx` should export slide content, not its own `<PresentationViewer>`.
+
+```tsx
+import { PresentationViewer, keyboard } from '@react-slides/viewer'
+
+<PresentationViewer
+  controls={[keyboard()]}
+  viewport={{ width: 1920, height: 1080 }}
+>
+  <Slide>…</Slide>
+</PresentationViewer>
+```
+
+Inherits all `<Presentation>` props, plus:
+
+<ApiTable client:load rows={[
+  { name: "viewport", type: "{ width: number; height: number }", default: "{ width: 1920, height: 1080 }", description: "Authoring resolution." },
+  { name: "className", type: "string", description: "Class on the outer container." },
+  { name: "style", type: "CSSProperties", description: "Style on the outer container." },
+]} />

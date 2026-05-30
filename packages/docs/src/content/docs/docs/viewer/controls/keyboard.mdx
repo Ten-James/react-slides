@@ -1,0 +1,17 @@
+---
+title: "keyboard()"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Factory returning a `ControlAdapter`. Pass to `controls` on `<PresentationViewer>` / `<Presentation>`.
+
+```ts
+keyboard({
+  next: ['ArrowRight', 'ArrowDown', ' ', 'PageDown'],
+  prev: ['ArrowLeft', 'ArrowUp', 'PageUp'],
+  overview: ['Escape'],
+})
+```
+
+Defaults shown above. Pass a partial keymap to override only specific bindings.

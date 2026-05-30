@@ -1,0 +1,13 @@
+---
+title: "ControlAdapter"
+description: "Navigation input adapter (keyboard, touch, …)."
+---
+
+Navigation input adapter (keyboard, touch, …).
+
+```ts
+interface ControlAdapter {
+  name: string
+  setup(actions: NavigationActions): void | (() => void)
+}
+```

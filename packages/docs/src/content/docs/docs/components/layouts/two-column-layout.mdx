@@ -1,0 +1,20 @@
+---
+title: "<TwoColumnLayout>"
+---
+
+import Demo from '~/components/Demo.astro'
+import { ApiTable } from '~/components/ApiTable'
+import { slidesExample } from '~/components/slidesExample'
+
+<Demo
+  demoId="layout-two-column"
+  code={slidesExample("import { Slide } from '@react-slides/core'\nimport { TwoColumnLayout } from '@react-slides/components'", "<Slide>\n  <TwoColumnLayout left={<h2>Left</h2>} right={<p>Right</p>} ratio=\"1fr 2fr\" />\n</Slide>")}
+/>
+
+<ApiTable client:load rows={[
+  { name: "left", type: "ReactNode", required: true, description: "Left column." },
+  { name: "right", type: "ReactNode", required: true, description: "Right column." },
+  { name: "ratio", type: "string", default: "'1fr 1fr'", description: "CSS grid-template-columns." },
+  { name: "gap", type: "string", default: "'2rem'", description: "Column gap." },
+  { name: "align", type: "'start' | 'center' | 'end' | 'stretch'", default: "'start'", description: "Vertical alignment." },
+]} />

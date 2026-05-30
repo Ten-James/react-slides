@@ -1,0 +1,12 @@
+---
+title: "<CodeDiff>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Snapshot-based code comparison — each step is its own full snippet.
+
+<ApiTable client:load rows={[
+  { name: "highlighter", type: "ComponentType<HighlighterProps>", description: "Renderer." },
+  { name: "steps", type: "{ code: string; highlight?: number[] }[]", required: true, description: "Snapshots to flip through." },
+]} />

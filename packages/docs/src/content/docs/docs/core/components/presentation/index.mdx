@@ -1,0 +1,29 @@
+---
+title: "<Presentation>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Root container. Owns navigation state, runs plugins, wires controls.
+
+```tsx
+import { Presentation } from '@react-slides/core'
+
+<Presentation
+  controls={[keyboard()]}
+  plugins={[presenterMode()]}
+  onSlideChange={(e) => console.log(e)}
+>
+  <Slide>…</Slide>
+</Presentation>
+```
+
+<ApiTable client:load rows={[
+  { name: "children", type: "ReactNode", required: true, description: "Slides (and any other content)." },
+  { name: "plugins", type: "Plugin[]", description: "Plugins to install on mount." },
+  { name: "controls", type: "ControlAdapter[]", description: "Input adapters (keyboard, touch, hash, …)." },
+  { name: "onSlideChange", type: "(e: NavigationEvent) => void", description: "Fired on every slide transition." },
+  { name: "onStepChange", type: "(e: NavigationEvent) => void", description: "Fired on every step transition." },
+  { name: "startAt", type: "{ slide: number; step?: number }", description: "Initial position. Defaults to 0/0." },
+  { name: "slideStyle", type: "CSSProperties", description: "Default style applied to every slide wrapper." },
+]} />

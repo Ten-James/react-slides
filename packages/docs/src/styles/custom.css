@@ -26,9 +26,7 @@ body, .sl-markdown-content {
 }
 
 .sl-markdown-content h2 {
-  margin-top: 2.5rem;
   padding-top: 0.5rem;
-  border-top: 1px solid var(--sl-color-gray-5);
 }
 
 .sl-markdown-content code,

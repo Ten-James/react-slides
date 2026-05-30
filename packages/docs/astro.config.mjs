@@ -27,21 +27,16 @@ export default defineConfig({
           ],
         },
         {
-          label: 'API Reference',
+          label: 'Docs',
           items: [
-            { label: '@react-slides/core', slug: 'api/core' },
-            { label: '@react-slides/components', slug: 'api/components' },
-            { label: '@react-slides/viewer', slug: 'api/viewer' },
-            { label: '@react-slides/themes', slug: 'api/themes' },
-            { label: '@react-slides/plugin-motion', slug: 'api/plugin-motion' },
-            { label: '@react-slides/plugin-shiki', slug: 'api/plugin-shiki' },
-            { label: '@react-slides/plugin-mermaid', slug: 'api/plugin-mermaid' },
-            { label: '@react-slides/cli', slug: 'api/cli' },
-            {
-              label: 'Generated types',
-              autogenerate: { directory: 'api/generated' },
-              collapsed: true,
-            },
+            { label: 'cli', autogenerate: { directory: 'docs/cli' }, collapsed: true },
+            { label: 'components', autogenerate: { directory: 'docs/components' }, collapsed: true },
+            //{ label: 'core', autogenerate: { directory: 'docs/core' }, collapsed: true },
+            { label: 'plugin-mermaid', autogenerate: { directory: 'docs/plugin-mermaid' }, collapsed: true },
+            { label: 'plugin-motion', autogenerate: { directory: 'docs/plugin-motion' }, collapsed: true },
+            { label: 'plugin-shiki', autogenerate: { directory: 'docs/plugin-shiki' }, collapsed: true },
+            { label: 'themes', autogenerate: { directory: 'docs/themes' }, collapsed: true },
+            { label: 'viewer', autogenerate: { directory: 'docs/viewer' }, collapsed: true },
           ],
         },
         {
@@ -62,7 +57,6 @@ export default defineConfig({
     resolve: {
       alias: { '~': srcDir },
     },
-    // Workspace packages export src/index.ts directly — let Vite compile them on demand.
     ssr: {
       noExternal: [
         '@react-slides/core',

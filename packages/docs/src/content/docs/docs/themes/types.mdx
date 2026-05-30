@@ -1,0 +1,19 @@
+---
+title: "Types"
+description: "Theme definition and context value."
+---
+
+```ts
+interface Theme {
+  name: string
+  variables: Record<string, string>
+  styles?: string
+}
+
+interface ThemeContextValue {
+  name: string
+  variables: Record<string, string>
+  styles?: string
+  setVariable(name: string, value: string): void
+}
+```

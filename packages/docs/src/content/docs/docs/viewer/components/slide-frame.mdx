@@ -1,0 +1,15 @@
+---
+title: "<SlideFrame>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Renders a single slide at fixed dimensions — for thumbnails or embeds.
+
+<ApiTable client:load rows={[
+  { name: "slideIndex", type: "number", required: true, description: "Index of the slide to render." },
+  { name: "step", type: "number", description: "Specific step to render." },
+  { name: "width", type: "number", required: true, description: "Container width (px)." },
+  { name: "height", type: "number", required: true, description: "Container height (px)." },
+  { name: "interactive", type: "boolean", default: "false", description: "Enable pointer events." },
+]} />

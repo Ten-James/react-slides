@@ -1,0 +1,58 @@
+---
+title: "<CodeStepper>"
+---
+
+import Demo from '~/components/Demo.astro'
+import { ApiTable } from '~/components/ApiTable'
+import { slidesExample } from '~/components/slidesExample'
+
+Progressive code reveal with line ranges and highlights.
+
+<Demo
+  demoId="code-stepper-basic"
+  code={`import { Slide, CodeStepper } from '@react-slides/core'
+import { useShikiHighlighter } from '@react-slides/plugin-shiki'
+
+const slides = () => {
+  const Highlighter = useShikiHighlighter()
+  const code = \`function greet(name: string) {
+  console.log('Hello')
+  return 'Hello, ' + name
+}\`
+  return (
+    <>
+      <Slide>
+        <CodeStepper
+          language="ts"
+          highlighter={Highlighter}
+          steps={[
+            { lines: [1, 2] },
+            { lines: [1, 5], highlight: [3, 4, 5] },
+          ]}
+        >{code}</CodeStepper>
+      </Slide>
+    </>
+  )
+}
+
+export default slides`}
+/>
+
+<ApiTable client:load rows={[
+  { name: "children", type: "string", required: true, description: "Source code as a string child." },
+  { name: "language", type: "string", description: "Language for the highlighter." },
+  { name: "highlighter", type: "ComponentType<HighlighterProps>", description: "Renderer — e.g. from useShikiHighlighter()." },
+  { name: "steps", type: "CodeStep[]", required: true, description: "Per-step lines / highlights / focus / annotations." },
+]} />
+
+`CodeStep` shape:
+
+```ts
+interface CodeStep {
+  lines?: [number, number]
+  highlight?: number[]
+  focus?: [number, number]
+  annotation?: ReactNode
+  annotationLine?: number
+}
+```

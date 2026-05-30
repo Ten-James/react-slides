@@ -1,0 +1,15 @@
+---
+title: "NavigationActions"
+description: "Actions passed to control adapters."
+---
+
+Actions passed to control adapters.
+
+```ts
+interface NavigationActions {
+  next(): void
+  prev(): void
+  goTo(slide: number, step?: number): void
+  setMode(mode: PresentationMode): void
+}
+```

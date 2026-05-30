@@ -2,10 +2,36 @@ import type { Plugin } from 'vite';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findConfigFile } from './config.js';
+
+export const VIRTUAL_SETUP_ID = 'virtual:react-slides-setup';
+const RESOLVED_VIRTUAL_SETUP_ID = '\0' + VIRTUAL_SETUP_ID;
+
+const DEFAULT_VIEWPORT = { width: 1920, height: 1080 };
 
 export interface ReactSlidesPluginOptions {
   entry: string;
   speaker?: boolean;
+}
+
+function generateSetupModuleSource(configPath: string | undefined): string {
+  if (configPath) {
+    return `
+import config from ${JSON.stringify(configPath)};
+
+export const controls = config.controls ?? [];
+export const plugins = config.plugins ?? [];
+export const viewport = config.viewport ?? ${JSON.stringify(DEFAULT_VIEWPORT)};
+`.trimStart();
+  }
+
+  return `
+import { keyboard, touch } from '@react-slides/viewer';
+
+export const controls = [keyboard(), touch()];
+export const plugins = [];
+export const viewport = ${JSON.stringify(DEFAULT_VIEWPORT)};
+`.trimStart();
 }
 
 export function reactSlidesPlugin(options: ReactSlidesPluginOptions): Plugin {
@@ -41,6 +67,20 @@ export function reactSlidesPlugin(options: ReactSlidesPluginOptions): Plugin {
     name: 'react-slides',
     enforce: 'pre',
 
+    resolveId(id) {
+      if (id === VIRTUAL_SETUP_ID) {
+        return RESOLVED_VIRTUAL_SETUP_ID;
+      }
+    },
+
+    load(id) {
+      if (id === RESOLVED_VIRTUAL_SETUP_ID) {
+        const projectRoot = root || process.cwd();
+        const configPath = findConfigFile(projectRoot);
+        return generateSetupModuleSource(configPath);
+      }
+    },
+
     config(userConfig, { command }) {
       root = userConfig.root ? path.resolve(userConfig.root) : process.cwd();
 
@@ -49,14 +89,15 @@ export function reactSlidesPlugin(options: ReactSlidesPluginOptions): Plugin {
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import SlidesComponent from ${JSON.stringify(entry)};
-import { PresentationViewer, keyboard, touch } from '@react-slides/viewer';
+import { controls, plugins, viewport } from '${VIRTUAL_SETUP_ID}';
+import { PresentationViewer } from '@react-slides/viewer';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element');
 createRoot(container).render(
   React.createElement(
     PresentationViewer,
-    { controls: [keyboard(), touch()] },
+    { controls, plugins, viewport },
     React.createElement(SlidesComponent),
   ),
 );

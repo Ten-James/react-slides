@@ -1,0 +1,15 @@
+---
+title: "PluginContext"
+description: "API passed to plugin setup."
+---
+
+API passed to plugin setup.
+
+```ts
+interface PluginContext {
+  getState(): PresentationState
+  on(event: 'slideChange' | 'stepChange' | 'modeChange', handler: (e: SlideChangeEvent | StepChangeEvent | ModeChangeEvent) => void): void
+  registerControl(adapter: ControlAdapter): void
+  registerRenderer(name: string, renderer: ComponentType): void
+}
+```

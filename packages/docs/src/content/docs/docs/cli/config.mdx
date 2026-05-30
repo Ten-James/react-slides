@@ -1,0 +1,51 @@
+---
+title: "Configuration"
+description: "Dev server, build, export, init. Wraps Vite."
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+`react-slides.config.ts` (or `.js`, `.mjs`) at the project root. The CLI reads `controls`, `plugins`, and `viewport` from this file when wrapping your slides in `<PresentationViewer>`.
+
+```ts
+import { defineConfig } from '@react-slides/cli'
+import { keyboard, touch, autoplay } from '@react-slides/viewer'
+
+export default defineConfig({
+  entry: 'src/slides.tsx',
+  viewport: { width: 1920, height: 1080 },
+  controls: [keyboard(), touch()],
+  plugins: [autoplay(5000)],
+  vite: {
+    base: '/my-talk/',
+  },
+  export: {
+    pdf: { format: 'A4', quality: 1 },
+  },
+})
+```
+
+If no config file exists, the CLI prints a warning and falls back to `keyboard()` + `touch()` at runtime.
+
+<ApiTable client:load rows={[
+  { name: "entry", type: "string", description: "Path to the slides entry file. Auto-detected when omitted." },
+  { name: "viewport", type: "{ width: number; height: number }", description: "Authoring resolution passed to PresentationViewer." },
+  { name: "controls", type: "ControlAdapter[]", description: "Navigation adapters (keyboard, touch, hashRouter, etc.)." },
+  { name: "plugins", type: "Plugin[]", description: "Presentation plugins (presenterMode, autoplay, etc.)." },
+  { name: "vite", type: "Record<string, unknown>", description: "Vite config overrides (merged)." },
+  { name: "export.pdf", type: "{ format?: string; quality?: number }", description: "PDF export options." },
+]} />
+
+## Programmatic API
+
+Each command is also exported.
+
+```ts
+import { dev, build, exportPresentation, preview, init, defineConfig } from '@react-slides/cli'
+
+await dev('slides.tsx', { port: 3000, open: true, host: false })
+await build('slides.tsx', { out: 'dist', base: '/' })
+await exportPresentation('slides.tsx', { format: 'pdf', out: 'slides.pdf' })
+await preview('slides.tsx', { port: 4173 })
+await init('./my-talk', { template: 'full' })
+```

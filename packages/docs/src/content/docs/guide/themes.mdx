@@ -4,6 +4,7 @@ description: CSS variables, built-in themes, and overrides.
 ---
 
 import Demo from '~/components/Demo.astro'
+import { slidesExample } from '~/components/slidesExample'
 
 ## How themes work
 
@@ -25,22 +26,28 @@ Five ship from `@react-slides/themes`: `minimal`, `dark`, `light`, `corporate`, 
 
 <Demo
   demoId="theme-dark"
-  code={`<ThemeProvider theme={dark}>
+  code={slidesExample(
+    "import { Slide } from '@react-slides/core'\nimport { ThemeProvider, dark } from '@react-slides/themes'",
+    `<ThemeProvider theme={dark}>
   <Slide>
     <h1>Dark theme</h1>
     <p>Background, foreground, accent — all CSS variables.</p>
   </Slide>
-</ThemeProvider>`}
+</ThemeProvider>`,
+  )}
 />
 
 <Demo
   demoId="theme-minimal"
-  code={`<ThemeProvider theme={minimal}>
+  code={slidesExample(
+    "import { Slide } from '@react-slides/core'\nimport { ThemeProvider, minimal } from '@react-slides/themes'",
+    `<ThemeProvider theme={minimal}>
   <Slide>
     <h1>Minimal theme</h1>
     <p>Clean, white, blue accent.</p>
   </Slide>
-</ThemeProvider>`}
+</ThemeProvider>`,
+  )}
 />
 
 ## Standard variables
@@ -90,6 +97,7 @@ setVariable('--rs-accent', '#ff5722')
 ## Custom theme from scratch
 
 ```tsx
+import { Slide } from '@react-slides/core'
 import { defineTheme, ThemeProvider } from '@react-slides/themes'
 
 const ocean = defineTheme({
@@ -101,7 +109,19 @@ const ocean = defineTheme({
   },
 })
 
-<ThemeProvider theme={ocean}>…</ThemeProvider>
+const slides = () => {
+  return (
+    <ThemeProvider theme={ocean}>
+      <>
+        <Slide>
+          <h1>Ocean theme</h1>
+        </Slide>
+      </>
+    </ThemeProvider>
+  )
+}
+
+export default slides
 ```
 
 ## Reset CSS

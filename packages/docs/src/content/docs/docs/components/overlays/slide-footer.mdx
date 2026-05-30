@@ -1,0 +1,16 @@
+---
+title: "<SlideFooter>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Persistent bottom bar.
+
+<ApiTable client:load rows={[
+  { name: "left", type: "ReactNode", description: "Left section." },
+  { name: "center", type: "ReactNode", description: "Center section." },
+  { name: "right", type: "ReactNode", description: "Right section." },
+  { name: "showSlideNumber", type: "boolean", default: "false", description: "Append \"current / total\" on the right." },
+  { name: "showDate", type: "boolean", default: "false", description: "Append today's date on the left." },
+  { name: "children", type: "ReactNode", description: "If provided, replaces left/center/right entirely." },
+]} />

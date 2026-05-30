@@ -1,0 +1,16 @@
+---
+title: "<SlideHeader>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Persistent top bar — title, logo, slide number.
+
+<ApiTable client:load rows={[
+  { name: "title", type: "string", description: "Center text." },
+  { name: "logo", type: "ReactNode", description: "Left-side logo." },
+  { name: "showSlideNumber", type: "boolean", default: "false", description: "Render \"current / total\" on the right." },
+  { name: "children", type: "ReactNode", description: "Extra right-side content (rendered before the slide number)." },
+]} />
+
+Place chrome inside any slide, or once outside `<Slide>` to show on every slide.

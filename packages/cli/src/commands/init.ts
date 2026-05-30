@@ -72,7 +72,7 @@ export async function init(dir?: string, options: InitOptions = {}): Promise<voi
       forceConsistentCasingInFileNames: true,
       isolatedModules: true,
     },
-    include: template === 'full' ? ['src'] : ['.'],
+    include: template === 'full' ? ['src', 'react-slides.config.ts'] : ['.'],
   };
 
   fs.writeFileSync(
@@ -111,6 +111,13 @@ export async function init(dir?: string, options: InitOptions = {}): Promise<voi
       'utf-8',
     );
   }
+
+  const entry = template === 'full' ? 'src/slides.tsx' : 'slides.tsx';
+  fs.writeFileSync(
+    path.join(targetDir, 'react-slides.config.ts'),
+    generateConfigTemplate(entry),
+    'utf-8',
+  );
 
   console.log();
   console.log(`  Project scaffolded in ${targetDir}`);
@@ -152,6 +159,19 @@ export default function MySlides() {
     </>
   )
 }
+`;
+}
+
+function generateConfigTemplate(entry: string): string {
+  return `import { defineConfig } from '@react-slides/cli'
+import { keyboard, touch } from '@react-slides/viewer'
+
+export default defineConfig({
+  entry: '${entry}',
+  viewport: { width: 1920, height: 1080 },
+  controls: [keyboard(), touch()],
+  plugins: [],
+})
 `;
 }
 

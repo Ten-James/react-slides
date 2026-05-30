@@ -1,0 +1,24 @@
+---
+title: "<DiagramStepper>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Coordinate visibility + highlight of regions inside a diagram (SVG, MermaidAdapter, …).
+
+<ApiTable client:load rows={[
+  { name: "children", type: "ReactNode", required: true, description: "Diagram content with `<DiagramRegion>` children." },
+  { name: "steps", type: "DiagramStep[]", required: true, description: "Per-step region show/hide/highlight." },
+  { name: "animation", type: "RegionAnimation", description: "CSS transition preset (see plugin-motion)." },
+]} />
+
+`DiagramStep`:
+
+```ts
+interface DiagramStep {
+  show?: string[]
+  hide?: string[]
+  highlight?: string[]
+  className?: string
+}
+```

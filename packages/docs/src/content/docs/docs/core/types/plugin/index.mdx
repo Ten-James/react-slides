@@ -1,0 +1,13 @@
+---
+title: "Plugin"
+description: "Presentation plugin installed on mount."
+---
+
+Presentation plugin installed on mount.
+
+```ts
+interface Plugin {
+  name: string
+  setup(ctx: PluginContext): void | (() => void)
+}
+```

@@ -1,0 +1,14 @@
+---
+title: "<StackLayout>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Vertical stack with configurable alignment.
+
+<ApiTable client:load rows={[
+  { name: "children", type: "ReactNode", required: true, description: "Stacked items." },
+  { name: "gap", type: "string", default: "'1rem'", description: "Gap between items." },
+  { name: "padding", type: "string", default: "'4rem'", description: "Outer padding." },
+  { name: "align", type: "'left' | 'center' | 'right'", default: "'left'", description: "Cross-axis alignment." },
+]} />

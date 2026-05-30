@@ -1,0 +1,20 @@
+---
+title: "<ThemeProvider>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Applies a theme's variables as inline style on a wrapper `<div data-theme="...">` and provides `ThemeContext`.
+
+```tsx
+import { ThemeProvider, dark } from '@react-slides/themes'
+
+<ThemeProvider theme={dark}>
+  <Slide>…</Slide>
+</ThemeProvider>
+```
+
+<ApiTable client:load rows={[
+  { name: "theme", type: "Theme", required: true, description: "Theme to apply." },
+  { name: "children", type: "ReactNode", required: true, description: "Subtree." },
+]} />

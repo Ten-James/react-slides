@@ -1,0 +1,12 @@
+---
+title: "<SectionLayout>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+For chapter dividers.
+
+<ApiTable client:load rows={[
+  { name: "children", type: "ReactNode", required: true, description: "Section title." },
+  { name: "number", type: "string | number", description: "Optional number/label above the title." },
+]} />

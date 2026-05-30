@@ -1,0 +1,22 @@
+---
+title: "Types"
+description: "Configuration for useShikiHighlighter."
+---
+
+```ts
+interface ShikiConfig {
+  theme?: string
+  themes?: { light: string; dark: string }
+  langs?: string[]
+}
+```
+
+`HighlighterProps` (from `@react-slides/core`):
+
+```ts
+interface HighlighterProps {
+  code: string
+  language: string
+  lines: { number: number; highlighted: boolean; dimmed: boolean }[]
+}
+```

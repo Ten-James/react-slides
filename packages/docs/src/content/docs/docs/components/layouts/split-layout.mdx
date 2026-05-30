@@ -1,0 +1,15 @@
+---
+title: "<SplitLayout>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Two panels with independent backgrounds — for cover-style splits.
+
+<ApiTable client:load rows={[
+  { name: "left", type: "ReactNode", required: true, description: "Left panel." },
+  { name: "right", type: "ReactNode", required: true, description: "Right panel." },
+  { name: "leftBg", type: "string", description: "Left panel background." },
+  { name: "rightBg", type: "string", description: "Right panel background." },
+  { name: "ratio", type: "string", default: "'1fr 1fr'", description: "Column ratio." },
+]} />

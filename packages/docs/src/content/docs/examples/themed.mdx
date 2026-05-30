@@ -4,27 +4,39 @@ description: Switching themes and overriding individual variables.
 ---
 
 import Demo from '~/components/Demo.astro'
+import { slidesExample } from '~/components/slidesExample'
 
 ## Built-in themes
 
 <Demo
   demoId="theme-hacker"
-  code={`<ThemeProvider theme={hacker}>
+  code={slidesExample(
+    "import { Slide, Fragment } from '@react-slides/core'\nimport { ThemeProvider, hacker } from '@react-slides/themes'",
+    `<ThemeProvider theme={hacker}>
   <Slide>
     <h1>Terminal vibes</h1>
     <Fragment><p>Green on black</p></Fragment>
   </Slide>
-</ThemeProvider>`}
+</ThemeProvider>`,
+  )}
 />
 
 <Demo
   demoId="theme-light"
-  code={`<ThemeProvider theme={light}>…</ThemeProvider>`}
+  code={slidesExample(
+    "import { Slide } from '@react-slides/core'\nimport { ThemeProvider, light } from '@react-slides/themes'",
+    `<ThemeProvider theme={light}>
+  <Slide>
+    <h1>Light theme</h1>
+  </Slide>
+</ThemeProvider>`,
+  )}
 />
 
 ## Override one variable
 
 ```tsx
+import { Slide } from '@react-slides/core'
 import { dark, defineTheme, ThemeProvider } from '@react-slides/themes'
 
 const orangeAccent = defineTheme({
@@ -36,25 +48,58 @@ const orangeAccent = defineTheme({
   },
 })
 
-<ThemeProvider theme={orangeAccent}>…</ThemeProvider>
+const slides = () => {
+  return (
+    <ThemeProvider theme={orangeAccent}>
+      <>
+        <Slide>
+          <h1>Orange accent</h1>
+        </Slide>
+      </>
+    </ThemeProvider>
+  )
+}
+
+export default slides
 ```
 
 ## Runtime override
 
 ```tsx
+import { Slide } from '@react-slides/core'
+import { ThemeProvider, dark, useTheme } from '@react-slides/themes'
+
 function AccentSwitcher() {
   const { setVariable } = useTheme()
   return (
-    <button onClick={() => setVariable('--rs-accent', '#22c55e')}>
+    <button type="button" onClick={() => setVariable('--rs-accent', '#22c55e')}>
       Green accent
     </button>
   )
 }
+
+const slides = () => {
+  return (
+    <ThemeProvider theme={dark}>
+      <>
+        <Slide>
+          <h1>Themed slide</h1>
+          <AccentSwitcher />
+        </Slide>
+      </>
+    </ThemeProvider>
+  )
+}
+
+export default slides
 ```
 
 ## Custom theme
 
 ```tsx
+import { Slide } from '@react-slides/core'
+import { defineTheme, ThemeProvider } from '@react-slides/themes'
+
 const ocean = defineTheme({
   name: 'ocean',
   variables: {
@@ -64,4 +109,18 @@ const ocean = defineTheme({
     '--rs-muted': '#39476a',
   },
 })
+
+const slides = () => {
+  return (
+    <ThemeProvider theme={ocean}>
+      <>
+        <Slide>
+          <h1>Ocean</h1>
+        </Slide>
+      </>
+    </ThemeProvider>
+  )
+}
+
+export default slides
 ```

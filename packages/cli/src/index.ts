@@ -1,6 +1,6 @@
 // Programmatic API for @react-slides/cli
 
-export { defineConfig } from './config.js';
+export { defineConfig, loadConfig, findConfigFile } from './config.js';
 export type { ReactSlidesConfig } from './config.js';
 
 export { dev } from './commands/dev.js';

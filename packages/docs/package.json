@@ -6,10 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "node scripts/gen-api.mjs && astro build",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "gen:api": "node scripts/gen-api.mjs",
     "typecheck": "astro check"
   },
   "dependencies": {
@@ -33,8 +32,6 @@
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typedoc": "^0.28.0",
-    "typedoc-plugin-markdown": "^4.11.0",
     "typescript": "^5.7.0"
   }
 }

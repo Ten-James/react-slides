@@ -1,0 +1,11 @@
+---
+title: "<ProgressBar>"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+<ApiTable client:load rows={[
+  { name: "position", type: "'top' | 'bottom'", default: "'bottom'", description: "Edge to anchor to." },
+  { name: "height", type: "number | string", default: "4", description: "Bar height (px or any CSS length)." },
+  { name: "color", type: "string", default: "'var(--rs-accent)'", description: "Fill color." },
+]} />

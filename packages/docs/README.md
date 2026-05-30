@@ -38,21 +38,20 @@ To add one:
    ```mdx
    import Demo from '~/components/Demo.astro'
 
+   import { slidesExample } from '~/components/slidesExample'
+
    <Demo
      demoId="my-cool-demo"
-     code={`<Slide>...</Slide>`}
+     code={slidesExample(
+       "import { Slide, Fragment } from '@react-slides/core'",
+       '<Slide>...</Slide>',
+     )}
    />
    ```
 
 The pattern keeps all React JSX out of MDX prop expressions so Astro's
 SSR pass never tries to render context-dependent components like
 `<Fragment>` or `<MotionFragment>` outside of their `<Slide>`.
-
-## Auto-generated type reference
-
-`pnpm --filter @react-slides/docs gen:api` runs typedoc over every public
-package and writes the result to `src/content/docs/api/generated/`.
-The build script does this automatically before `astro build`.
 
 ## Deploy
 

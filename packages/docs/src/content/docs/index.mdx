@@ -10,8 +10,8 @@ hero:
       link: ./guide/getting-started/
       icon: right-arrow
       variant: primary
-    - text: API reference
-      link: ./api/core/
+    - text: Docs
+      link: ./docs/core/
       icon: open-book
 ---
 
@@ -47,7 +47,7 @@ pnpm add -D @react-slides/cli
 import { Slide, Fragment } from '@react-slides/core'
 import { ThemeProvider, dark } from '@react-slides/themes'
 
-export default function MySlides() {
+const slides = () => {
   return (
     <ThemeProvider theme={dark}>
       <>
@@ -59,6 +59,8 @@ export default function MySlides() {
     </ThemeProvider>
   )
 }
+
+export default slides
 ```
 
 Run `react-slides dev` and you have a presentation.

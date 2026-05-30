@@ -1,0 +1,12 @@
+---
+title: "presenterMode()"
+---
+
+import { ApiTable } from '~/components/ApiTable'
+
+Sync state between two windows over `BroadcastChannel`.
+
+<ApiTable client:load rows={[
+  { name: "role", type: "'stage' | 'speaker'", default: "'stage'", description: "`stage` broadcasts; `speaker` listens and follows." },
+  { name: "channel", type: "string", default: "'react-slides'", description: "BroadcastChannel name." },
+]} />

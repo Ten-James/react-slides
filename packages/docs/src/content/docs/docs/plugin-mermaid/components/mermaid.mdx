@@ -1,0 +1,57 @@
+---
+title: "<MermaidAdapter>"
+---
+
+import Demo from '~/components/Demo.astro'
+import { ApiTable } from '~/components/ApiTable'
+import { slidesExample } from '~/components/slidesExample'
+
+Renders a Mermaid chart and bridges its rendered nodes/edges to `DiagramStepper` regions.
+
+<Demo
+  demoId="mermaid-flow"
+  code={`import { Slide, DiagramStepper } from '@react-slides/core'
+import { MermaidAdapter } from '@react-slides/plugin-mermaid'
+import { regionFadeIn } from '@react-slides/plugin-motion'
+
+const slides = () => {
+  return (
+    <>
+      <Slide>
+        <DiagramStepper
+          animation={regionFadeIn}
+          steps={[
+            { show: ['comp'] },
+            { show: ['hook', 'edge1'] },
+            { show: ['dom', 'edge2'], highlight: ['dom'] },
+          ]}
+        >
+          <MermaidAdapter
+            chart={\`graph LR
+A[Component] -->|calls| B[Hook]
+B -->|updates| C[DOM]\`}
+            regionMap={{
+              A: 'comp', B: 'hook', C: 'dom',
+              'A-B': 'edge1', 'B-C': 'edge2',
+            }}
+            config={{ theme: 'dark' }}
+          />
+        </DiagramStepper>
+      </Slide>
+    </>
+  )
+}
+
+export default slides`}
+/>
+
+<ApiTable client:load rows={[
+  { name: "chart", type: "string", required: true, description: "Mermaid chart definition." },
+  { name: "regionMap", type: "Record<string, string>", required: true, description: "Map Mermaid node/edge IDs to DiagramStepper region IDs." },
+  { name: "config", type: "Record<string, unknown>", description: "Pass-through Mermaid configuration." },
+  { name: "className", type: "string", description: "Class on the wrapping div." },
+]} />
+
+## Region IDs
+
+For nodes, the Mermaid node identifier (e.g. `A`). For edges, the convention is `<source>-<target>` (e.g. `A-B`). Inspect the rendered SVG if you're unsure.
