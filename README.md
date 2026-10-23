@@ -62,6 +62,7 @@ pnpm dlx @react-slides/cli init my-slides --template full
 | --- | --- |
 | `react-slides dev` | Dev server with HMR |
 | `react-slides build` | Static export to `dist/` |
+| `react-slides preview` | Serve the `dist/` build locally |
 | `react-slides export` | PDF or HTML export (PDF needs Playwright) |
 
 ## This repository

@@ -52,9 +52,10 @@ function resolvePluginPrebundles(root: string): string[] {
   return include;
 }
 
+export const SPEAKER_HTML = 'speaker.html';
+
 export interface ReactSlidesPluginOptions {
   entry: string;
-  speaker?: boolean;
 }
 
 function generateSetupModuleSource(configPath: string | undefined): string {
@@ -77,9 +78,19 @@ export const viewport = ${JSON.stringify(DEFAULT_VIEWPORT)};
 `.trimStart();
 }
 
+function isSpeakerRequest(url: string | undefined, base: string): boolean {
+  const pathname = url?.split('?')[0];
+  return (
+    pathname === `${base}speaker` ||
+    pathname === `${base}speaker/` ||
+    pathname === `${base}${SPEAKER_HTML}`
+  );
+}
+
 export function reactSlidesPlugin(options: ReactSlidesPluginOptions): Plugin {
-  const { entry, speaker = false } = options;
+  const { entry } = options;
   let root = '';
+  let base = '/';
   const tmpFiles: string[] = [];
 
   function writeTmp(name: string, content: string) {
@@ -163,10 +174,6 @@ if (targetSlide != null) {
 if (import.meta.hot) import.meta.hot.accept();
 `.trimStart());
 
-      if (speaker) {
-        writeTmp('speaker.html', generateSpeakerHtml());
-      }
-
       return {
         resolve: {
           alias: [
@@ -187,14 +194,26 @@ if (import.meta.hot) import.meta.hot.accept();
       };
     },
 
+    configResolved(config) {
+      base = config.base;
+    },
+
     configureServer(server) {
-      if (!speaker) return;
-      // Redirect /speaker to /speaker.html (Vite serves .html files natively)
-      server.middlewares.use((req, _res, next) => {
-        if (req.url === '/speaker' || req.url === '/speaker/') {
-          req.url = '/speaker.html';
-        }
-        next();
+      // Speaker view, served from memory so nothing is written to the project.
+      server.middlewares.use((req, res, next) => {
+        if (!isSpeakerRequest(req.url, server.config.base)) return next();
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end(generateSpeakerHtml(server.config.base));
+      });
+    },
+
+    generateBundle() {
+      // Ship the speaker view with the build, so `react-slides preview` and
+      // static hosts serve it next to the deck.
+      this.emitFile({
+        type: 'asset',
+        fileName: SPEAKER_HTML,
+        source: generateSpeakerHtml(base),
       });
     },
 
@@ -244,7 +263,11 @@ ${themeLink.trimEnd()}
 `;
 }
 
-function generateSpeakerHtml(): string {
+function generateSpeakerHtml(base: string): string {
+  // An absolute base locates the deck up front; with a relative base ('./')
+  // the deck is resolved next to the speaker page at runtime.
+  const deckSrc = base.startsWith('/') ? ` src="${base}"` : '';
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -271,7 +294,7 @@ function generateSpeakerHtml(): string {
   <div class="layout">
     <div class="current">
       <span class="label">Current</span>
-      <iframe id="frame-current" src="/"></iframe>
+      <iframe id="frame-current"${deckSrc}></iframe>
     </div>
     <div class="sidebar">
       <div class="next" id="next">
@@ -287,6 +310,9 @@ function generateSpeakerHtml(): string {
   </div>
   <script type="module">
     const frameCurrent = document.getElementById('frame-current');
+    if (!frameCurrent.hasAttribute('src')) {
+      frameCurrent.src = location.pathname.replace(/speaker(\\.html)?\\/?$/, '');
+    }
     const notesEl = document.getElementById('notes');
     const infoEl = document.getElementById('info');
     const nextInfoEl = document.getElementById('next-info');

@@ -49,13 +49,25 @@ cli
   });
 
 cli
-  .command('preview [entry]', 'Start presenter mode with speaker view')
-  .option('--port <port>', 'Port number', { default: 3000 })
+  .command('preview', 'Serve the production build (run `build` first)')
+  .option('--port <port>', 'Port number', { default: 4173 })
   .option('--host', 'Expose to network')
-  .action(async (entry: string | undefined, options: { port: number; host: boolean }) => {
-    await preview(entry, {
+  .option('--open', 'Open browser on start')
+  .option('--out <dir>', 'Directory to serve', { default: 'dist' })
+  .option('--base <path>', 'Base URL the build was made with', { default: '/' })
+  .action(async (options: { port: number; host: boolean; open: boolean; out: string; base: string }) => {
+    if (cli.args.length > 0) {
+      console.warn(
+        `  Ignoring "${cli.args.join(' ')}": preview serves the existing build. ` +
+          'Pass the entry to `react-slides build` instead.',
+      );
+    }
+    await preview({
       port: options.port,
       host: options.host,
+      open: options.open,
+      out: options.out,
+      base: options.base,
     });
   });
 
@@ -71,4 +83,14 @@ cli
 cli.help();
 cli.version('0.1.0');
 
-cli.parse();
+cli.parse(process.argv, { run: false });
+
+try {
+  await cli.runMatchedCommand();
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error();
+  console.error(message.replace(/^/gm, '  '));
+  console.error();
+  process.exit(1);
+}

@@ -88,12 +88,15 @@ jobs:
 
 Set the `base` in `react-slides.config.ts` to `/<repo-name>/`.
 
-## Speaker / presenter window
-
-Use the CLI preview command:
+## Preview the build
 
 ```bash
+react-slides build
 react-slides preview
 ```
 
-It serves the presentation and a speaker view, wrapping your slide entry with the same runtime viewer used by `dev`, `build`, and `export`.
+Serves `dist/` at `http://localhost:4173/`, under the same base path as the build.
+
+## Speaker / presenter window
+
+Open `/speaker` next to the deck. `react-slides dev` and `react-slides preview` serve it there, and `react-slides build` writes it to `dist/speaker.html`, so a deployed deck has it at `speaker.html` too.

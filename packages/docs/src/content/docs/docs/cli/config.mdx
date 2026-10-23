@@ -46,6 +46,8 @@ import { dev, build, exportPresentation, preview, init, defineConfig } from '@re
 await dev('slides.tsx', { port: 3000, open: true, host: false })
 await build('slides.tsx', { out: 'dist', base: '/' })
 await exportPresentation('slides.tsx', { format: 'pdf', out: 'slides.pdf' })
-await preview('slides.tsx', { port: 4173 })
+await preview({ port: 4173, out: 'dist' })
 await init('./my-talk', { template: 'full' })
 ```
+
+The programmatic API is Node-only. In the browser (where `react-slides.config.ts` is also bundled), `@react-slides/cli` resolves to a lightweight module that only exports `defineConfig`.

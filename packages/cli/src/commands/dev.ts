@@ -3,7 +3,7 @@ import type { InlineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import fs from 'node:fs';
-import { loadConfig } from '../config.js';
+import { loadConfig, withUserViteConfig } from '../config.js';
 import { resolveEntry } from '../resolve-entry.js';
 import { reactSlidesPlugin, generateIndexHtml, resolveThemeHref } from '../vite-plugin.js';
 import { runRestartableServer } from './restartable-server.js';
@@ -37,37 +37,34 @@ export async function dev(entry?: string, options: DevOptions = {}): Promise<voi
       );
     }
 
-    const viteConfig: InlineConfig = {
-      root,
-      configFile: false,
-      server: {
-        port: options.port ?? 3000,
-        open: options.open ?? false,
-        host: options.host ?? false,
+    const viteConfig: InlineConfig = withUserViteConfig(
+      {
+        root,
+        configFile: false,
+        server: {
+          port: options.port ?? 3000,
+          open: options.open ?? false,
+          host: options.host ?? false,
+        },
+        plugins: [
+          react(),
+          reactSlidesPlugin({ entry: resolvedEntry }),
+        ],
       },
-      plugins: [
-        react(),
-        reactSlidesPlugin({ entry: resolvedEntry }),
-      ],
-      // Merge user's vite config overrides
-      ...(config.vite as InlineConfig | undefined),
-    };
+      config,
+    );
 
     const server = await createServer(viteConfig);
     await server.listen();
 
-    const info = server.config.server;
-    const port = server.config.server.port ?? 3000;
-    const host = typeof info.host === 'string' ? info.host : 'localhost';
-    const protocol = server.config.server.https ? 'https' : 'http';
+    const urls = server.resolvedUrls ?? { local: [], network: [] };
 
     console.log();
     console.log(`  react-slides dev server running`);
     console.log();
-    console.log(`  > Local:   ${protocol}://${host}:${port}/`);
-    if (options.host) {
-      console.log(`  > Network: use --host to expose`);
-    }
+    for (const url of urls.local) console.log(`  > Local:   ${url}`);
+    for (const url of urls.network) console.log(`  > Network: ${url}`);
+    if (urls.local[0]) console.log(`  > Speaker: ${urls.local[0]}speaker`);
     console.log(`  > Entry:   ${resolvedEntry}`);
     console.log();
 

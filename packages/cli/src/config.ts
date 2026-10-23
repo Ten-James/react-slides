@@ -1,10 +1,25 @@
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+import { mergeConfig } from 'vite';
+import type { InlineConfig } from 'vite';
 import type { ReactSlidesConfig } from './define-config.js';
 
 export { defineConfig } from './define-config.js';
 export type { ReactSlidesConfig } from './define-config.js';
+
+/**
+ * Apply the `vite` key of react-slides.config on top of the CLI's own Vite
+ * settings. Nested objects are merged and arrays such as `plugins` are
+ * concatenated, so an override never drops the CLI's plugins or server
+ * options.
+ */
+export function withUserViteConfig(
+  cliConfig: InlineConfig,
+  config: ReactSlidesConfig,
+): InlineConfig {
+  return config.vite ? mergeConfig(cliConfig, config.vite as InlineConfig) : cliConfig;
+}
 
 export const CONFIG_FILENAMES = [
   'react-slides.config.ts',
