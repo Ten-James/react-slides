@@ -26,7 +26,10 @@ async function renderPresentation(ui: React.ReactElement) {
 
   const position = () => {
     const el = result.container.querySelector('[data-presentation]')
-    return [Number(el?.getAttribute('data-slide-index')), Number(el?.getAttribute('data-step-index'))]
+    return [
+      Number(el?.getAttribute('data-slide-index')),
+      Number(el?.getAttribute('data-step-index')),
+    ]
   }
   return {
     ...result,
@@ -50,9 +53,15 @@ function Diagram({ steps = diagramSteps }: { steps?: DiagramStep[] }) {
   return (
     <DiagramStepper steps={steps}>
       <svg>
-        <DiagramRegion id="client"><rect /></DiagramRegion>
-        <DiagramRegion id="api"><rect /></DiagramRegion>
-        <DiagramRegion id="db"><rect /></DiagramRegion>
+        <DiagramRegion id="client">
+          <rect />
+        </DiagramRegion>
+        <DiagramRegion id="api">
+          <rect />
+        </DiagramRegion>
+        <DiagramRegion id="db">
+          <rect />
+        </DiagramRegion>
       </svg>
     </DiagramStepper>
   )
@@ -144,7 +153,9 @@ describe('steppers register their steps with the slide', () => {
     const { next, position } = await renderPresentation(
       <>
         <Slide>
-          <Fragment><p>Intro</p></Fragment>
+          <Fragment>
+            <p>Intro</p>
+          </Fragment>
           <Diagram />
         </Slide>
         <Slide>

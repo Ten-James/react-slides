@@ -53,7 +53,7 @@ describe('useShikiHighlighter', () => {
     ])
   })
 
-  it('renders blank lines as a line break so they keep their height', { timeout: 30_000 }, async () => {
+  it('keeps blank lines as line breaks', { timeout: 30_000 }, async () => {
     const lines = await renderLines([{ lines: [1, 5] }])
 
     expect(lines.map(({ text }) => text)).toEqual([

@@ -31,7 +31,9 @@ describe('ThemeProvider reset', () => {
     const styles = resetStyles()
     expect(styles).toHaveLength(1)
     // Earlier in the document, so user rules of equal specificity win
-    expect(styles[0]!.compareDocumentPosition(userCss) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(
+      styles[0]!.compareDocumentPosition(userCss) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
   })
 
   it('keeps the slide scope out of selector specificity', () => {

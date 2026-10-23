@@ -24,7 +24,9 @@ const steps: DiagramStep[] = [{ show: ['a'] }, { show: ['b'] }]
 
 async function renderDeck(ui: React.ReactElement) {
   let next: (() => void) | undefined
-  const controls = [{ name: 'test', setup: (actions: { next(): void }) => void (next = actions.next) }]
+  const controls = [
+    { name: 'test', setup: (actions: { next(): void }) => void (next = actions.next) },
+  ]
   const result = render(<Presentation controls={controls}>{ui}</Presentation>)
   await act(async () => {})
   return { ...result, next: () => act(async () => next?.()) }
