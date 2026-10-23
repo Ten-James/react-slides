@@ -6,6 +6,8 @@ import { ApiTable } from '~/components/ApiTable'
 
 Coordinate visibility + highlight of regions inside a diagram (SVG, MermaidAdapter, …).
 
+Each diagram step is one slide step. The stepper registers its step count with the enclosing `<Slide>`, so no `steps` prop is needed on the slide.
+
 <ApiTable client:load rows={[
   { name: "children", type: "ReactNode", required: true, description: "Diagram content with `<DiagramRegion>` children." },
   { name: "steps", type: "DiagramStep[]", required: true, description: "Per-step region show/hide/highlight." },

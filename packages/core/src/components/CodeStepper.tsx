@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
-import { useSlide } from '../hooks.js'
+import { useSlide, useSlideSteps } from '../hooks.js'
 import type { CodeStepperProps } from '../types.js'
 
 /**
- * Progressive code reveal. Each CodeStep maps to one presentation step.
+ * Progressive code reveal. Each CodeStep maps to one presentation step
+ * (reserved on the slide, so `<Slide>` needs no `steps` prop).
  * BYO highlighter component, or falls back to plain <pre><code>.
  */
 export function CodeStepper({
@@ -13,6 +14,7 @@ export function CodeStepper({
   steps,
 }: CodeStepperProps): ReactNode {
   const { stepIndex } = useSlide()
+  useSlideSteps(steps.length)
 
   const allLines = code.split('\n')
   const currentStepIndex = Math.max(0, Math.min(stepIndex - 1, steps.length - 1))

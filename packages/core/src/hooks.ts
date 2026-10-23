@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useId, useLayoutEffect } from 'react'
 import { DiagramStepperContext, PresentationContext, SlideContext } from './contexts.js'
 import type { PresentationContextValue, SlideContextValue } from './types.js'
 import { isFragmentVisible } from './utils.js'
@@ -32,6 +32,20 @@ export function usePresentationSlide(): PresentationContextValue & SlideContextV
   const presentation = usePresentation()
   const slide = useSlide()
   return { ...presentation, ...slide }
+}
+
+/**
+ * @internal Reserve `count` steps on the enclosing slide, so a `<Slide>`
+ * without an explicit `steps` prop advances through a stepper component.
+ */
+export function useSlideSteps(count: number): void {
+  const id = useId()
+  const { registerSteps, unregisterSteps } = useSlide()
+
+  useLayoutEffect(() => {
+    registerSteps(id, count)
+    return () => unregisterSteps(id)
+  }, [id, count, registerSteps, unregisterSteps])
 }
 
 /**

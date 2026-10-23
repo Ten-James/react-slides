@@ -1,12 +1,13 @@
 import { useMemo } from 'react'
 import type { ReactNode } from 'react'
 import { DiagramStepperContext } from '../contexts.js'
-import { useSlide } from '../hooks.js'
+import { useSlide, useSlideSteps } from '../hooks.js'
 import type { DiagramStepperContextValue, DiagramStepperProps } from '../types.js'
 
 /**
  * Orchestrates diagram region visibility across steps.
  * Wraps children with DiagramStepperContext.
+ * Reserves one slide step per diagram step.
  */
 export function DiagramStepper({
   children,
@@ -14,6 +15,7 @@ export function DiagramStepper({
   animation,
 }: DiagramStepperProps): ReactNode {
   const { stepIndex } = useSlide()
+  useSlideSteps(steps.length)
 
   const ctxValue: DiagramStepperContextValue = useMemo(() => {
     // Accumulate visibility: start with empty, apply steps up to current
@@ -45,7 +47,7 @@ export function DiagramStepper({
       className: currentStep?.className,
       animation,
     }
-  }, [stepIndex, steps])
+  }, [stepIndex, steps, animation])
 
   return (
     <DiagramStepperContext value={ctxValue}>

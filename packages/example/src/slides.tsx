@@ -49,7 +49,7 @@ export default function DemoPresentation() {
           <Fragment step={3}><p>Replaces both above at step 3</p></Fragment>
         </Slide>
 
-        <Slide steps={3}>
+        <Slide>
           <h2>CodeStepper</h2>
           <p>Progressive code reveal with syntax highlighting via Shiki.</p>
           <CodeStepper
@@ -77,7 +77,7 @@ function Counter() {
 }`}</CodeStepper>
         </Slide>
 
-        <Slide steps={3}>
+        <Slide>
           <h2>DiagramStepper</h2>
           <p>SVG diagrams with progressive region reveal.</p>
           <DiagramStepper
@@ -111,7 +111,7 @@ function Counter() {
           </DiagramStepper>
         </Slide>
 
-        <Slide steps={3}>
+        <Slide>
           <h2>MermaidAdapter</h2>
           <p>Mermaid diagrams with progressive region reveal.</p>
           <DiagramStepper

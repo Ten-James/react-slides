@@ -50,6 +50,10 @@ export interface SlideContextValue {
   /** @internal */
   registerFragment(id: string, explicitStep?: number): number
   unregisterFragment(id: string): void
+  /** @internal — reserve `count` steps (CodeStepper, CodeDiff, DiagramStepper) */
+  registerSteps(id: string, count: number): void
+  /** @internal */
+  unregisterSteps(id: string): void
   notes?: ReactNode
   meta?: Record<string, unknown>
 }
