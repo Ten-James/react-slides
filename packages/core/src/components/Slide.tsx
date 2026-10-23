@@ -61,6 +61,8 @@ export function Slide({
   // useLayoutEffect runs after all children render but before paint,
   // so fragmentMapRef has all registrations by this point.
   const [computedSteps, setComputedSteps] = useState(0)
+  // Mirrors computedSteps so unchanged totals don't schedule a re-render
+  const computedStepsRef = useRef(0)
 
   const syncComputedSteps = useCallback(() => {
     let max = 0
@@ -70,8 +72,10 @@ export function Slide({
     for (const count of stepperMapRef.current.values()) {
       if (count > max) max = count
     }
-    // Bails out without re-rendering when the total is unchanged
-    setComputedSteps(max)
+    if (max !== computedStepsRef.current) {
+      computedStepsRef.current = max
+      setComputedSteps(max)
+    }
   }, [])
 
   const registerSteps = useCallback((stepperId: string, count: number): void => {
