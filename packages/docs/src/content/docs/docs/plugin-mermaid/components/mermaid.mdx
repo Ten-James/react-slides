@@ -6,7 +6,7 @@ import Demo from '~/components/Demo.astro'
 import { ApiTable } from '~/components/ApiTable'
 import { slidesExample } from '~/components/slidesExample'
 
-Renders a Mermaid chart and bridges its rendered nodes/edges to `DiagramStepper` regions.
+Renders a Mermaid chart. Inside a `DiagramStepper`, the nodes/edges listed in `regionMap` become regions revealed step by step; outside one, the whole chart is shown.
 
 <Demo
   demoId="mermaid-flow"
@@ -47,10 +47,33 @@ export default slides`}
 
 <ApiTable client:load rows={[
   { name: "chart", type: "string", required: true, description: "Mermaid chart definition." },
-  { name: "regionMap", type: "Record<string, string>", required: true, description: "Map Mermaid node/edge IDs to DiagramStepper region IDs." },
+  { name: "regionMap", type: "Record<string, string>", description: "Map Mermaid node/edge IDs to DiagramStepper region IDs. Unmapped elements stay visible." },
   { name: "config", type: "Record<string, unknown>", description: "Pass-through Mermaid configuration." },
   { name: "className", type: "string", description: "Class on the wrapping div." },
 ]} />
+
+The chart is rendered again only when the content of `chart`, `config` or `regionMap` changes. Step changes just toggle region visibility, and inline objects are fine.
+
+## Static chart
+
+Without a `DiagramStepper` the chart renders fully visible:
+
+```tsx
+import { Slide } from '@react-slides/core'
+import { MermaidAdapter } from '@react-slides/plugin-mermaid'
+
+const slides = () => {
+  return (
+    <>
+      <Slide>
+        <MermaidAdapter chart={`graph LR\n  A[Client] --> B[Server]`} />
+      </Slide>
+    </>
+  )
+}
+
+export default slides
+```
 
 ## Region IDs
 

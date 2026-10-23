@@ -139,6 +139,17 @@ function Counter() {
         </Slide>
 
         <Slide>
+          <h2>Static Mermaid chart</h2>
+          <p>Outside a DiagramStepper, MermaidAdapter renders the whole chart.</p>
+          <MermaidAdapter
+            chart={`sequenceDiagram
+  Speaker->>Deck: next()
+  Deck-->>Audience: reveal step`}
+            config={{ theme: 'dark' }}
+          />
+        </Slide>
+
+        <Slide>
           <h2>MotionFragment</h2>
           <p>Framer Motion presets for animated reveals.</p>
           <MotionFragment animation={fadeIn}><p>fadeIn</p></MotionFragment>
