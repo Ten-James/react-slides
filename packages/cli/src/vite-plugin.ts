@@ -14,6 +14,7 @@ const EXCLUDED_FROM_PREBUNDLE = [
   // Imported by react-slides.config.ts; its browser entry has no dependencies.
   '@react-slides/cli',
   '@react-slides/core',
+  '@react-slides/components',
   '@react-slides/viewer',
   '@react-slides/themes',
   '@react-slides/plugin-shiki',
