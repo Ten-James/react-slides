@@ -111,6 +111,21 @@ describe('MermaidAdapter', () => {
     expect(regionVisibility(container)).toEqual({ a: 'true', b: 'false' })
   })
 
+  it('logs and clears the chart when Mermaid fails to render', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.mocked(mermaid.render).mockRejectedValueOnce(new Error('Parse error'))
+
+    const { container } = render(<MermaidAdapter chart="not a chart" />)
+    await act(async () => {})
+
+    expect(container.firstElementChild?.innerHTML).toBe('')
+    expect(consoleError).toHaveBeenCalledWith(
+      '[MermaidAdapter] Failed to render Mermaid chart:',
+      expect.any(Error),
+    )
+    consoleError.mockRestore()
+  })
+
   it('re-renders when the chart changes', async () => {
     const { rerender } = render(<MermaidAdapter chart={chart} />)
     await act(async () => {})

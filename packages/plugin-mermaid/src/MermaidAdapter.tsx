@@ -80,15 +80,17 @@ export function MermaidAdapter({
     const chartConfig = JSON.parse(configKey) as Record<string, unknown> | null
     const regions = JSON.parse(regionMapKey) as Record<string, string>
 
-    renderChart(chart, chartConfig).then(
-      (svg) => {
+    async function renderMermaid(target: HTMLDivElement): Promise<void> {
+      try {
+        const svg = await renderChart(chart, chartConfig)
+
         if (cancelled) return
 
-        container.innerHTML = svg
+        target.innerHTML = svg
 
         // Walk SVG and wrap matched elements with region groups
         for (const [mermaidId, regionId] of Object.entries(regions)) {
-          const elements = findMermaidElements(container, mermaidId)
+          const elements = findMermaidElements(target, mermaidId)
           if (elements.length > 0) {
             for (const element of elements) {
               wrapWithRegionGroup(element, regionId)
@@ -100,16 +102,17 @@ export function MermaidAdapter({
           }
         }
 
-        if (stepperRef.current) applyRegionState(container, stepperRef.current)
-      },
-      (error: unknown) => {
+        if (stepperRef.current) applyRegionState(target, stepperRef.current)
+      } catch (error: unknown) {
         if (cancelled) return
 
         console.error('[MermaidAdapter] Failed to render Mermaid chart:', error)
 
-        container.innerHTML = ''
-      },
-    )
+        target.innerHTML = ''
+      }
+    }
+
+    void renderMermaid(container)
 
     return () => {
       cancelled = true
