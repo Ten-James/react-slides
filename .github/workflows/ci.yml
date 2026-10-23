@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm -r --filter "!@react-slides/docs" --filter "!@react-slides/example" run build
+
+      - run: pnpm typecheck
+
+      - run: pnpm test
+
+      # Packed manifests and the versions already on npm must agree on the
+      # @react-slides/* versions they depend on (scripts/check-package-deps.mjs).
+      - run: pnpm check:packages --registry

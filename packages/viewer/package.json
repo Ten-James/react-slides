@@ -21,7 +21,7 @@
     "clean": "rm -rf dist *.tsbuildinfo"
   },
   "dependencies": {
-    "@react-slides/core": "workspace:*"
+    "@react-slides/core": "workspace:^"
   },
   "peerDependencies": {
     "react": "^19.0.0",
