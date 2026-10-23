@@ -34,10 +34,10 @@ export default function MySlides() {
 
       <Slide>
         <h2>Fragments</h2>
-        <Fragment order={1}>
+        <Fragment step={1}>
           <p>First point</p>
         </Fragment>
-        <Fragment order={2}>
+        <Fragment step={2}>
           <p>Second point</p>
         </Fragment>
       </Slide>
