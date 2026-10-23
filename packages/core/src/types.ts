@@ -145,8 +145,14 @@ export interface FragmentProps {
 // ---------- Code primitives ----------
 
 export interface HighlighterProps {
+  /** Code to render. `CodeStepper` passes only the lines of the current step's range. */
   code: string
   language: string
+  /**
+   * One entry per line of `code`, in order. `number` is the line's 1-based
+   * position in the full snippet (e.g. 3–5 for a step with `lines: [3, 5]`),
+   * so look tokens up by index, not by `number`.
+   */
   lines: { number: number; highlighted: boolean; dimmed: boolean }[]
 }
 

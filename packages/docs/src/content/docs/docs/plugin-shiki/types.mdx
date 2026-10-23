@@ -20,3 +20,5 @@ interface HighlighterProps {
   lines: { number: number; highlighted: boolean; dimmed: boolean }[]
 }
 ```
+
+`CodeStepper` passes only the lines of the current step's range as `code`, and `lines[i]` describes line `i` of `code`. `number` is the line's position in the full snippet (3–5 for a step with `lines: [3, 5]`): use it for line numbers, and look tokens up by index when writing your own highlighter.
