@@ -28,8 +28,8 @@ export const ocean = defineTheme({
 
 ## Reset CSS
 
+`<ThemeProvider>` includes the reset unless you pass `reset={false}`. Without a `ThemeProvider`, import it directly:
+
 ```ts
 import '@react-slides/themes/reset.css'
 ```
-
-A minimal reset bundled separately so you can opt in.

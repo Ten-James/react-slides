@@ -17,7 +17,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc -b && cp src/reset.css dist/reset.css",
+    "build": "tsc -b && node scripts/emit-reset-css.mjs",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist *.tsbuildinfo"
   },
