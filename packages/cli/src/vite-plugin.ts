@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findConfigFile } from './config.js';
@@ -8,6 +9,48 @@ export const VIRTUAL_SETUP_ID = 'virtual:react-slides-setup';
 const RESOLVED_VIRTUAL_SETUP_ID = '\0' + VIRTUAL_SETUP_ID;
 
 const DEFAULT_VIEWPORT = { width: 1920, height: 1080 };
+
+const EXCLUDED_FROM_PREBUNDLE = [
+  // Imported by react-slides.config.ts; its browser entry has no dependencies.
+  '@react-slides/cli',
+  '@react-slides/core',
+  '@react-slides/viewer',
+  '@react-slides/themes',
+  '@react-slides/plugin-shiki',
+  '@react-slides/plugin-mermaid',
+  '@react-slides/plugin-motion',
+];
+
+// Dependencies of excluded plugins that still need pre-bundling. Vite never
+// optimizes imports made from inside node_modules by an excluded package, so
+// these would be served unbundled and their CommonJS dependencies would fail
+// to load (e.g. mermaid → "fastdom does not provide an export named default").
+const PLUGIN_DEPS_TO_PREBUNDLE: Record<string, string[]> = {
+  '@react-slides/plugin-mermaid': ['mermaid'],
+};
+
+/**
+ * `optimizeDeps.include` entries for the plugins installed in `root`, in the
+ * nested `plugin > dep` form so they resolve even when the dependency is not
+ * hoisted (pnpm). Plugins that aren't installed are skipped.
+ */
+function resolvePluginPrebundles(root: string): string[] {
+  const require = createRequire(path.join(root, 'package.json'));
+  const include: string[] = [];
+
+  for (const [pluginName, deps] of Object.entries(PLUGIN_DEPS_TO_PREBUNDLE)) {
+    try {
+      require.resolve(pluginName);
+    } catch {
+      continue;
+    }
+    for (const dep of deps) {
+      include.push(`${pluginName} > ${dep}`);
+    }
+  }
+
+  return include;
+}
 
 export interface ReactSlidesPluginOptions {
   entry: string;
@@ -138,15 +181,8 @@ if (import.meta.hot) import.meta.hot.accept();
           ],
         },
         optimizeDeps: command === 'serve' ? {
-          include: ['react', 'react-dom/client'],
-          exclude: [
-            '@react-slides/core',
-            '@react-slides/viewer',
-            '@react-slides/themes',
-            '@react-slides/plugin-shiki',
-            '@react-slides/plugin-mermaid',
-            '@react-slides/plugin-motion',
-          ],
+          include: ['react', 'react-dom/client', ...resolvePluginPrebundles(root)],
+          exclude: EXCLUDED_FROM_PREBUNDLE,
         } : undefined,
       };
     },
