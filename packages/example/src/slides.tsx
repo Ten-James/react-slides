@@ -59,6 +59,7 @@ export default function DemoPresentation() {
               { lines: [1, 3] as [number, number], highlight: [1] },
               { lines: [1, 6] as [number, number], highlight: [4, 5, 6] },
               { lines: [1, 10] as [number, number], highlight: [8, 9, 10] },
+              { lines: [8, 15] as [number, number], highlight: [10, 11, 12] },
             ]}
           >{`import { useState } from 'react'
 
