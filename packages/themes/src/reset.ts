@@ -1,4 +1,7 @@
-/* @react-slides/themes base reset + default slide typography */
+// Base reset + default slide typography, injected by <ThemeProvider> unless
+// `reset={false}`. The build also writes it to dist/reset.css, exported as
+// `@react-slides/themes/reset.css` for manual import.
+export const resetCss = `/* @react-slides/themes base reset + default slide typography */
 
 /* ===== Global Reset ===== */
 
@@ -20,7 +23,7 @@ body {
 
 /* ===== Theme Root ===== */
 
-[data-theme] {
+:where([data-theme]) {
   background: var(--rs-bg);
   color: var(--rs-fg);
   font-family: var(--rs-font-body);
@@ -30,58 +33,60 @@ body {
 
 /* ===== Fragment Transitions ===== */
 
-[data-fragment] {
+:where([data-fragment]) {
   transition: var(--rs-fragment-transition);
 }
 
 /* ============================================================
    Everything below is scoped to [data-slide] so styles only
    apply inside slides and never leak into surrounding UI.
+   :where() keeps the scope out of the specificity, so your own
+   selectors (e.g. ".title h2", "ul.clean") override these.
    ============================================================ */
 
 /* ----- Headings ----- */
 
-[data-slide] h1,
-[data-slide] h2,
-[data-slide] h3,
-[data-slide] h4,
-[data-slide] h5,
-[data-slide] h6 {
+:where([data-slide]) h1,
+:where([data-slide]) h2,
+:where([data-slide]) h3,
+:where([data-slide]) h4,
+:where([data-slide]) h5,
+:where([data-slide]) h6 {
   font-family: var(--rs-font-heading);
   line-height: 1.2;
   overflow-wrap: break-word;
   color: var(--rs-fg);
 }
 
-[data-slide] h1 {
+:where([data-slide]) h1 {
   font-size: var(--rs-font-size-h1);
   font-weight: 700;
   margin-bottom: 1.5rem;
   letter-spacing: -0.02em;
 }
 
-[data-slide] h2 {
+:where([data-slide]) h2 {
   font-size: var(--rs-font-size-h2);
   font-weight: 600;
   margin-bottom: 1.25rem;
 }
 
-[data-slide] h3 {
+:where([data-slide]) h3 {
   font-size: var(--rs-font-size-h3);
   font-weight: 600;
   margin-bottom: 1rem;
 }
 
-[data-slide] h4,
-[data-slide] h5,
-[data-slide] h6 {
+:where([data-slide]) h4,
+:where([data-slide]) h5,
+:where([data-slide]) h6 {
   font-weight: 600;
   margin-bottom: 0.75rem;
 }
 
 /* ----- Paragraphs ----- */
 
-[data-slide] p {
+:where([data-slide]) p {
   font-family: var(--rs-font-body);
   font-size: var(--rs-font-size-body);
   line-height: 1.6;
@@ -92,69 +97,69 @@ body {
 
 /* ----- Lists ----- */
 
-[data-slide] ul,
-[data-slide] ol {
+:where([data-slide]) ul,
+:where([data-slide]) ol {
   margin: 0.5rem 0;
   padding-left: 1.5em;
   color: var(--rs-fg);
 }
 
-[data-slide] ul {
+:where([data-slide]) ul {
   list-style-type: disc;
 }
 
-[data-slide] ol {
+:where([data-slide]) ol {
   list-style-type: decimal;
 }
 
-[data-slide] li {
+:where([data-slide]) li {
   margin-bottom: 0.5rem;
   line-height: 1.6;
 }
 
-[data-slide] li:last-child {
+:where([data-slide]) li:last-child {
   margin-bottom: 0;
 }
 
 /* Nested lists */
-[data-slide] ul ul,
-[data-slide] ol ol,
-[data-slide] ul ol,
-[data-slide] ol ul {
+:where([data-slide]) ul ul,
+:where([data-slide]) ol ol,
+:where([data-slide]) ul ol,
+:where([data-slide]) ol ul {
   margin: 0.25rem 0;
   font-size: 0.95em;
 }
 
-[data-slide] ul ul {
+:where([data-slide]) ul ul {
   list-style-type: circle;
 }
 
-[data-slide] ul ul ul {
+:where([data-slide]) ul ul ul {
   list-style-type: square;
 }
 
-[data-slide] ol ol {
+:where([data-slide]) ol ol {
   list-style-type: lower-alpha;
 }
 
-[data-slide] ol ol ol {
+:where([data-slide]) ol ol ol {
   list-style-type: lower-roman;
 }
 
 /* ----- Inline Elements ----- */
 
-[data-slide] strong,
-[data-slide] b {
+:where([data-slide]) strong,
+:where([data-slide]) b {
   font-weight: 600;
   color: var(--rs-fg);
 }
 
-[data-slide] em,
-[data-slide] i {
+:where([data-slide]) em,
+:where([data-slide]) i {
   font-style: italic;
 }
 
-[data-slide] code {
+:where([data-slide]) code {
   font-family: var(--rs-font-code);
   font-size: 0.9em;
   background: var(--rs-code-bg);
@@ -162,30 +167,30 @@ body {
   padding: 0.15em 0.4em;
 }
 
-[data-slide] a {
+:where([data-slide]) a {
   color: var(--rs-accent);
   text-decoration: none;
   transition: color 0.15s ease, text-decoration 0.15s ease;
 }
 
-[data-slide] a:hover,
-[data-slide] a:focus-visible {
+:where([data-slide]) a:hover,
+:where([data-slide]) a:focus-visible {
   text-decoration: underline;
 }
 
-[data-slide] mark {
+:where([data-slide]) mark {
   background: var(--rs-highlight-bg);
   color: inherit;
   padding: 0.1em 0.3em;
   border-radius: calc(var(--rs-radius) / 2);
 }
 
-[data-slide] small {
+:where([data-slide]) small {
   font-size: 0.85em;
   color: var(--rs-muted);
 }
 
-[data-slide] kbd {
+:where([data-slide]) kbd {
   font-family: var(--rs-font-code);
   font-size: 0.85em;
   background: var(--rs-code-bg);
@@ -197,45 +202,45 @@ body {
   white-space: nowrap;
 }
 
-[data-slide] samp {
+:where([data-slide]) samp {
   font-family: var(--rs-font-code);
   font-size: var(--rs-font-size-code);
 }
 
-[data-slide] abbr[title] {
+:where([data-slide]) abbr[title] {
   text-decoration: underline dotted;
   cursor: help;
 }
 
-[data-slide] del,
-[data-slide] s {
+:where([data-slide]) del,
+:where([data-slide]) s {
   text-decoration: line-through;
   opacity: 0.7;
 }
 
-[data-slide] ins {
+:where([data-slide]) ins {
   text-decoration: underline;
 }
 
-[data-slide] sub,
-[data-slide] sup {
+:where([data-slide]) sub,
+:where([data-slide]) sup {
   font-size: 0.75em;
   line-height: 0;
   position: relative;
   vertical-align: baseline;
 }
 
-[data-slide] sup {
+:where([data-slide]) sup {
   top: -0.5em;
 }
 
-[data-slide] sub {
+:where([data-slide]) sub {
   bottom: -0.25em;
 }
 
 /* ----- Block: Pre / Code Blocks ----- */
 
-[data-slide] pre {
+:where([data-slide]) pre {
   font-family: var(--rs-font-code);
   font-size: var(--rs-font-size-code);
   background: var(--rs-code-bg);
@@ -247,7 +252,7 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
-[data-slide] pre code {
+:where([data-slide]) pre code {
   background: none;
   padding: 0;
   font-size: inherit;
@@ -256,7 +261,7 @@ body {
 
 /* ----- Block: Blockquote ----- */
 
-[data-slide] blockquote {
+:where([data-slide]) blockquote {
   border-left: 4px solid var(--rs-accent);
   padding: 0.75em 1.25em;
   color: var(--rs-muted);
@@ -264,15 +269,15 @@ body {
   margin: 1rem 0;
 }
 
-[data-slide] blockquote p {
+:where([data-slide]) blockquote p {
   margin-bottom: 0.5rem;
 }
 
-[data-slide] blockquote p:last-child {
+:where([data-slide]) blockquote p:last-child {
   margin-bottom: 0;
 }
 
-[data-slide] blockquote cite {
+:where([data-slide]) blockquote cite {
   display: block;
   margin-top: 0.5rem;
   font-size: 0.85em;
@@ -282,7 +287,7 @@ body {
 
 /* ----- Block: Horizontal Rule ----- */
 
-[data-slide] hr {
+:where([data-slide]) hr {
   border: none;
   border-top: 1px solid var(--rs-border);
   margin: 1.5em 0;
@@ -290,34 +295,34 @@ body {
 
 /* ----- Block: Table ----- */
 
-[data-slide] table {
+:where([data-slide]) table {
   border-collapse: collapse;
   width: 100%;
   margin: 1rem 0;
   font-size: 0.95em;
 }
 
-[data-slide] th,
-[data-slide] td {
+:where([data-slide]) th,
+:where([data-slide]) td {
   border: 1px solid var(--rs-border);
   padding: 0.6em 0.85em;
   text-align: left;
 }
 
-[data-slide] th {
+:where([data-slide]) th {
   font-weight: 600;
   background: var(--rs-code-bg);
 }
 
-[data-slide] thead th {
+:where([data-slide]) thead th {
   border-bottom-width: 2px;
 }
 
-[data-slide] tbody tr:nth-child(even) {
+:where([data-slide]) tbody tr:nth-child(even) {
   background: color-mix(in srgb, var(--rs-code-bg) 40%, transparent);
 }
 
-[data-slide] caption {
+:where([data-slide]) caption {
   font-size: 0.85em;
   color: var(--rs-muted);
   padding: 0.5em 0;
@@ -327,25 +332,25 @@ body {
 
 /* ----- Images & Media ----- */
 
-[data-slide] img,
-[data-slide] picture,
-[data-slide] video,
-[data-slide] canvas,
-[data-slide] svg {
+:where([data-slide]) img,
+:where([data-slide]) picture,
+:where([data-slide]) video,
+:where([data-slide]) canvas,
+:where([data-slide]) svg {
   display: block;
   max-width: 100%;
   border-radius: var(--rs-radius);
 }
 
-[data-slide] img {
+:where([data-slide]) img {
   height: auto;
 }
 
-[data-slide] figure {
+:where([data-slide]) figure {
   margin: 1rem 0;
 }
 
-[data-slide] figcaption {
+:where([data-slide]) figcaption {
   font-size: 0.85em;
   color: var(--rs-muted);
   margin-top: 0.5rem;
@@ -353,38 +358,38 @@ body {
 
 /* ----- Details / Summary ----- */
 
-[data-slide] details {
+:where([data-slide]) details {
   margin: 1rem 0;
   border: 1px solid var(--rs-border);
   border-radius: var(--rs-radius);
   padding: 0.75em 1em;
 }
 
-[data-slide] summary {
+:where([data-slide]) summary {
   font-weight: 600;
   cursor: pointer;
 }
 
-[data-slide] details[open] summary {
+:where([data-slide]) details[open] summary {
   margin-bottom: 0.5rem;
 }
 
 /* ----- Definition List ----- */
 
-[data-slide] dl {
+:where([data-slide]) dl {
   margin: 0.5rem 0;
 }
 
-[data-slide] dt {
+:where([data-slide]) dt {
   font-weight: 600;
   margin-top: 0.75rem;
 }
 
-[data-slide] dt:first-child {
+:where([data-slide]) dt:first-child {
   margin-top: 0;
 }
 
-[data-slide] dd {
+:where([data-slide]) dd {
   margin-left: 1.5em;
   margin-bottom: 0.5rem;
   color: var(--rs-muted);
@@ -394,7 +399,8 @@ body {
 /* Remove trailing margins on the last visible child so slides
    don't have unwanted extra space at the bottom.               */
 
-[data-slide] > :last-child,
-[data-slide] > * > :last-child {
+:where([data-slide]) > :last-child,
+:where([data-slide]) > * > :last-child {
   margin-bottom: 0;
 }
+`

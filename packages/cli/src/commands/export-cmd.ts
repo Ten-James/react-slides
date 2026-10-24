@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import { preview } from 'vite';
 import path from 'node:path';
 import fs from 'node:fs';
-import { loadConfig } from '../config.js';
+import { loadConfig, withUserViteConfig } from '../config.js';
 import { resolveEntry } from '../resolve-entry.js';
 import { reactSlidesPlugin, generateIndexHtml, resolveThemeHref } from '../vite-plugin.js';
 import type { BrowserType } from 'playwright';
@@ -85,17 +85,20 @@ export async function exportPresentation(
     );
   }
 
-  const viteConfig: InlineConfig = {
-    root,
-    configFile: false,
-    logLevel: 'silent',
-    build: { outDir: buildDir, emptyOutDir: true },
-    plugins: [
-      react(),
-      reactSlidesPlugin({ entry: resolvedEntry }),
-    ],
-    ...(config.vite as InlineConfig | undefined),
-  };
+  const viteConfig: InlineConfig = withUserViteConfig(
+    {
+      root,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [
+        react(),
+        reactSlidesPlugin({ entry: resolvedEntry }),
+      ],
+    },
+    config,
+  );
+  // Always build into the temporary directory, whatever outDir the config sets.
+  viteConfig.build = { ...viteConfig.build, outDir: buildDir, emptyOutDir: true };
 
   try {
     await viteBuild(viteConfig);
@@ -105,9 +108,10 @@ export async function exportPresentation(
     }
   }
 
-  // 2. Serve built files
+  // 2. Serve built files (under the same base the build was made with)
   const server = await preview({
     root,
+    base: viteConfig.base,
     preview: { port: 0, strictPort: false },
     build: { outDir: buildDir },
     configFile: false,
@@ -115,7 +119,7 @@ export async function exportPresentation(
 
   const address = server.httpServer.address();
   const port = typeof address === 'object' && address ? address.port : 4173;
-  const url = `http://localhost:${port}/`;
+  const url = server.resolvedUrls?.local[0] ?? `http://localhost:${port}/`;
 
   console.log(`  Built & serving at ${url}`);
 

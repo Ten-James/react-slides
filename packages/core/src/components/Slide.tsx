@@ -51,20 +51,46 @@ export function Slide({
     fragmentMapRef.current.delete(fragmentId)
   }, [])
 
+  // --- Stepper registration ---
+  // CodeStepper / CodeDiff / DiagramStepper each reserve `count` steps. They
+  // register from a layout effect, so a changed `steps` prop or an unmounted
+  // stepper updates the total even when the slide itself doesn't re-render.
+  const stepperMapRef = useRef(new Map<string, number>())
+
   // Calculate total steps after children (Fragments) register during their render.
   // useLayoutEffect runs after all children render but before paint,
   // so fragmentMapRef has all registrations by this point.
   const [computedSteps, setComputedSteps] = useState(0)
+  // Mirrors computedSteps so unchanged totals don't schedule a re-render
+  const computedStepsRef = useRef(0)
 
-  useLayoutEffect(() => {
-    if (explicitSteps !== undefined) return
+  const syncComputedSteps = useCallback(() => {
     let max = 0
     for (const step of fragmentMapRef.current.values()) {
       if (step > max) max = step
     }
-    if (max !== computedSteps) {
+    for (const count of stepperMapRef.current.values()) {
+      if (count > max) max = count
+    }
+    if (max !== computedStepsRef.current) {
+      computedStepsRef.current = max
       setComputedSteps(max)
     }
+  }, [])
+
+  const registerSteps = useCallback((stepperId: string, count: number): void => {
+    stepperMapRef.current.set(stepperId, count)
+    syncComputedSteps()
+  }, [syncComputedSteps])
+
+  const unregisterSteps = useCallback((stepperId: string): void => {
+    stepperMapRef.current.delete(stepperId)
+    syncComputedSteps()
+  }, [syncComputedSteps])
+
+  useLayoutEffect(() => {
+    if (explicitSteps !== undefined) return
+    syncComputedSteps()
   })
 
   const totalSteps = explicitSteps ?? computedSteps
@@ -89,10 +115,12 @@ export function Slide({
       isActive,
       registerFragment,
       unregisterFragment,
+      registerSteps,
+      unregisterSteps,
       notes,
       meta,
     }),
-    [slideId, slideIndex, stepIndex, totalSteps, isActive, registerFragment, unregisterFragment, notes, meta],
+    [slideId, slideIndex, stepIndex, totalSteps, isActive, registerFragment, unregisterFragment, registerSteps, unregisterSteps, notes, meta],
   )
 
   // --- Render ---

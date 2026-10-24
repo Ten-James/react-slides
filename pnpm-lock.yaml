@@ -38,6 +38,9 @@ importers:
       prettier:
         specifier: ^3.4.0
         version: 3.8.2
+      semver:
+        specifier: ^7.7.0
+        version: 7.7.4
       typescript:
         specifier: ^5.7.0
         version: 5.9.3
@@ -51,10 +54,10 @@ importers:
   packages/cli:
     dependencies:
       '@react-slides/core':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../core
       '@react-slides/viewer':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../viewer
       '@vitejs/plugin-react':
         specifier: ^4.3.0
@@ -88,7 +91,7 @@ importers:
   packages/components:
     dependencies:
       '@react-slides/core':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../core
     devDependencies:
       react:
@@ -241,7 +244,7 @@ importers:
   packages/themes:
     dependencies:
       '@react-slides/core':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../core
     devDependencies:
       react:
@@ -251,7 +254,7 @@ importers:
   packages/viewer:
     dependencies:
       '@react-slides/core':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../core
     devDependencies:
       react:

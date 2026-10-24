@@ -66,22 +66,15 @@ function findNode(container: Element, mermaidId: string): Element | null {
 
 /**
  * Wrap an SVG element inside a `<g>` group with region attributes.
- * Starts hidden.
+ * The caller applies the current step's visibility styles.
  */
-export function wrapWithRegionGroup(element: Element, regionId: string, hiddenStyles?: Record<string, string | number>): void {
+export function wrapWithRegionGroup(element: Element, regionId: string): void {
   const svgNs = 'http://www.w3.org/2000/svg'
   const group = element.ownerDocument.createElementNS(svgNs, 'g')
 
   group.setAttribute('data-region', regionId)
   group.setAttribute('data-region-visible', 'false')
   group.setAttribute('data-region-highlighted', 'false')
-  if (hiddenStyles) {
-    for (const [k, v] of Object.entries(hiddenStyles)) {
-      group.style.setProperty(k === 'opacity' ? 'opacity' : k, String(v))
-    }
-  } else {
-    group.style.visibility = 'hidden'
-  }
 
   const parent = element.parentNode
   if (!parent) return

@@ -34,10 +34,10 @@ export default function MySlides() {
 
       <Slide>
         <h2>Fragments</h2>
-        <Fragment order={1}>
+        <Fragment step={1}>
           <p>First point</p>
         </Fragment>
-        <Fragment order={2}>
+        <Fragment step={2}>
           <p>Second point</p>
         </Fragment>
       </Slide>
@@ -62,6 +62,7 @@ pnpm dlx @react-slides/cli init my-slides --template full
 | --- | --- |
 | `react-slides dev` | Dev server with HMR |
 | `react-slides build` | Static export to `dist/` |
+| `react-slides preview` | Serve the `dist/` build locally |
 | `react-slides export` | PDF or HTML export (PDF needs Playwright) |
 
 ## This repository

@@ -126,7 +126,21 @@ export default slides
 
 ## Reset CSS
 
-Optionally import the bundled reset:
+`<ThemeProvider>` includes a reset plus default slide typography (headings, lists, code blocks, tables, …) driven by the theme variables. Its rules are scoped with `:where([data-slide])`, which adds no specificity, and are inserted before your stylesheets, so your own rules win:
+
+```css
+/* theme.css */
+.my-slide h2 { font-size: 68px; }
+ul.clean { list-style: none; }
+```
+
+To style slides from scratch, turn it off:
+
+```tsx
+<ThemeProvider theme={dark} reset={false}>
+```
+
+The same rules ship as a stylesheet for setups without `<ThemeProvider>`:
 
 ```tsx
 import '@react-slides/themes/reset.css'

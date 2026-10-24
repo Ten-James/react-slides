@@ -14,8 +14,11 @@ function renderHighlightedLines(
   lines: HighlighterProps['lines'],
   tokenLines: TokenLine[],
 ) {
-  return lines.map((line) => {
-    const tokenLine = tokenLines[line.number - 1]
+  // `lines[i]` describes line i of the highlighted `code`. `line.number` is
+  // the line's position in the full snippet, which differs when CodeStepper
+  // passes a range that doesn't start at line 1.
+  return lines.map((line, index) => {
+    const tokenLine = tokenLines[index]
     return (
       <span
         key={line.number}
@@ -30,11 +33,14 @@ function renderHighlightedLines(
             : undefined),
         }}
       >
-        {tokenLine?.map((token, i) => (
-          <span key={i} style={{ color: token.color }}>
-            {token.content}
-          </span>
-        )) ?? '\n'}
+        {tokenLine?.length
+          ? tokenLine.map((token, i) => (
+              <span key={i} style={{ color: token.color }}>
+                {token.content}
+              </span>
+            ))
+          : // Blank line: keep its height
+            '\n'}
       </span>
     )
   })

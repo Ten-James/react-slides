@@ -17,12 +17,13 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc -b && cp src/reset.css dist/reset.css",
+    "build": "tsc -b && node scripts/emit-reset-css.mjs",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist *.tsbuildinfo"
   },
   "dependencies": {
-    "@react-slides/core": "workspace:*"
+    "@react-slides/core": "workspace:^"
   },
   "peerDependencies": {
     "react": "^19.0.0"

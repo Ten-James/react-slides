@@ -1,33 +1,24 @@
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
-import type { ControlAdapter, Plugin } from '@react-slides/core';
+import { mergeConfig } from 'vite';
+import type { InlineConfig } from 'vite';
+import type { ReactSlidesConfig } from './define-config.js';
 
-export interface ReactSlidesConfig {
-  entry?: string;
-  viewport?: { width: number; height: number };
-  controls?: ControlAdapter[];
-  plugins?: Plugin[];
-  vite?: Record<string, unknown>;
-  export?: {
-    pdf?: {
-      format?: string;
-      quality?: number;
-    };
-  };
-}
+export { defineConfig } from './define-config.js';
+export type { ReactSlidesConfig } from './define-config.js';
 
 /**
- * Identity function providing type-safe config authoring.
- *
- * Usage in react-slides.config.ts:
- * ```ts
- * import { defineConfig } from '@react-slides/cli'
- * export default defineConfig({ ... })
- * ```
+ * Apply the `vite` key of react-slides.config on top of the CLI's own Vite
+ * settings. Nested objects are merged and arrays such as `plugins` are
+ * concatenated, so an override never drops the CLI's plugins or server
+ * options.
  */
-export function defineConfig(config: ReactSlidesConfig): ReactSlidesConfig {
-  return config;
+export function withUserViteConfig(
+  cliConfig: InlineConfig,
+  config: ReactSlidesConfig,
+): InlineConfig {
+  return config.vite ? mergeConfig(cliConfig, config.vite as InlineConfig) : cliConfig;
 }
 
 export const CONFIG_FILENAMES = [
@@ -75,7 +66,7 @@ export async function loadConfig(): Promise<ReactSlidesConfig> {
       const server = await createServer({
         configFile: false,
         server: { middlewareMode: true },
-        optimizeDeps: { disabled: true },
+        optimizeDeps: { noDiscovery: true, include: [] },
       });
       try {
         const mod = await server.ssrLoadModule(configPath);

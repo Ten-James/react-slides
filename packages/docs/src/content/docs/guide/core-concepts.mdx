@@ -34,6 +34,8 @@ Build any custom UI from these — progress bars, navigators, overlays — witho
 
 Fragments are step-gated children. They register with `SlideContext` in render order and receive sequential step numbers (1, 2, 3, …) automatically. Pass `step` to override.
 
+`CodeStepper`, `CodeDiff` and `DiagramStepper` register their step count the same way. A slide gets as many steps as its longest fragment sequence or stepper; pass `steps` to `<Slide>` to force a number.
+
 <Demo
   demoId="fragments-auto"
   code={slidesExample(

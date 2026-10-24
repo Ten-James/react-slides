@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findConfigFile } from './config.js';
@@ -9,9 +10,53 @@ const RESOLVED_VIRTUAL_SETUP_ID = '\0' + VIRTUAL_SETUP_ID;
 
 const DEFAULT_VIEWPORT = { width: 1920, height: 1080 };
 
+const EXCLUDED_FROM_PREBUNDLE = [
+  // Imported by react-slides.config.ts; its browser entry has no dependencies.
+  '@react-slides/cli',
+  '@react-slides/core',
+  '@react-slides/components',
+  '@react-slides/viewer',
+  '@react-slides/themes',
+  '@react-slides/plugin-shiki',
+  '@react-slides/plugin-mermaid',
+  '@react-slides/plugin-motion',
+];
+
+// Dependencies of excluded plugins that still need pre-bundling. Vite never
+// optimizes imports made from inside node_modules by an excluded package, so
+// these would be served unbundled and their CommonJS dependencies would fail
+// to load (e.g. mermaid → "fastdom does not provide an export named default").
+const PLUGIN_DEPS_TO_PREBUNDLE: Record<string, string[]> = {
+  '@react-slides/plugin-mermaid': ['mermaid'],
+};
+
+/**
+ * `optimizeDeps.include` entries for the plugins installed in `root`, in the
+ * nested `plugin > dep` form so they resolve even when the dependency is not
+ * hoisted (pnpm). Plugins that aren't installed are skipped.
+ */
+function resolvePluginPrebundles(root: string): string[] {
+  const require = createRequire(path.join(root, 'package.json'));
+  const include: string[] = [];
+
+  for (const [pluginName, deps] of Object.entries(PLUGIN_DEPS_TO_PREBUNDLE)) {
+    try {
+      require.resolve(pluginName);
+    } catch {
+      continue;
+    }
+    for (const dep of deps) {
+      include.push(`${pluginName} > ${dep}`);
+    }
+  }
+
+  return include;
+}
+
+export const SPEAKER_HTML = 'speaker.html';
+
 export interface ReactSlidesPluginOptions {
   entry: string;
-  speaker?: boolean;
 }
 
 function generateSetupModuleSource(configPath: string | undefined): string {
@@ -34,9 +79,19 @@ export const viewport = ${JSON.stringify(DEFAULT_VIEWPORT)};
 `.trimStart();
 }
 
+function isSpeakerRequest(url: string | undefined, base: string): boolean {
+  const pathname = url?.split('?')[0];
+  return (
+    pathname === `${base}speaker` ||
+    pathname === `${base}speaker/` ||
+    pathname === `${base}${SPEAKER_HTML}`
+  );
+}
+
 export function reactSlidesPlugin(options: ReactSlidesPluginOptions): Plugin {
-  const { entry, speaker = false } = options;
+  const { entry } = options;
   let root = '';
+  let base = '/';
   const tmpFiles: string[] = [];
 
   function writeTmp(name: string, content: string) {
@@ -120,10 +175,6 @@ if (targetSlide != null) {
 if (import.meta.hot) import.meta.hot.accept();
 `.trimStart());
 
-      if (speaker) {
-        writeTmp('speaker.html', generateSpeakerHtml());
-      }
-
       return {
         resolve: {
           alias: [
@@ -138,27 +189,32 @@ if (import.meta.hot) import.meta.hot.accept();
           ],
         },
         optimizeDeps: command === 'serve' ? {
-          include: ['react', 'react-dom/client'],
-          exclude: [
-            '@react-slides/core',
-            '@react-slides/viewer',
-            '@react-slides/themes',
-            '@react-slides/plugin-shiki',
-            '@react-slides/plugin-mermaid',
-            '@react-slides/plugin-motion',
-          ],
+          include: ['react', 'react-dom/client', ...resolvePluginPrebundles(root)],
+          exclude: EXCLUDED_FROM_PREBUNDLE,
         } : undefined,
       };
     },
 
+    configResolved(config) {
+      base = config.base;
+    },
+
     configureServer(server) {
-      if (!speaker) return;
-      // Redirect /speaker to /speaker.html (Vite serves .html files natively)
-      server.middlewares.use((req, _res, next) => {
-        if (req.url === '/speaker' || req.url === '/speaker/') {
-          req.url = '/speaker.html';
-        }
-        next();
+      // Speaker view, served from memory so nothing is written to the project.
+      server.middlewares.use((req, res, next) => {
+        if (!isSpeakerRequest(req.url, server.config.base)) return next();
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end(generateSpeakerHtml(server.config.base));
+      });
+    },
+
+    generateBundle() {
+      // Ship the speaker view with the build, so `react-slides preview` and
+      // static hosts serve it next to the deck.
+      this.emitFile({
+        type: 'asset',
+        fileName: SPEAKER_HTML,
+        source: generateSpeakerHtml(base),
       });
     },
 
@@ -208,7 +264,11 @@ ${themeLink.trimEnd()}
 `;
 }
 
-function generateSpeakerHtml(): string {
+function generateSpeakerHtml(base: string): string {
+  // An absolute base locates the deck up front; with a relative base ('./')
+  // the deck is resolved next to the speaker page at runtime.
+  const deckSrc = base.startsWith('/') ? ` src="${base}"` : '';
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -235,7 +295,7 @@ function generateSpeakerHtml(): string {
   <div class="layout">
     <div class="current">
       <span class="label">Current</span>
-      <iframe id="frame-current" src="/"></iframe>
+      <iframe id="frame-current"${deckSrc}></iframe>
     </div>
     <div class="sidebar">
       <div class="next" id="next">
@@ -251,6 +311,9 @@ function generateSpeakerHtml(): string {
   </div>
   <script type="module">
     const frameCurrent = document.getElementById('frame-current');
+    if (!frameCurrent.hasAttribute('src')) {
+      frameCurrent.src = location.pathname.replace(/speaker(\\.html)?\\/?$/, '');
+    }
     const notesEl = document.getElementById('notes');
     const infoEl = document.getElementById('info');
     const nextInfoEl = document.getElementById('next-info');

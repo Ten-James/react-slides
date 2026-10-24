@@ -50,6 +50,10 @@ export interface SlideContextValue {
   /** @internal */
   registerFragment(id: string, explicitStep?: number): number
   unregisterFragment(id: string): void
+  /** @internal — reserve `count` steps (CodeStepper, CodeDiff, DiagramStepper) */
+  registerSteps(id: string, count: number): void
+  /** @internal */
+  unregisterSteps(id: string): void
   notes?: ReactNode
   meta?: Record<string, unknown>
 }
@@ -145,8 +149,14 @@ export interface FragmentProps {
 // ---------- Code primitives ----------
 
 export interface HighlighterProps {
+  /** Code to render. `CodeStepper` passes only the lines of the current step's range. */
   code: string
   language: string
+  /**
+   * One entry per line of `code`, in order. `number` is the line's 1-based
+   * position in the full snippet (e.g. 3–5 for a step with `lines: [3, 5]`),
+   * so look tokens up by index, not by `number`.
+   */
   lines: { number: number; highlighted: boolean; dimmed: boolean }[]
 }
 

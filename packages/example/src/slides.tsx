@@ -49,7 +49,7 @@ export default function DemoPresentation() {
           <Fragment step={3}><p>Replaces both above at step 3</p></Fragment>
         </Slide>
 
-        <Slide steps={3}>
+        <Slide>
           <h2>CodeStepper</h2>
           <p>Progressive code reveal with syntax highlighting via Shiki.</p>
           <CodeStepper
@@ -59,6 +59,7 @@ export default function DemoPresentation() {
               { lines: [1, 3] as [number, number], highlight: [1] },
               { lines: [1, 6] as [number, number], highlight: [4, 5, 6] },
               { lines: [1, 10] as [number, number], highlight: [8, 9, 10] },
+              { lines: [8, 15] as [number, number], highlight: [10, 11, 12] },
             ]}
           >{`import { useState } from 'react'
 
@@ -77,7 +78,7 @@ function Counter() {
 }`}</CodeStepper>
         </Slide>
 
-        <Slide steps={3}>
+        <Slide>
           <h2>DiagramStepper</h2>
           <p>SVG diagrams with progressive region reveal.</p>
           <DiagramStepper
@@ -111,7 +112,7 @@ function Counter() {
           </DiagramStepper>
         </Slide>
 
-        <Slide steps={3}>
+        <Slide>
           <h2>MermaidAdapter</h2>
           <p>Mermaid diagrams with progressive region reveal.</p>
           <DiagramStepper
@@ -136,6 +137,17 @@ function Counter() {
               config={{ theme: 'dark' }}
             />
           </DiagramStepper>
+        </Slide>
+
+        <Slide>
+          <h2>Static Mermaid chart</h2>
+          <p>Outside a DiagramStepper, MermaidAdapter renders the whole chart.</p>
+          <MermaidAdapter
+            chart={`sequenceDiagram
+  Speaker->>Deck: next()
+  Deck-->>Audience: reveal step`}
+            config={{ theme: 'dark' }}
+          />
         </Slide>
 
         <Slide>

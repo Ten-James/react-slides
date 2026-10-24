@@ -16,6 +16,7 @@
     "format:check": "prettier --check .",
     "test": "pnpm -r run test",
     "typecheck": "pnpm -r run typecheck",
+    "check:packages": "node scripts/check-package-deps.mjs",
     "clean": "pnpm -r run clean",
     "editor": "pnpm --filter @react-slides/editor dev",
     "docs:dev": "pnpm --filter @react-slides/docs dev",
@@ -33,6 +34,7 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "jsdom": "^29.0.2",
     "prettier": "^3.4.0",
+    "semver": "^7.7.0",
     "typescript": "^5.7.0",
     "typescript-eslint": "^8.18.0",
     "vitest": "^4.1.4"

@@ -6,6 +6,16 @@
   "bin": {
     "react-slides": "bin/react-slides.mjs"
   },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/define-config.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "bin",
     "dist"
@@ -16,8 +26,8 @@
     "clean": "rm -rf dist *.tsbuildinfo"
   },
   "dependencies": {
-    "@react-slides/core": "workspace:*",
-    "@react-slides/viewer": "workspace:*",
+    "@react-slides/core": "workspace:^",
+    "@react-slides/viewer": "workspace:^",
     "@vitejs/plugin-react": "^4.3.0",
     "cac": "^6.7.14",
     "pdf-lib": "^1.17.1",
