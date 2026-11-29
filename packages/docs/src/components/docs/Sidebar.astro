@@ -1,0 +1,39 @@
+---
+import NavItems from './NavItems.astro'
+import type { NavSection } from '~/lib/nav'
+
+interface Props {
+  sections: NavSection[]
+  currentId?: string
+}
+
+const { sections, currentId } = Astro.props
+---
+
+<nav class="sidebar-nav" aria-label="Documentation">
+  {
+    sections.map((section) => (
+      <section class="sidebar-section">
+        <h2 class="sidebar-heading">{section.label}</h2>
+        <NavItems items={section.items} currentId={currentId} />
+      </section>
+    ))
+  }
+</nav>
+
+<style>
+  .sidebar-nav {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .sidebar-heading {
+    margin: 0 0 0.4rem;
+    padding: 0 0.75rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+</style>

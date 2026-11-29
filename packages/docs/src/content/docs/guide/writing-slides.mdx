@@ -4,25 +4,12 @@ description: Layouts, code reveals, diagrams, and animations.
 ---
 
 import Demo from '~/components/Demo.astro'
-import { slidesExample } from '~/components/slidesExample'
 
 ## Layouts
 
 `@react-slides/components` ships layout primitives. Pass one as `layout` on `<Slide>` or use it directly inside slide content.
 
-<Demo
-  demoId="layout-two-column"
-  code={slidesExample(
-    "import { Slide } from '@react-slides/core'\nimport { TwoColumnLayout } from '@react-slides/components'",
-    `<Slide>
-  <TwoColumnLayout
-    left={<h2>Left column</h2>}
-    right={<p>Right column with longer text content.</p>}
-    ratio="2fr 3fr"
-  />
-</Slide>`,
-  )}
-/>
+<Demo demoId="layout-two-column" />
 
 Available: `CenteredLayout`, `TwoColumnLayout`, `SplitLayout`, `TitleLayout`, `SectionLayout`, `StackLayout`. See the [components docs](../../docs/components/).
 
@@ -30,36 +17,7 @@ Available: `CenteredLayout`, `TwoColumnLayout`, `SplitLayout`, `TitleLayout`, `S
 
 `CodeStepper` shows a snippet and reveals or highlights lines step by step. Pair with `useShikiHighlighter()` from `@react-slides/plugin-shiki`.
 
-<Demo
-  demoId="code-stepper-counter"
-  code={`import { Slide, CodeStepper } from '@react-slides/core'
-import { useShikiHighlighter } from '@react-slides/plugin-shiki'
-
-const slides = () => {
-  const Highlighter = useShikiHighlighter()
-  const code = \`let count = 0
-function increment() {
-  count += 1
-  return count
-}\`
-  return (
-    <>
-      <Slide>
-        <CodeStepper
-          language="tsx"
-          highlighter={Highlighter}
-          steps={[
-            { lines: [1, 3], highlight: [1] },
-            { lines: [1, 6], highlight: [4, 5, 6] },
-          ]}
-        >{code}</CodeStepper>
-      </Slide>
-    </>
-  )
-}
-
-export default slides`}
-/>
+<Demo demoId="code-stepper-counter" />
 
 For side-by-side snapshot comparisons use `CodeDiff` instead.
 
@@ -67,27 +25,7 @@ For side-by-side snapshot comparisons use `CodeDiff` instead.
 
 `DiagramStepper` orchestrates region visibility for SVGs (and Mermaid via `MermaidAdapter`).
 
-<Demo
-  demoId="diagram-stepper-simple"
-  code={slidesExample(
-    "import { Slide, DiagramStepper, DiagramRegion } from '@react-slides/core'",
-    `<Slide>
-  <DiagramStepper
-    steps={[
-      { show: ['client'] },
-      { show: ['api'] },
-      { show: ['db'], highlight: ['db'] },
-    ]}
-  >
-    <svg viewBox="0 0 600 100" width="600">
-      <DiagramRegion id="client">…</DiagramRegion>
-      <DiagramRegion id="api">…</DiagramRegion>
-      <DiagramRegion id="db">…</DiagramRegion>
-    </svg>
-  </DiagramStepper>
-</Slide>`,
-  )}
-/>
+<Demo demoId="diagram-stepper-simple" />
 
 For Mermaid charts: pass a `MermaidAdapter` as the child and map node IDs via `regionMap`. Outside a `DiagramStepper`, `MermaidAdapter` renders a static chart.
 
@@ -95,16 +33,7 @@ For Mermaid charts: pass a `MermaidAdapter` as the child and map node IDs via `r
 
 Replace `Fragment` with `MotionFragment` from `@react-slides/plugin-motion` for Framer Motion animations.
 
-<Demo
-  demoId="writing-motion"
-  code={slidesExample(
-    "import { Slide } from '@react-slides/core'\nimport { MotionFragment, fadeIn, slideUp } from '@react-slides/plugin-motion'",
-    `<Slide>
-  <MotionFragment animation={fadeIn}>fadeIn</MotionFragment>
-  <MotionFragment animation={slideUp}>slideUp</MotionFragment>
-</Slide>`,
-  )}
-/>
+<Demo demoId="writing-motion" />
 
 ## Speaker notes
 

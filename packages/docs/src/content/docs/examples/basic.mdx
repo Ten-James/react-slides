@@ -4,19 +4,7 @@ description: A minimal title slide with a fragment subtitle.
 ---
 
 import Demo from '~/components/Demo.astro'
-import { slidesExample } from '~/components/slidesExample'
 
-<Demo
-  demoId="getting-started-hello"
-  code={slidesExample(
-    "import { Slide, Fragment } from '@react-slides/core'\nimport { ThemeProvider, dark } from '@react-slides/themes'",
-    `<ThemeProvider theme={dark}>
-  <Slide>
-    <h1>My talk</h1>
-    <Fragment><p>Subtitle appears on next step</p></Fragment>
-  </Slide>
-</ThemeProvider>`,
-  )}
-/>
+<Demo demoId="basic-talk" />
 
 Run with `react-slides dev` from the project root.

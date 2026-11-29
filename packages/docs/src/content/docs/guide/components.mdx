@@ -4,7 +4,6 @@ description: Layout primitives and slide chrome — when to reach for which.
 ---
 
 import Demo from '~/components/Demo.astro'
-import { slidesExample } from '~/components/slidesExample'
 
 `@react-slides/components` is a set of presentational primitives that sit on top of `@react-slides/core`. They don't manage state — they compose content inside a `<Slide>`.
 
@@ -31,16 +30,7 @@ Pick the layout that matches the slide's intent. Each one fills the slide area (
 
 Centres children on both axes. Default padding `4rem`, gap `1rem`.
 
-<Demo
-  demoId="layout-centered"
-  code={slidesExample(
-    "import { Slide } from '@react-slides/core'\nimport { CenteredLayout } from '@react-slides/components'",
-    `<Slide layout={CenteredLayout}>
-  <h1>Hello</h1>
-  <p>Centered content.</p>
-</Slide>`,
-  )}
-/>
+<Demo demoId="layout-centered" />
 
 ### Stack
 
@@ -72,19 +62,7 @@ export default slides
 
 CSS-grid layout with a configurable ratio. `ratio="1fr 2fr"` biases the right column. `align` controls vertical alignment of each cell (`start` / `center` / `end` / `stretch`).
 
-<Demo
-  demoId="layout-two-column"
-  code={slidesExample(
-    "import { Slide } from '@react-slides/core'\nimport { TwoColumnLayout } from '@react-slides/components'",
-    `<Slide>
-  <TwoColumnLayout
-    left={<h2>Left</h2>}
-    right={<p>Right column.</p>}
-    ratio="1fr 2fr"
-  />
-</Slide>`,
-  )}
-/>
+<Demo demoId="layout-two-column" />
 
 ### Split
 
@@ -117,20 +95,7 @@ export default slides
 
 Cover slide: large children at the top, optional `subtitle` below, optional `footer` anchored to the bottom.
 
-<Demo
-  demoId="layout-title"
-  code={slidesExample(
-    "import { Slide } from '@react-slides/core'\nimport { TitleLayout } from '@react-slides/components'",
-    `<Slide>
-  <TitleLayout
-    subtitle="A React meta-framework for presentations"
-    footer="2026"
-  >
-    <h1>react-slides</h1>
-  </TitleLayout>
-</Slide>`,
-  )}
-/>
+<Demo demoId="layout-title" />
 
 ### Section
 

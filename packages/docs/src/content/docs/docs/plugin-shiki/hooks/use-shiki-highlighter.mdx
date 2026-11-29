@@ -4,33 +4,10 @@ title: "useShikiHighlighter()"
 
 import Demo from '~/components/Demo.astro'
 import { ApiTable } from '~/components/ApiTable'
-import { slidesExample } from '~/components/slidesExample'
 
 Hook that loads Shiki in the background and returns a `ComponentType<HighlighterProps>` for `CodeStepper` / `CodeDiff`. Call it inside your slides component. Default theme `github-dark`; languages load on demand unless preloaded via `langs`.
 
-<Demo
-  demoId="code-stepper-shiki"
-  code={`import { Slide, CodeStepper } from '@react-slides/core'
-import { useShikiHighlighter } from '@react-slides/plugin-shiki'
-
-const slides = () => {
-  const Highlighter = useShikiHighlighter()
-  const code = \`const x = 1\`
-  return (
-    <>
-      <Slide>
-        <CodeStepper
-          language="ts"
-          highlighter={Highlighter}
-          steps={[{ lines: [1, 1] }]}
-        >{code}</CodeStepper>
-      </Slide>
-    </>
-  )
-}
-
-export default slides`}
-/>
+<Demo demoId="code-stepper-shiki" />
 
 ```tsx
 import { useShikiHighlighter } from '@react-slides/plugin-shiki'

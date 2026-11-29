@@ -1,29 +1,26 @@
 import { defineTheme } from '../define-theme.js'
+import { scale, slideStyles } from './shared.js'
 
+/** Soft paper with an emerald accent. Plus Jakarta Sans. */
 export const light = defineTheme({
   name: 'light',
   variables: {
-    '--rs-bg': '#fafaf9',
-    '--rs-fg': '#292524',
-    '--rs-accent': '#d97706',
-    '--rs-font-heading': '"Source Sans 3", system-ui, sans-serif',
-    '--rs-font-body': '"Source Sans 3", system-ui, sans-serif',
-    '--rs-font-code': '"JetBrains Mono", "Fira Code", monospace',
-    '--rs-font-size-h1': '3.5rem',
-    '--rs-font-size-h2': '2.5rem',
-    '--rs-font-size-h3': '1.75rem',
-    '--rs-font-size-body': '1.5rem',
-    '--rs-font-size-code': '1rem',
-    '--rs-spacing-slide': '4rem',
-    '--rs-radius': '6px',
-    '--rs-code-bg': '#f5f5f4',
-    '--rs-highlight-bg': 'rgba(217, 119, 6, 0.12)',
+    '--rs-bg': '#f7f7f4',
+    '--rs-fg': '#1a1c1b',
+    '--rs-accent': '#0b8a62',
+    '--rs-font-heading': '"Plus Jakarta Sans", system-ui, sans-serif',
+    '--rs-font-body': '"Plus Jakarta Sans", system-ui, sans-serif',
+    '--rs-font-code': '"JetBrains Mono", ui-monospace, monospace',
+    ...scale,
+    '--rs-heading-weight': '800',
+    '--rs-heading-tracking': '-0.035em',
+    '--rs-radius': '16px',
+    '--rs-code-bg': '#ecece6',
+    '--rs-highlight-bg': 'rgba(11, 138, 98, 0.13)',
     '--rs-fragment-transition': 'all 0.3s ease',
-    '--rs-muted': '#78716c',
-    '--rs-border': '#d6d3d1',
-    '--rs-shadow': '0 1px 3px rgba(0, 0, 0, 0.06)',
+    '--rs-muted': '#5c625f',
+    '--rs-border': '#dadbd4',
+    '--rs-shadow': '0 18px 40px -24px rgba(26, 28, 27, 0.25)',
   },
-  styles: `
-    @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
-  `,
+  styles: slideStyles('family=Plus+Jakarta+Sans:wght@400..800&family=JetBrains+Mono:wght@400..600'),
 })

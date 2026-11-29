@@ -1,0 +1,41 @@
+---
+// Wordmark plus a two-card "deck" mark: one tilted accent card behind an ink card.
+interface Props {
+  size?: number
+}
+const { size = 26 } = Astro.props
+---
+
+<span class="logo">
+  <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+    <rect x="7" y="3" width="21" height="17" rx="4" transform="rotate(12 17.5 11.5)" fill="var(--accent)"></rect>
+    <rect x="3" y="11" width="21" height="17" rx="4" fill="var(--ink)"></rect>
+    <rect x="8" y="17" width="8" height="2.5" rx="1.25" fill="var(--bg)"></rect>
+  </svg>
+  <span class="logo-word">react-slides</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .logo svg {
+    flex: none;
+    transition: transform 0.35s var(--ease-spring);
+  }
+
+  :global(a:hover) > .logo svg {
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  .logo-word {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+</style>

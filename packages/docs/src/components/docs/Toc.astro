@@ -1,0 +1,88 @@
+---
+import type { MarkdownHeading } from 'astro'
+import { isCodeLabel } from '~/lib/nav'
+
+interface Props {
+  headings: MarkdownHeading[]
+  /** Highlight the heading currently in view. */
+  spy?: boolean
+}
+
+const { headings, spy = false } = Astro.props
+---
+
+<ul class="toc" data-toc-spy={spy || undefined}>
+  {
+    headings.map((h) => (
+      <li data-depth={h.depth}>
+        <a href={`#${h.slug}`} class:list={{ 'is-code': isCodeLabel(h.text) }}>
+          {h.text}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-toc-spy]')
+  if (list) {
+    const links = new Map<string, HTMLAnchorElement>()
+    list.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => links.set(decodeURIComponent(a.hash.slice(1)), a))
+    const targets = [...links.keys()].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el)
+    const visible = new Set<string>()
+    const mark = () => {
+      const firstVisible = targets.find((t) => visible.has(t.id))
+      if (!firstVisible) return
+      links.forEach((a, id) => a.toggleAttribute('data-active', id === firstVisible.id))
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)))
+        mark()
+      },
+      { rootMargin: '-72px 0px -55% 0px' },
+    )
+    targets.forEach((t) => io.observe(t))
+  }
+</script>
+
+<style>
+  .toc {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc li[data-depth='3'] {
+    padding-left: 0.85rem;
+  }
+
+  .toc a {
+    position: relative;
+    display: block;
+    padding: 0.32rem 0.6rem;
+    border-radius: 8px;
+    color: var(--ink-3);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition:
+      color 0.15s,
+      background 0.15s;
+  }
+
+  .toc a.is-code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .toc a:hover {
+    color: var(--ink);
+  }
+
+  .toc a[data-active] {
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

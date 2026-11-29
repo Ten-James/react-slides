@@ -1,92 +1,224 @@
 ---
-import { CodeBlock } from './CodeBlock'
+import { codeToHtml } from 'shiki'
+import { LiveDemo } from './LiveDemo'
 import { DEMOS } from './demo-registry'
 
 interface Props {
-  /** Source code shown in the Code tab. */
-  code: string
-  /** Demo identifier — must exist in `demo-registry.tsx`. Omit for code-only blocks. */
+  /** Demo identifier from `demo-registry.tsx`. Its source fills the Code tab. */
   demoId?: string
-  /** Code language label. Defaults to `tsx`. */
+  /** Code to show instead of the registry source, or for code-only blocks. */
+  code?: string
+  /** Code language. Defaults to `tsx`. */
   language?: string
-  /** Preview height in px. Defaults to 540. */
+  /** Kept for backwards compatibility; the preview sizes itself from the slide ratio. */
   height?: number
 }
 
-const { code, demoId, language = 'tsx', height = 540 } = Astro.props
+const { demoId, language = 'tsx' } = Astro.props
 
 if (demoId != null && !(demoId in DEMOS)) {
   throw new Error(`Demo "${demoId}" not found in demo-registry. Update src/components/demo-registry.tsx.`)
 }
 
-// Build the preview iframe URL using the site base.
-const base = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '/')
-const previewUrl = demoId != null ? `${base}preview/?demo=${encodeURIComponent(demoId)}` : null
+const code = Astro.props.code ?? (demoId != null ? DEMOS[demoId]!.code : undefined)
+if (code == null) throw new Error('<Demo> needs a demoId or code.')
+
+const html = await codeToHtml(code, { lang: language, theme: 'vesper' })
 const id = `demo-${Math.random().toString(36).slice(2, 9)}`
+const hasPreview = demoId != null
 ---
 
-<div class="rs-demo" data-demo-root>
-  <div class="rs-demo-tabs" role="tablist">
-    {previewUrl && (
+<div class="demo not-prose" data-demo>
+  <div class="demo-bar">
+    <div class="demo-tabs" role="tablist" aria-label="Demo view">
+      {
+        hasPreview && (
+          <button
+            type="button"
+            role="tab"
+            class="demo-tab"
+            id={`${id}-tab-preview`}
+            aria-selected="true"
+            aria-controls={`${id}-preview`}
+            data-tab="preview"
+          >
+            Preview
+          </button>
+        )
+      }
       <button
         type="button"
         role="tab"
-        class="rs-demo-tab"
-        data-active="true"
-        data-tab="preview"
-        aria-controls={`${id}-preview`}
+        class="demo-tab"
+        id={`${id}-tab-code`}
+        aria-selected={hasPreview ? 'false' : 'true'}
+        aria-controls={`${id}-code`}
+        data-tab="code"
       >
-        Preview
+        Code
       </button>
-    )}
-    <button
-      type="button"
-      role="tab"
-      class="rs-demo-tab"
-      data-active={previewUrl ? 'false' : 'true'}
-      data-tab="code"
-      aria-controls={`${id}-code`}
-    >
-      Code
-    </button>
+    </div>
+    <button type="button" class="demo-copy" data-copy data-code={code}>Copy</button>
   </div>
 
-  <div class="rs-demo-body">
-    {previewUrl && (
-      <div id={`${id}-preview`} data-pane="preview" style={`height:${height}px`}>
-        <iframe
-          src={previewUrl}
-          loading="lazy"
-          title="Demo preview"
-          style={`width:100%;height:100%;border:none;background:#0a0a0a;display:block;`}
-        />
-      </div>
-    )}
+  <div class:list={['demo-body', { 'has-preview': hasPreview }]}>
+    {
+      hasPreview && (
+        <div id={`${id}-preview`} role="tabpanel" aria-labelledby={`${id}-tab-preview`} data-pane="preview">
+          <LiveDemo client:visible demoId={demoId!} />
+        </div>
+      )
+    }
     <div
       id={`${id}-code`}
+      role="tabpanel"
+      aria-labelledby={`${id}-tab-code`}
       data-pane="code"
-      style={`display:${previewUrl ? 'none' : 'block'};height:${height}px`}
-    >
-      <CodeBlock client:load code={code} language={language} height={height} />
-    </div>
+      class="demo-code"
+      hidden={hasPreview}
+      set:html={html}
+    />
   </div>
 </div>
 
 <script>
-  // Lightweight tab switcher — no React island needed for the chrome.
-  document.querySelectorAll<HTMLDivElement>('[data-demo-root]').forEach((root) => {
+  // The preview stays in the layout while the code tab is open, so the card
+  // keeps its size; the code pane overlays it and scrolls.
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach((root) => {
     const tabs = root.querySelectorAll<HTMLButtonElement>('[data-tab]')
-    const panes = root.querySelectorAll<HTMLDivElement>('[data-pane]')
+    const preview = root.querySelector<HTMLElement>('[data-pane="preview"]')
+    const code = root.querySelector<HTMLElement>('[data-pane="code"]')
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const target = tab.dataset.tab
-        tabs.forEach((t) => {
-          t.dataset.active = String(t.dataset.tab === target)
-        })
-        panes.forEach((p) => {
-          p.style.display = p.dataset.pane === target ? 'block' : 'none'
-        })
+        const showCode = tab.dataset.tab === 'code'
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)))
+        if (code) code.hidden = !showCode
+        if (preview) {
+          preview.toggleAttribute('data-covered', showCode)
+          preview.inert = showCode
+        }
       })
     })
   })
 </script>
+
+<style>
+  .demo {
+    margin: 2rem 0;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-panel);
+    background: var(--bg-raised);
+    box-shadow: 5px 5px 0 var(--pop);
+    overflow: hidden;
+  }
+
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .demo-tabs {
+    display: inline-flex;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: var(--bg-sunken);
+  }
+
+  .demo-tab {
+    height: 2rem;
+    padding: 0 1rem;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-3);
+    font: 600 0.82rem/1 var(--font-text);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .demo-tab[aria-selected='true'] {
+    background: var(--bg-raised);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+
+  .demo-copy {
+    height: 2rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font: 500 0.78rem/1 var(--font-mono);
+    cursor: pointer;
+  }
+
+  .demo-copy:hover {
+    border-color: var(--ink-3);
+    color: var(--ink);
+  }
+
+  .demo-copy[data-copied] {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .demo-body {
+    position: relative;
+  }
+
+  [data-pane='preview'][data-covered] {
+    visibility: hidden;
+  }
+
+  .demo-body :global(.demo-desk) {
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+    background-color: var(--bg-sunken);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  .demo-body :global(.demo-slide) {
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.06),
+      0 14px 32px -14px rgb(0 0 0 / 0.45);
+  }
+
+  .demo-body :global(.demo-controls) {
+    border-top: 1px solid var(--line);
+  }
+
+  .demo-code {
+    max-height: 34rem;
+    overflow: auto;
+    background: var(--code-bg);
+  }
+
+  .has-preview > .demo-code {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+  }
+
+  .demo-code[hidden] {
+    display: none;
+  }
+
+  .demo-code :global(pre) {
+    min-height: 100%;
+    margin: 0;
+    padding: 1.1rem 1.25rem 1.25rem;
+    overflow-x: auto;
+    border-radius: 0;
+    background: var(--code-bg) !important;
+    font: 0.85rem/1.7 var(--font-mono);
+    tab-size: 2;
+  }
+</style>

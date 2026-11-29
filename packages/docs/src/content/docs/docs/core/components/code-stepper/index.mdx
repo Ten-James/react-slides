@@ -4,39 +4,10 @@ title: "<CodeStepper>"
 
 import Demo from '~/components/Demo.astro'
 import { ApiTable } from '~/components/ApiTable'
-import { slidesExample } from '~/components/slidesExample'
 
 Progressive code reveal with line ranges and highlights. Each `CodeStep` is one slide step; the stepper registers its step count with the enclosing `<Slide>`.
 
-<Demo
-  demoId="code-stepper-basic"
-  code={`import { Slide, CodeStepper } from '@react-slides/core'
-import { useShikiHighlighter } from '@react-slides/plugin-shiki'
-
-const slides = () => {
-  const Highlighter = useShikiHighlighter()
-  const code = \`function greet(name: string) {
-  console.log('Hello')
-  return 'Hello, ' + name
-}\`
-  return (
-    <>
-      <Slide>
-        <CodeStepper
-          language="ts"
-          highlighter={Highlighter}
-          steps={[
-            { lines: [1, 2] },
-            { lines: [1, 5], highlight: [3, 4, 5] },
-          ]}
-        >{code}</CodeStepper>
-      </Slide>
-    </>
-  )
-}
-
-export default slides`}
-/>
+<Demo demoId="code-stepper-basic" />
 
 <ApiTable client:load rows={[
   { name: "children", type: "string", required: true, description: "Source code as a string child." },

@@ -4,7 +4,6 @@ description: Build your first interactive presentation with react-slides in minu
 ---
 
 import Demo from '~/components/Demo.astro'
-import { slidesExample } from '~/components/slidesExample'
 
 Welcome to **react-slides**! This tutorial will guide you through creating your first interactive, high-performance presentation using React.
 
@@ -38,23 +37,7 @@ Open `slides.tsx` (or `src/slides.tsx` if you used the `full` template) in your 
 
 Let's try a more realistic example. Switch to the **Code** tab in the preview below, copy the snippet, and replace the content of your `slides.tsx`:
 
-<Demo
-  demoId="getting-started-hello"
-  code={slidesExample(
-    "import { Slide, Fragment } from '@react-slides/core'\nimport { TitleLayout } from '@react-slides/components'",
-    `<Slide>
-  <TitleLayout
-    subtitle={<p>The developer-first presentation framework</p>}
-    footer={<p>v0.1.0</p>}
-  >
-    <h1>Welcome to React Slides</h1>
-    <Fragment>
-      <p>Built with React, Vite, and ❤️</p>
-    </Fragment>
-  </TitleLayout>
-</Slide>`,
-  )}
-/>
+<Demo demoId="getting-started-hello" />
 
 Notice how the `<Fragment>` component automatically creates a new "step" in your slide. When you press the spacebar or right arrow in your browser, the paragraph will appear!
 

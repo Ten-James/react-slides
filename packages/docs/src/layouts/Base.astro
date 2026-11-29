@@ -1,0 +1,121 @@
+---
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
+import '~/styles/global.css'
+import '~/styles/chrome.css'
+import Header from '~/components/docs/Header.astro'
+import Sidebar from '~/components/docs/Sidebar.astro'
+import { SearchDialog } from '~/components/docs/SearchDialog'
+import { getNav, type NavSection } from '~/lib/nav'
+
+interface Props {
+  title: string
+  description?: string
+  section?: NavSection['key']
+  currentId?: string
+}
+
+const { title, description, section, currentId } = Astro.props
+const sections = await getNav()
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const pageTitle = currentId ? `${title} | react-slides` : title
+const desc = description ?? 'A React framework for presentations. Slides are components, steps are state.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <script is:inline>
+      ;(() => {
+        const saved = localStorage.getItem('rs-docs-scheme')
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.scheme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header sections={sections} current={section} />
+
+    <div class="drawer-scrim" data-drawer-close></div>
+    <aside class="drawer" id="nav-drawer" aria-label="Navigation" inert>
+      <Sidebar sections={sections} currentId={currentId} />
+    </aside>
+
+    <slot />
+
+    <SearchDialog client:idle indexUrl={`${base}search.json`} />
+
+    <script>
+      // Color scheme toggle
+      document.querySelectorAll('[data-scheme-toggle]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const root = document.documentElement
+          const next = root.dataset.scheme === 'dark' ? 'light' : 'dark'
+          root.dataset.scheme = next
+          localStorage.setItem('rs-docs-scheme', next)
+        }),
+      )
+
+      // Mobile navigation drawer
+      const drawer = document.getElementById('nav-drawer')
+      const toggles = document.querySelectorAll<HTMLButtonElement>('[data-drawer-toggle]')
+      const setDrawer = (open: boolean) => {
+        if (!drawer) return
+        document.documentElement.toggleAttribute('data-drawer-open', open)
+        document.body.toggleAttribute('data-locked', open)
+        drawer.inert = !open
+        toggles.forEach((t) => t.setAttribute('aria-expanded', String(open)))
+        if (open) drawer.querySelector<HTMLElement>('[aria-current="page"], a')?.focus({ preventScroll: true })
+        if (open) drawer.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' })
+      }
+      toggles.forEach((t) =>
+        t.addEventListener('click', () => setDrawer(!document.documentElement.hasAttribute('data-drawer-open'))),
+      )
+      document.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => setDrawer(false)))
+      drawer?.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) setDrawer(false)
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.documentElement.hasAttribute('data-drawer-open')) setDrawer(false)
+      })
+      matchMedia('(min-width: 64rem)').addEventListener('change', (e) => {
+        if (e.matches) setDrawer(false)
+      })
+
+      // Copy buttons on code frames and demos
+      document.addEventListener('click', async (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]')
+        if (!btn) return
+        const text = btn.dataset.code ?? btn.closest('.code-frame')?.querySelector('pre')?.textContent ?? ''
+        // Buttons with nested markup mark the text to swap with [data-copy-label]
+        const target =
+          btn.querySelector<HTMLElement>('[data-copy-label]') ?? (btn.children.length === 0 ? btn : null)
+        const label = target ? (target.dataset.label ?? target.textContent ?? 'Copy') : ''
+        if (target) target.dataset.label = label
+        try {
+          await navigator.clipboard.writeText(text)
+          btn.dataset.copied = ''
+          if (target) target.textContent = 'Copied'
+        } catch {
+          if (target) target.textContent = 'Copy failed'
+        }
+        setTimeout(() => {
+          delete btn.dataset.copied
+          if (target) target.textContent = label
+        }, 1600)
+      })
+    </script>
+  </body>
+</html>

@@ -12,32 +12,42 @@ export interface ApiTableProps {
   rows: ApiRow[]
 }
 
-/** Renders a typed prop / option table. */
+/** Renders a typed prop / option table. Collapses into cards on phones. */
 export function ApiTable({ rows }: ApiTableProps) {
   return (
-    <table className="rs-api-table">
+    <table className="api-table not-prose">
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Default</th>
-          <th>Description</th>
+          <th scope="col">Name</th>
+          <th scope="col">Type</th>
+          <th scope="col">Default</th>
+          <th scope="col">Description</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((row) => (
           <tr key={row.name}>
             <td>
-              <code>
+              <span className="api-name">
                 {row.name}
-                {row.required ? '' : '?'}
-              </code>
+                {row.required ? '' : <span className="api-optional">?</span>}
+              </span>
             </td>
             <td>
-              <code>{row.type}</code>
+              <span className="api-label">Type</span>
+              <code className="api-type">{row.type}</code>
             </td>
-            <td>{row.default != null ? <code>{row.default}</code> : '—'}</td>
-            <td>{row.description}</td>
+            <td>
+              <span className="api-label">Default</span>
+              {row.default != null ? (
+                <code className="api-default">{row.default}</code>
+              ) : (
+                <span className="api-none" aria-label="none">
+                  -
+                </span>
+              )}
+            </td>
+            <td className="api-desc">{row.description}</td>
           </tr>
         ))}
       </tbody>

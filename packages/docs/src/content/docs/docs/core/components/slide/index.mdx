@@ -4,14 +4,10 @@ title: "<Slide>"
 
 import Demo from '~/components/Demo.astro'
 import { ApiTable } from '~/components/ApiTable'
-import { slidesExample } from '~/components/slidesExample'
 
 A single slide. Provides `SlideContext`. Auto-registers with the parent presentation.
 
-<Demo
-  demoId="core-slide-notes"
-  code={slidesExample("import { Slide } from '@react-slides/core'", "<Slide notes=\"Mention the migration deadline.\">\n  <h1>Migration plan</h1>\n</Slide>")}
-/>
+<Demo demoId="core-slide-notes" />
 
 <ApiTable client:load rows={[
   { name: "children", type: "ReactNode", required: true, description: "Slide body." },
