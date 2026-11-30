@@ -27,7 +27,7 @@ export default defineConfig({
 
 If no config file exists, the CLI prints a warning and falls back to `keyboard()` + `touch()` at runtime.
 
-<ApiTable client:load rows={[
+<ApiTable rows={[
   { name: "entry", type: "string", description: "Path to the slides entry file. Auto-detected when omitted." },
   { name: "viewport", type: "{ width: number; height: number }", description: "Authoring resolution passed to PresentationViewer." },
   { name: "controls", type: "ControlAdapter[]", description: "Navigation adapters (keyboard, touch, hashRouter, etc.)." },

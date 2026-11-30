@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
+/** Result of `useFullscreen()`: whether the page is fullscreen, plus enter, exit and toggle. */
 export interface FullscreenState {
   isFullscreen: boolean;
   enter: () => void;

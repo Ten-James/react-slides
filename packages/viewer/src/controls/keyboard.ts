@@ -1,5 +1,6 @@
 import type { ControlAdapter, NavigationActions } from '@react-slides/core';
 
+/** Keys (as `KeyboardEvent.key` values) bound to each action by `keyboard()`. */
 export interface KeyMap {
   next: string[];
   prev: string[];

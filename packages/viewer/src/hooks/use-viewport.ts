@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
+/** Result of `useViewport()`: native slide size, the scale that fits the window, and fullscreen state. */
 export interface ViewportState {
   width: number;
   height: number;

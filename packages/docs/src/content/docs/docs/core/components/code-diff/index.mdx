@@ -6,7 +6,7 @@ import { ApiTable } from '~/components/ApiTable'
 
 Snapshot-based code comparison — each step is its own full snippet. Each snapshot is one slide step; the count is registered with the enclosing `<Slide>`.
 
-<ApiTable client:load rows={[
+<ApiTable rows={[
   { name: "highlighter", type: "ComponentType<HighlighterProps>", description: "Renderer." },
   { name: "steps", type: "{ code: string; highlight?: number[] }[]", required: true, description: "Snapshots to flip through." },
 ]} />

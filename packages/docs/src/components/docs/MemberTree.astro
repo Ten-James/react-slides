@@ -1,0 +1,47 @@
+---
+import type { ApiMember } from '~/lib/api-extract.mjs'
+import type { ApiLink } from '~/lib/api-links'
+import { typeHtml } from '~/lib/type-html'
+import { inlineCode } from '~/lib/inline-code'
+
+interface Props {
+  members: ApiMember[]
+  links: Map<string, ApiLink>
+  depth?: number
+}
+
+const { members, links, depth = 0 } = Astro.props
+---
+
+<ul class:list={['member-tree', 'not-prose', { 'is-nested': depth > 0 }]}>
+  {
+    members.map((m) => {
+      const head = (
+        <Fragment>
+          <code class="mt-name">
+            {m.name}
+            {m.optional && <span class="mt-opt">?</span>}
+          </code>
+          <code class="mt-type" set:html={typeHtml(m.type, links)} />
+          {m.default && <span class="mt-default">= <code>{m.default}</code></span>}
+        </Fragment>
+      )
+      return (
+        <li id={depth === 0 ? `member-${m.name}` : undefined}>
+          {m.members?.length ? (
+            <details>
+              <summary class="mt-head">{head}</summary>
+              {m.doc && <p class="mt-doc" set:html={inlineCode(m.doc)} />}
+              <Astro.self members={m.members} links={links} depth={depth + 1} />
+            </details>
+          ) : (
+            <Fragment>
+              <div class="mt-head">{head}</div>
+              {m.doc && <p class="mt-doc" set:html={inlineCode(m.doc)} />}
+            </Fragment>
+          )}
+        </li>
+      )
+    })
+  }
+</ul>

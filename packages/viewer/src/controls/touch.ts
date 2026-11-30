@@ -1,5 +1,6 @@
 import type { ControlAdapter, NavigationActions } from '@react-slides/core';
 
+/** Options for the `touch()` swipe control. */
 export interface TouchOptions {
   swipeThreshold?: number;
   direction?: 'horizontal' | 'vertical' | 'both';

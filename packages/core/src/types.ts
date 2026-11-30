@@ -16,6 +16,7 @@ export interface PresentationState {
 
 // ---------- Context values ----------
 
+/** Keeps slides in render order so each `<Slide>` knows its index. */
 export interface SlideRegistry {
   register(id: string): void
   unregister(id: string): void
@@ -23,6 +24,7 @@ export interface SlideRegistry {
   getSlideCount(): number
 }
 
+/** Value of `PresentationContext`, returned by `usePresentation()`: position, totals, mode and navigation. */
 export interface PresentationContextValue {
   slideIndex: number
   totalSlides: number
@@ -41,6 +43,7 @@ export interface PresentationContextValue {
   slideStyle?: CSSProperties
 }
 
+/** Value of `SlideContext`, returned by `useSlide()`: the slide's own index, current step and step total. */
 export interface SlideContextValue {
   slideId: string
   slideIndex: number
@@ -148,6 +151,7 @@ export interface FragmentProps {
 
 // ---------- Code primitives ----------
 
+/** Props a syntax highlighter receives from `CodeStepper` / `CodeDiff`. Implement this to plug in your own highlighter. */
 export interface HighlighterProps {
   /** Code to render. `CodeStepper` passes only the lines of the current step's range. */
   code: string
@@ -160,6 +164,7 @@ export interface HighlighterProps {
   lines: { number: number; highlighted: boolean; dimmed: boolean }[]
 }
 
+/** One step of a `CodeStepper`: which lines to show, highlight or focus, plus an optional annotation. */
 export interface CodeStep {
   lines?: [number, number]
   highlight?: number[]
@@ -182,6 +187,7 @@ export interface CodeDiffProps {
 
 // ---------- Diagram primitives ----------
 
+/** One step of a `DiagramStepper`: region IDs to show, hide or highlight. */
 export interface DiagramStep {
   show?: string[]
   hide?: string[]
@@ -210,6 +216,7 @@ export interface DiagramRegionProps {
 
 // ---------- Diagram context ----------
 
+/** Value of `DiagramStepperContext`, read by `DiagramRegion` and `useDiagramRegion()`. */
 export interface DiagramStepperContextValue {
   visibleRegions: Set<string>
   highlightedRegions: Set<string>

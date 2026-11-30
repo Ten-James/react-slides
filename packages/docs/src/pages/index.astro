@@ -7,15 +7,20 @@ import { HeroDeck } from '~/components/landing/HeroDeck'
 import { StepPlayground, PLAYGROUND_CODE } from '~/components/landing/StepPlayground'
 import { ThemeSwap } from '~/components/landing/ThemeSwap'
 import { href } from '~/lib/nav'
+import { apiRefs } from '~/lib/code-frame.mjs'
+import { getApiNames } from '~/lib/api-extract.mjs'
+import { inlayHints } from '~/lib/inlay-hints.mjs'
 
-const playgroundHtml = await codeToHtml(PLAYGROUND_CODE, { lang: 'tsx', theme: 'vesper' })
-const hookHtml = await codeToHtml(
+const highlight = (code: string) =>
+  codeToHtml(code, { lang: 'tsx', theme: 'vesper', transformers: [apiRefs(getApiNames), inlayHints(getApiNames)] })
+
+const playgroundHtml = await highlight(PLAYGROUND_CODE)
+const hookHtml = await highlight(
   `const { slideIndex, next } = usePresentation()
 
 <button onClick={next}>
   Slide {slideIndex + 1}
 </button>`,
-  { lang: 'tsx', theme: 'vesper' },
 )
 
 const quickInstall = 'pnpm dlx @react-slides/cli init my-slides'

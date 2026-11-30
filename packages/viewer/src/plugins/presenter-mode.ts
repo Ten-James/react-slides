@@ -5,6 +5,7 @@ import type {
   PresentationState,
 } from '@react-slides/core';
 
+/** Options for the `presenterMode()` plugin. */
 export interface PresenterModeOptions {
   role?: 'stage' | 'speaker';
   channel?: string;

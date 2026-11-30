@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { getCollection, render } from 'astro:content'
 import { href, sectionOf } from '~/lib/nav'
+import { getApiLinks } from '~/lib/api-links'
 
 const SECTION_LABEL = { guide: 'Guide', api: 'API', examples: 'Examples' } as const
 
@@ -33,7 +34,16 @@ export const GET: APIRoute = async () => {
       }
     }),
   )
-  return new Response(JSON.stringify(index), {
+  const { pages } = await getApiLinks()
+  const reference = pages.map(({ id, entry }) => ({
+    href: href(id),
+    title: entry.name,
+    section: 'API',
+    description: entry.doc,
+    headings: [],
+    text: [entry.signature, ...(entry.members ?? []).map((m) => `${m.name} ${m.doc}`)].join(' '),
+  }))
+  return new Response(JSON.stringify([...index, ...reference]), {
     headers: { 'Content-Type': 'application/json' },
   })
 }

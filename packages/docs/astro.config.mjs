@@ -2,7 +2,10 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
-import { codeFrame } from './src/lib/code-frame.mjs'
+import { apiRefs, codeFrame } from './src/lib/code-frame.mjs'
+import { getApiNames } from './src/lib/api-extract.mjs'
+import { rehypeApiRefs } from './src/lib/rehype-api-refs.mjs'
+import { inlayHints } from './src/lib/inlay-hints.mjs'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
 
@@ -13,8 +16,9 @@ export default defineConfig({
   markdown: {
     shikiConfig: {
       theme: 'vesper',
-      transformers: [codeFrame()],
+      transformers: [apiRefs(getApiNames), inlayHints(getApiNames), codeFrame()],
     },
+    rehypePlugins: [rehypeApiRefs(getApiNames)],
   },
   vite: {
     resolve: {

@@ -7,6 +7,7 @@ import { loadConfig, withUserViteConfig } from '../config.js';
 import { resolveEntry } from '../resolve-entry.js';
 import { reactSlidesPlugin, generateIndexHtml, resolveThemeHref } from '../vite-plugin.js';
 
+/** Options for `build()` and `react-slides build`. */
 export interface BuildOptions {
   out?: string;
   base?: string;

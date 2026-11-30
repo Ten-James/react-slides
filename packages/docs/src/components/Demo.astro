@@ -2,6 +2,9 @@
 import { codeToHtml } from 'shiki'
 import { LiveDemo } from './LiveDemo'
 import { DEMOS } from './demo-registry'
+import { apiRefs } from '~/lib/code-frame.mjs'
+import { getApiNames } from '~/lib/api-extract.mjs'
+import { inlayHints } from '~/lib/inlay-hints.mjs'
 
 interface Props {
   /** Demo identifier from `demo-registry.tsx`. Its source fills the Code tab. */
@@ -23,7 +26,7 @@ if (demoId != null && !(demoId in DEMOS)) {
 const code = Astro.props.code ?? (demoId != null ? DEMOS[demoId]!.code : undefined)
 if (code == null) throw new Error('<Demo> needs a demoId or code.')
 
-const html = await codeToHtml(code, { lang: language, theme: 'vesper' })
+const html = await codeToHtml(code, { lang: language, theme: 'vesper', transformers: [apiRefs(getApiNames), inlayHints(getApiNames)] })
 const id = `demo-${Math.random().toString(36).slice(2, 9)}`
 const hasPreview = demoId != null
 ---
@@ -198,6 +201,7 @@ const hasPreview = demoId != null
   .demo-code {
     max-height: 34rem;
     overflow: auto;
+    overscroll-behavior: none;
     background: var(--code-bg);
   }
 

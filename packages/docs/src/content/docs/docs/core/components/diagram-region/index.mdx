@@ -6,7 +6,7 @@ import { ApiTable } from '~/components/ApiTable'
 
 Marks a region inside a `<DiagramStepper>` diagram.
 
-<ApiTable client:load rows={[
+<ApiTable rows={[
   { name: "id", type: "string", required: true, description: "Region ID referenced in diagram steps." },
   { name: "children", type: "ReactNode", required: true, description: "SVG or DOM content for this region." },
   { name: "as", type: "'g' | 'div'", default: "'g'", description: "Element to render." },

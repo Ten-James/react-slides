@@ -9,7 +9,7 @@ Step-gated child. Auto-assigns a step number based on render order. Pass `step` 
 
 <Demo demoId="core-fragment-explicit" />
 
-<ApiTable client:load rows={[
+<ApiTable rows={[
   { name: "children", type: "ReactNode", required: true, description: "Content shown when active." },
   { name: "step", type: "number | number[]", description: "Step(s) on which the fragment is visible. Auto-inferred if omitted." },
   { name: "exit", type: "number", description: "Step on which the fragment disappears." },

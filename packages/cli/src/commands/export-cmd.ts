@@ -21,6 +21,7 @@ async function mergePdfs(inputPaths: string[], outputPath: string): Promise<void
   fs.writeFileSync(outputPath, await merged.save());
 }
 
+/** Options for `exportPresentation()` and `react-slides export`. */
 export interface ExportOptions {
   format?: 'pdf' | 'html';
   out?: string;
@@ -28,6 +29,7 @@ export interface ExportOptions {
   height?: number;
 }
 
+/** Exports the deck to PDF (needs Playwright) or static HTML. Same as `react-slides export`. */
 export async function exportPresentation(
   entry?: string,
   options: ExportOptions = {},

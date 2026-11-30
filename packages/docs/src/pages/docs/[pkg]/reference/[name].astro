@@ -1,0 +1,128 @@
+---
+import type { MarkdownHeading } from 'astro'
+import { codeToHtml } from 'shiki'
+import DocsPage from '~/layouts/DocsPage.astro'
+import MemberTree from '~/components/docs/MemberTree.astro'
+import { getApiLinks, type ReferencePage } from '~/lib/api-links'
+import { getApiNames, type ApiEntry } from '~/lib/api-extract.mjs'
+import { apiRefs, codeFrame } from '~/lib/code-frame.mjs'
+
+export async function getStaticPaths() {
+  const { pages } = await getApiLinks()
+  return pages.map((page) => ({ params: { pkg: page.pkgDir, name: page.slug }, props: { page } }))
+}
+
+const { page } = Astro.props as { page: ReferencePage }
+const { entry, alsoOn } = page
+const { links, usedBy } = await getApiLinks()
+
+/** Split on commas that are not inside (), <>, [] or {}. */
+function splitTopLevel(text: string): string[] {
+  const parts: string[] = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if ('(<[{'.includes(c!)) depth++
+    else if (')>]}'.includes(c!) && text[i - 1] !== '=') depth--
+    else if (c === ',' && depth === 0) {
+      parts.push(text.slice(start, i).trim())
+      start = i + 1
+    }
+  }
+  parts.push(text.slice(start).trim())
+  return parts.filter(Boolean)
+}
+
+/** Readable TypeScript for the Definition block. */
+function definition(e: ApiEntry): string {
+  if (e.members?.length && (e.kind === 'interface' || e.kind === 'type')) {
+    const head = e.kind === 'interface' ? `${e.signature} {` : e.signature.replace('{ … }', '{')
+    return [head, ...e.members.map((m) => `  ${m.name}${m.optional ? '?' : ''}: ${m.type}`), '}'].join('\n')
+  }
+  const fn = /^function (\w+(?:<[^(]*>)?)\((.*)\): (.*)$/.exec(e.signature)
+  if (fn && e.signature.length > 72) {
+    const params = splitTopLevel(fn[2]!)
+    return `function ${fn[1]!}(\n${params.map((p) => `  ${p},`).join('\n')}\n): ${fn[3]!}`
+  }
+  return e.signature
+}
+
+const highlight = (code: string) =>
+  codeToHtml(code, { lang: 'ts', theme: 'vesper', transformers: [apiRefs(getApiNames), codeFrame()] })
+
+const typeOnly = ['interface', 'type'].includes(entry.kind)
+const importHtml = await highlight(`import ${typeOnly ? 'type ' : ''}{ ${entry.name} } from '${entry.pkg}'`)
+const definitionHtml = await highlight(definition(entry))
+const users = (usedBy.get(entry.name) ?? []).filter((u) => links.has(u.name))
+
+const KIND_LABEL: Record<string, string> = {
+  component: 'Component',
+  hook: 'Hook',
+  function: 'Function',
+  class: 'Class',
+  interface: 'Interface',
+  type: 'Type',
+  const: 'Constant',
+}
+
+const headings: MarkdownHeading[] = [
+  { depth: 2, slug: 'import', text: 'Import' },
+  { depth: 2, slug: 'definition', text: 'Definition' },
+  ...(entry.members?.length ? [{ depth: 2, slug: 'members', text: entry.membersLabel ?? 'Members' }] : []),
+  ...(users.length ? [{ depth: 2, slug: 'used-by', text: 'Used by' }] : []),
+]
+---
+
+<DocsPage
+  id={page.id}
+  title={entry.name}
+  description={entry.doc || undefined}
+  headings={headings}
+  kicker={`${KIND_LABEL[entry.kind] ?? entry.kind} in ${entry.pkg}`}
+>
+  <h2 id="import">Import</h2>
+  <Fragment set:html={importHtml} />
+
+  <h2 id="definition">Definition</h2>
+  <Fragment set:html={definitionHtml} />
+  {
+    alsoOn.length > 0 && (
+      <p>
+        Also documented on{' '}
+        {alsoOn.map((p, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={p.href}>{p.title}</a>
+          </>
+        ))}<span>.</span>
+      </p>
+    )
+  }
+
+  {
+    entry.members?.length ? (
+      <>
+        <h2 id="members">{entry.membersLabel ?? 'Members'}</h2>
+        <MemberTree members={entry.members} links={links} />
+      </>
+    ) : null
+  }
+
+  {
+    users.length > 0 && (
+      <>
+        <h2 id="used-by">Used by</h2>
+        <ul class="used-by not-prose">
+          {users.map((u) => (
+            <li>
+              <a class="api-ref" data-api={u.name} href={links.get(u.name)!.href}>
+                {u.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</DocsPage>

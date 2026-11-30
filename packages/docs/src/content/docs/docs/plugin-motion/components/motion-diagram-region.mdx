@@ -6,7 +6,7 @@ import { ApiTable } from '~/components/ApiTable'
 
 Drop-in replacement for core's `<DiagramRegion>` with Framer Motion animations.
 
-<ApiTable client:load rows={[
+<ApiTable rows={[
   { name: "id", type: "string", required: true, description: "Region ID." },
   { name: "children", type: "ReactNode", required: true, description: "SVG / DOM content." },
   { name: "as", type: "'g' | 'div'", default: "'g'", description: "Element to render." },

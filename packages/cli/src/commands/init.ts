@@ -1,6 +1,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 
+/** Options for `init()` and `react-slides init`. */
 export interface InitOptions {
   template?: 'minimal' | 'full';
 }
