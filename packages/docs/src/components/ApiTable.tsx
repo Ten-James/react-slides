@@ -12,6 +12,26 @@ export interface ApiTableProps {
   rows: ApiRow[]
 }
 
+/**
+ * Splits a type string so every identifier can become a popover trigger.
+ * The popover script marks the ones that name a public API.
+ */
+function TypeText({ type }: { type: string }) {
+  return (
+    <>
+      {type.split(/([A-Za-z_$][\w$]*)/).map((part, i) =>
+        i % 2 === 1 && /^[A-Z]/.test(part) ? (
+          <span key={i} data-api-maybe={part}>
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  )
+}
+
 /** Renders a typed prop / option table. Collapses into cards on phones. */
 export function ApiTable({ rows }: ApiTableProps) {
   return (
@@ -35,7 +55,9 @@ export function ApiTable({ rows }: ApiTableProps) {
             </td>
             <td>
               <span className="api-label">Type</span>
-              <code className="api-type">{row.type}</code>
+              <code className="api-type">
+                <TypeText type={row.type} />
+              </code>
             </td>
             <td>
               <span className="api-label">Default</span>

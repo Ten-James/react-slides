@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 
+/** Props for `<TitleLayout>`. */
 export interface TitleLayoutProps {
   children: ReactNode
   subtitle?: ReactNode
@@ -8,6 +9,7 @@ export interface TitleLayoutProps {
   style?: CSSProperties
 }
 
+/** Cover slide: centred title, optional subtitle below and a footer pinned to the bottom. */
 export function TitleLayout({
   children,
   subtitle,

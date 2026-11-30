@@ -6,7 +6,7 @@ import { ApiTable } from '~/components/ApiTable'
 
 Persistent top bar — title, logo, slide number.
 
-<ApiTable client:load rows={[
+<ApiTable rows={[
   { name: "title", type: "string", description: "Center text." },
   { name: "logo", type: "ReactNode", description: "Left-side logo." },
   { name: "showSlideNumber", type: "boolean", default: "false", description: "Render \"current / total\" on the right." },

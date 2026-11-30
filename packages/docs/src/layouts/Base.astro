@@ -44,7 +44,7 @@ const desc = description ?? 'A React framework for presentations. Slides are com
       })()
     </script>
   </head>
-  <body>
+  <body data-base={base}>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header sections={sections} current={section} />
 
@@ -56,6 +56,10 @@ const desc = description ?? 'A React framework for presentations. Slides are com
     <slot />
 
     <SearchDialog client:idle indexUrl={`${base}search.json`} />
+
+    <script>
+      import '~/scripts/api-popover'
+    </script>
 
     <script>
       // Color scheme toggle
@@ -98,7 +102,11 @@ const desc = description ?? 'A React framework for presentations. Slides are com
       document.addEventListener('click', async (e) => {
         const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]')
         if (!btn) return
-        const text = btn.dataset.code ?? btn.closest('.code-frame')?.querySelector('pre')?.textContent ?? ''
+        const pre = btn.closest('.code-frame')?.querySelector('pre')
+        // Type hints are display-only; leave them out of the copied code
+        const clean = pre?.cloneNode(true) as HTMLElement | undefined
+        clean?.querySelectorAll('.inlay-hint').forEach((h) => h.remove())
+        const text = btn.dataset.code ?? clean?.textContent ?? ''
         // Buttons with nested markup mark the text to swap with [data-copy-label]
         const target =
           btn.querySelector<HTMLElement>('[data-copy-label]') ?? (btn.children.length === 0 ? btn : null)

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 
+/** Props for `<TwoColumnLayout>`. */
 export interface TwoColumnLayoutProps {
   left: ReactNode
   right: ReactNode
@@ -10,6 +11,7 @@ export interface TwoColumnLayoutProps {
   style?: CSSProperties
 }
 
+/** Two grid columns on one shared background, with a configurable ratio. */
 export function TwoColumnLayout({
   left,
   right,

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { usePresentation } from '@react-slides/core'
 
+/** Props for `<ProgressBar>`. */
 export interface ProgressBarProps {
   position?: 'top' | 'bottom'
   height?: number | string
@@ -9,6 +10,7 @@ export interface ProgressBarProps {
   style?: CSSProperties
 }
 
+/** Thin bar showing how far through the deck you are. Pin it to the top or bottom. */
 export function ProgressBar({
   position = 'bottom',
   height = 4,

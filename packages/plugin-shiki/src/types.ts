@@ -1,3 +1,4 @@
+/** Options for `useShikiHighlighter()`: one theme or a light/dark pair, and languages to preload. */
 export interface ShikiConfig {
   /** Single theme name. Defaults to 'github-dark'. */
   theme?: string

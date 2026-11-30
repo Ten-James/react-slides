@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { loadConfig, withUserViteConfig } from '../config.js';
 import { SPEAKER_HTML } from '../vite-plugin.js';
 
+/** Options for `preview()` and `react-slides preview`. */
 export interface PreviewOptions {
   port?: number;
   host?: boolean;

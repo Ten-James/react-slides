@@ -7,7 +7,7 @@ import { ApiTable } from '~/components/ApiTable'
 
 <Demo demoId="layout-two-column" />
 
-<ApiTable client:load rows={[
+<ApiTable rows={[
   { name: "left", type: "ReactNode", required: true, description: "Left column." },
   { name: "right", type: "ReactNode", required: true, description: "Right column." },
   { name: "ratio", type: "string", default: "'1fr 1fr'", description: "CSS grid-template-columns." },

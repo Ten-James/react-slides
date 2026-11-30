@@ -4,6 +4,7 @@ import type { ControlAdapter, Plugin } from '@react-slides/core';
 // browser build too, and the package's `browser` export condition resolves
 // `@react-slides/cli` to this file instead of the Node-only programmatic API.
 
+/** Shape of `react-slides.config.ts`. */
 export interface ReactSlidesConfig {
   entry?: string;
   viewport?: { width: number; height: number };

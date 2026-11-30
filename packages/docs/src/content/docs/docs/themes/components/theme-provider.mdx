@@ -14,7 +14,7 @@ import { ThemeProvider, dark } from '@react-slides/themes'
 </ThemeProvider>
 ```
 
-<ApiTable client:load rows={[
+<ApiTable rows={[
   { name: "theme", type: "Theme", required: true, description: "Theme to apply." },
   { name: "children", type: "ReactNode", required: true, description: "Subtree." },
   { name: "reset", type: "boolean", default: "true", description: "Include the bundled reset and default slide typography. Its rules have no extra specificity, so your styles override them; pass false to style slides from scratch." },

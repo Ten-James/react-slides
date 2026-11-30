@@ -66,6 +66,12 @@
   box-sizing: border-box;
 }
 
+/* No rubber-band bounce when scrolling past either end of the page */
+html,
+body {
+  overscroll-behavior: none;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -776,4 +782,130 @@ pre.astro-code {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- API reference pages ---------- */
+
+.member-tree {
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--bg-raised);
+  list-style: none;
+  overflow: hidden;
+}
+
+.member-tree > li {
+  padding: 0.8rem 1.1rem;
+}
+
+.member-tree > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.member-tree.is-nested {
+  margin: 0.6rem 0 0.2rem;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.member-tree.is-nested > li {
+  padding: 0.6rem 0.9rem;
+}
+
+.mt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+summary.mt-head {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.mt-head::-webkit-details-marker {
+  display: none;
+}
+
+summary.mt-head::after {
+  content: '';
+  align-self: center;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-left: auto;
+  border-right: 1.5px solid var(--ink-3);
+  border-bottom: 1.5px solid var(--ink-3);
+  transform: rotate(-45deg);
+  transition: transform 0.2s var(--ease-out);
+}
+
+details[open] > summary.mt-head::after {
+  transform: rotate(45deg);
+}
+
+.mt-name {
+  color: var(--ink);
+  font: 600 0.9rem/1.4 var(--font-mono);
+}
+
+.mt-opt {
+  color: var(--ink-3);
+}
+
+.mt-type {
+  color: var(--ink-2);
+  font: 0.84rem/1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.mt-default {
+  color: var(--ink-3);
+  font-size: 0.8rem;
+}
+
+.mt-default code {
+  font: 0.8rem var(--font-mono);
+}
+
+.mt-doc {
+  margin: 0.3rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.t-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.used-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.used-by a {
+  display: inline-flex;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font: 600 0.82rem/1.2 var(--font-mono);
+  text-decoration: none;
+}
+
+.used-by a:hover {
+  border-color: var(--ink);
+  background: var(--accent-soft);
 }

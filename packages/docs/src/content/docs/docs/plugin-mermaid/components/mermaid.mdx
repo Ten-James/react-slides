@@ -9,7 +9,7 @@ Renders a Mermaid chart. Inside a `DiagramStepper`, the nodes/edges listed in `r
 
 <Demo demoId="mermaid-flow" />
 
-<ApiTable client:load rows={[
+<ApiTable rows={[
   { name: "chart", type: "string", required: true, description: "Mermaid chart definition." },
   { name: "regionMap", type: "Record<string, string>", description: "Map Mermaid node/edge IDs to DiagramStepper region IDs. Unmapped elements stay visible." },
   { name: "config", type: "Record<string, unknown>", description: "Pass-through Mermaid configuration." },

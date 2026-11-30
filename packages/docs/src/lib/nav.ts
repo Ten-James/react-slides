@@ -1,4 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
+import { href } from './paths'
+import { getApiLinks, type ReferencePage } from './api-links'
 
 export interface NavLink {
   kind: 'link'
@@ -53,9 +55,7 @@ const PACKAGES = [
   'plugin-motion',
 ]
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
-
-export const href = (id: string) => (id === '' ? base : `${base}${id}/`)
+export { href } from './paths'
 
 /** Identifiers, components and commands read better in mono. */
 export const isCodeLabel = (label: string) =>
@@ -69,7 +69,7 @@ function link(entry: CollectionEntry<'docs'>, label = entry.data.title): NavLink
 }
 
 /** Mirrors the folder layout under `docs/<pkg>/` into a nested group tree. */
-function autogenerate(pkg: string, entries: CollectionEntry<'docs'>[]): NavItem[] {
+function autogenerate(pkg: string, entries: CollectionEntry<'docs'>[], refs: ReferencePage[]): NavItem[] {
   const prefix = `docs/${pkg}`
   type Tree = { links: [string, NavLink][]; groups: Map<string, Tree> }
   const root: Tree = { links: [], groups: new Map() }
@@ -103,11 +103,41 @@ function autogenerate(pkg: string, entries: CollectionEntry<'docs'>[]): NavItem[
       })),
   ]
 
-  return [...(overview ? [overview] : []), ...flatten(root)]
+  return [...(overview ? [overview] : []), ...flatten(root), ...referenceGroup(refs.filter((r) => r.pkgDir === pkg))]
+}
+
+const KIND_GROUPS: [string, string[]][] = [
+  ['Components', ['component']],
+  ['Functions', ['function', 'hook', 'class']],
+  ['Types', ['interface', 'type']],
+  ['Constants', ['const']],
+]
+
+/** Generated reference pages, split by kind when there are enough of them. */
+function referenceGroup(refs: ReferencePage[]): NavGroup[] {
+  if (refs.length === 0) return []
+  const toLink = (r: ReferencePage): NavLink => ({
+    kind: 'link',
+    id: r.id,
+    label: r.entry.name,
+    href: href(r.id),
+    code: true,
+  })
+  const sorted = [...refs].sort((a, b) => a.entry.name.localeCompare(b.entry.name))
+  const buckets = KIND_GROUPS.map(([label, kinds]) => ({
+    label,
+    items: sorted.filter((r) => kinds.includes(r.entry.kind)).map(toLink),
+  })).filter((b) => b.items.length > 0)
+  const items: NavItem[] =
+    sorted.length <= 6 || buckets.length === 1
+      ? sorted.map(toLink)
+      : buckets.map((b): NavGroup => ({ kind: 'group', label: b.label, code: false, items: b.items }))
+  return [{ kind: 'group', label: 'Reference', code: false, items }]
 }
 
 export async function getNav(): Promise<NavSection[]> {
   const entries = await getCollection('docs')
+  const { pages: refs } = await getApiLinks()
   const byId = new Map(entries.map((e) => [e.id, e]))
   const pick = (ids: string[]) =>
     ids.flatMap((id) => {
@@ -126,7 +156,7 @@ export async function getNav(): Promise<NavSection[]> {
           kind: 'group',
           label: pkg,
           code: true,
-          items: autogenerate(pkg, entries),
+          items: autogenerate(pkg, entries, refs),
         }),
       ).filter((g) => g.items.length > 0),
     },

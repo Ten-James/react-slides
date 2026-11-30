@@ -8,6 +8,7 @@ import { resolveEntry } from '../resolve-entry.js';
 import { reactSlidesPlugin, generateIndexHtml, resolveThemeHref } from '../vite-plugin.js';
 import { runRestartableServer } from './restartable-server.js';
 
+/** Options for `dev()` and `react-slides dev`. */
 export interface DevOptions {
   port?: number;
   open?: boolean;

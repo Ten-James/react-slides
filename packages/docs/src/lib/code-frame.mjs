@@ -47,3 +47,29 @@ export function codeFrame() {
     },
   }
 }
+
+const CODE_LANGS = new Set(['ts', 'tsx', 'js', 'jsx', 'typescript', 'javascript'])
+
+/**
+ * Shiki transformer: wraps identifiers that name a public API (e.g. `Fragment`,
+ * `usePresentation`) so the docs can show a type popover on hover.
+ * @param {() => Set<string>} getNames
+ */
+export function apiRefs(getNames) {
+  return {
+    name: 'rs-api-refs',
+    span(node) {
+      if (!CODE_LANGS.has(String(this.options.lang))) return
+      const child = node.children[0]
+      if (node.children.length !== 1 || child?.type !== 'text') return
+      const m = /^(\s*)([A-Za-z_$][\w$]*)(\s*)$/.exec(child.value)
+      if (!m || !getNames().has(m[2])) return
+      const ref = el('span', { className: ['api-ref'], dataApi: m[2] }, [text(m[2])])
+      if (!m[1] && !m[3]) {
+        node.children = [ref]
+      } else {
+        node.children = [...(m[1] ? [text(m[1])] : []), ref, ...(m[3] ? [text(m[3])] : [])]
+      }
+    },
+  }
+}

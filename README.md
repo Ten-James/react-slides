@@ -74,3 +74,7 @@ pnpm install
 pnpm dev          # example deck in packages/example
 pnpm docs:dev     # docs at http://localhost:4321/react-slides/
 ```
+
+## License
+
+[MIT](./LICENSE.md)
