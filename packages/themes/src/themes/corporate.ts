@@ -1,29 +1,26 @@
 import { defineTheme } from '../define-theme.js'
+import { scale, slideStyles } from './shared.js'
 
+/** Deep navy on cool white with a confident blue. IBM Plex. */
 export const corporate = defineTheme({
   name: 'corporate',
   variables: {
-    '--rs-bg': '#ffffff',
-    '--rs-fg': '#374151',
-    '--rs-accent': '#1e40af',
-    '--rs-font-heading': '"Inter", system-ui, sans-serif',
-    '--rs-font-body': '"Inter", system-ui, sans-serif',
-    '--rs-font-code': '"JetBrains Mono", "Fira Code", monospace',
-    '--rs-font-size-h1': '3rem',
-    '--rs-font-size-h2': '2.25rem',
-    '--rs-font-size-h3': '1.5rem',
-    '--rs-font-size-body': '1.375rem',
-    '--rs-font-size-code': '0.95rem',
-    '--rs-spacing-slide': '3.5rem',
-    '--rs-radius': '4px',
-    '--rs-code-bg': '#f3f4f6',
-    '--rs-highlight-bg': 'rgba(30, 64, 175, 0.08)',
+    '--rs-bg': '#fbfcfe',
+    '--rs-fg': '#0e1a33',
+    '--rs-accent': '#2459d8',
+    '--rs-font-heading': '"IBM Plex Sans", system-ui, sans-serif',
+    '--rs-font-body': '"IBM Plex Sans", system-ui, sans-serif',
+    '--rs-font-code': '"IBM Plex Mono", ui-monospace, monospace',
+    ...scale,
+    '--rs-heading-weight': '600',
+    '--rs-heading-tracking': '-0.02em',
+    '--rs-radius': '10px',
+    '--rs-code-bg': '#eef2f8',
+    '--rs-highlight-bg': 'rgba(36, 89, 216, 0.1)',
     '--rs-fragment-transition': 'all 0.25s ease',
-    '--rs-muted': '#6b7280',
-    '--rs-border': '#d1d5db',
-    '--rs-shadow': '0 1px 2px rgba(0, 0, 0, 0.05)',
+    '--rs-muted': '#5a6478',
+    '--rs-border': '#dde3ee',
+    '--rs-shadow': '0 12px 32px -20px rgba(14, 26, 51, 0.3)',
   },
-  styles: `
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-  `,
+  styles: slideStyles('family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500'),
 })

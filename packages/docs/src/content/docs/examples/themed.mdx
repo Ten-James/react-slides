@@ -4,64 +4,18 @@ description: Switching themes and overriding individual variables.
 ---
 
 import Demo from '~/components/Demo.astro'
-import { slidesExample } from '~/components/slidesExample'
 
 ## Built-in themes
 
-<Demo
-  demoId="theme-hacker"
-  code={slidesExample(
-    "import { Slide, Fragment } from '@react-slides/core'\nimport { ThemeProvider, hacker } from '@react-slides/themes'",
-    `<ThemeProvider theme={hacker}>
-  <Slide>
-    <h1>Terminal vibes</h1>
-    <Fragment><p>Green on black</p></Fragment>
-  </Slide>
-</ThemeProvider>`,
-  )}
-/>
+<Demo demoId="theme-hacker" />
 
-<Demo
-  demoId="theme-light"
-  code={slidesExample(
-    "import { Slide } from '@react-slides/core'\nimport { ThemeProvider, light } from '@react-slides/themes'",
-    `<ThemeProvider theme={light}>
-  <Slide>
-    <h1>Light theme</h1>
-  </Slide>
-</ThemeProvider>`,
-  )}
-/>
+<Demo demoId="theme-corporate" />
 
 ## Override one variable
 
-```tsx
-import { Slide } from '@react-slides/core'
-import { dark, defineTheme, ThemeProvider } from '@react-slides/themes'
+Spread a built-in theme and change what you need.
 
-const orangeAccent = defineTheme({
-  ...dark,
-  name: 'dark-orange',
-  variables: {
-    ...dark.variables,
-    '--rs-accent': '#ff5722',
-  },
-})
-
-const slides = () => {
-  return (
-    <ThemeProvider theme={orangeAccent}>
-      <>
-        <Slide>
-          <h1>Orange accent</h1>
-        </Slide>
-      </>
-    </ThemeProvider>
-  )
-}
-
-export default slides
-```
+<Demo demoId="theme-override" />
 
 ## Runtime override
 
@@ -96,31 +50,6 @@ export default slides
 
 ## Custom theme
 
-```tsx
-import { Slide } from '@react-slides/core'
-import { defineTheme, ThemeProvider } from '@react-slides/themes'
+Start from a built-in to keep its fonts and type scale, then bring your own colors.
 
-const ocean = defineTheme({
-  name: 'ocean',
-  variables: {
-    '--rs-bg': '#001f3f',
-    '--rs-fg': '#7fdbff',
-    '--rs-accent': '#39cccc',
-    '--rs-muted': '#39476a',
-  },
-})
-
-const slides = () => {
-  return (
-    <ThemeProvider theme={ocean}>
-      <>
-        <Slide>
-          <h1>Ocean</h1>
-        </Slide>
-      </>
-    </ThemeProvider>
-  )
-}
-
-export default slides
-```
+<Demo demoId="theme-custom" />

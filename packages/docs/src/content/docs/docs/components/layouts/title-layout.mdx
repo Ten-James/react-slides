@@ -4,12 +4,8 @@ title: "<TitleLayout>"
 
 import Demo from '~/components/Demo.astro'
 import { ApiTable } from '~/components/ApiTable'
-import { slidesExample } from '~/components/slidesExample'
 
-<Demo
-  demoId="layout-title"
-  code={slidesExample("import { Slide } from '@react-slides/core'\nimport { TitleLayout } from '@react-slides/components'", "<Slide>\n  <TitleLayout subtitle=\"A React meta-framework for presentations\" footer=\"2026\">\n    <h1>react-slides</h1>\n  </TitleLayout>\n</Slide>")}
-/>
+<Demo demoId="layout-title" />
 
 <ApiTable client:load rows={[
   { name: "children", type: "ReactNode", required: true, description: "Title content (typically an h1)." },

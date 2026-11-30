@@ -4,7 +4,6 @@ description: The two-context model, fragment auto-inference, plugins, controls.
 ---
 
 import Demo from '~/components/Demo.astro'
-import { slidesExample } from '~/components/slidesExample'
 
 ## Two contexts
 
@@ -36,18 +35,7 @@ Fragments are step-gated children. They register with `SlideContext` in render o
 
 `CodeStepper`, `CodeDiff` and `DiagramStepper` register their step count the same way. A slide gets as many steps as its longest fragment sequence or stepper; pass `steps` to `<Slide>` to force a number.
 
-<Demo
-  demoId="fragments-auto"
-  code={slidesExample(
-    "import { Slide, Fragment } from '@react-slides/core'",
-    `<Slide>
-  <h2>Auto-inferred steps</h2>
-  <Fragment><p>First</p></Fragment>
-  <Fragment><p>Second</p></Fragment>
-  <Fragment><p>Third</p></Fragment>
-</Slide>`,
-  )}
-/>
+<Demo demoId="fragments-auto" />
 
 `exit` makes a fragment disappear at a later step — useful for replace-in-place reveals.
 

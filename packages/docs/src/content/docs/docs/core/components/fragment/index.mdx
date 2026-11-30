@@ -4,14 +4,10 @@ title: "<Fragment>"
 
 import Demo from '~/components/Demo.astro'
 import { ApiTable } from '~/components/ApiTable'
-import { slidesExample } from '~/components/slidesExample'
 
 Step-gated child. Auto-assigns a step number based on render order. Pass `step` to override.
 
-<Demo
-  demoId="core-fragment-explicit"
-  code={slidesExample("import { Slide, Fragment } from '@react-slides/core'", "<Slide>\n  <Fragment><p>First (step 1)</p></Fragment>\n  <Fragment><p>Second (step 2)</p></Fragment>\n  <Fragment step={2}><p>Also step 2</p></Fragment>\n  <Fragment><p>Third (step 3)</p></Fragment>\n</Slide>")}
-/>
+<Demo demoId="core-fragment-explicit" />
 
 <ApiTable client:load rows={[
   { name: "children", type: "ReactNode", required: true, description: "Content shown when active." },

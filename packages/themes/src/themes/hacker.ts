@@ -1,29 +1,32 @@
 import { defineTheme } from '../define-theme.js'
+import { scale, slideStyles } from './shared.js'
 
+/** Phosphor green on black, prompt-style headings and a blinking cursor. JetBrains Mono. */
 export const hacker = defineTheme({
   name: 'hacker',
   variables: {
-    '--rs-bg': '#0a0a0a',
-    '--rs-fg': '#00ff41',
-    '--rs-accent': '#00ff41',
+    '--rs-bg': '#0a0d0b',
+    '--rs-fg': '#c6f3d2',
+    '--rs-accent': '#3cf07f',
     '--rs-font-heading': '"JetBrains Mono", "Fira Code", monospace',
     '--rs-font-body': '"JetBrains Mono", "Fira Code", monospace',
     '--rs-font-code': '"JetBrains Mono", "Fira Code", monospace',
-    '--rs-font-size-h1': '3rem',
-    '--rs-font-size-h2': '2.25rem',
-    '--rs-font-size-h3': '1.5rem',
-    '--rs-font-size-body': '1.25rem',
-    '--rs-font-size-code': '1rem',
-    '--rs-spacing-slide': '3rem',
-    '--rs-radius': '0px',
-    '--rs-code-bg': '#111111',
-    '--rs-highlight-bg': 'rgba(0, 255, 65, 0.1)',
+    ...scale,
+    '--rs-heading-weight': '700',
+    '--rs-heading-tracking': '-0.02em',
+    '--rs-heading-prefix': "'> '",
+    '--rs-subheading-prefix': "'# '",
+    '--rs-heading-cursor': "'_'",
+    '--rs-font-size-h1': '4.5rem',
+    '--rs-font-size-h2': '3.25rem',
+    '--rs-font-size-body': '1.75rem',
+    '--rs-radius': '2px',
+    '--rs-code-bg': '#0f1712',
+    '--rs-highlight-bg': 'rgba(60, 240, 127, 0.12)',
     '--rs-fragment-transition': 'all 0.2s ease',
-    '--rs-muted': '#00cc33',
-    '--rs-border': '#1a3a1a',
-    '--rs-shadow': '0 0 8px rgba(0, 255, 65, 0.15)',
+    '--rs-muted': '#5e9c72',
+    '--rs-border': '#1d2e23',
+    '--rs-shadow': '0 0 0 1px rgba(60, 240, 127, 0.12)',
   },
-  styles: `
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
-  `,
+  styles: slideStyles('family=JetBrains+Mono:wght@400..700'),
 })

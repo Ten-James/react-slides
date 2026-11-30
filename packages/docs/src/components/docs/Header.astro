@@ -1,0 +1,190 @@
+---
+import { GithubLogoIcon, ListIcon, MagnifyingGlassIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
+import Logo from './Logo.astro'
+import type { NavSection } from '~/lib/nav'
+
+interface Props {
+  sections: NavSection[]
+  current?: NavSection['key']
+}
+
+const { sections, current } = Astro.props
+const home = import.meta.env.BASE_URL
+---
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <button type="button" class="icon-btn menu-btn" data-drawer-toggle aria-label="Open navigation" aria-expanded="false">
+      <ListIcon size={22} />
+    </button>
+
+    <a href={home} class="home-link" aria-label="react-slides home"><Logo /></a>
+
+    <nav class="section-nav" aria-label="Sections">
+      {
+        sections.map((s) => (
+          <a href={s.href} aria-current={s.key === current ? 'page' : undefined}>
+            {s.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-search-open aria-label="Search docs">
+        <MagnifyingGlassIcon size={17} weight="bold" />
+        <span class="search-trigger-label">Search docs</span>
+        <kbd class="search-trigger-kbd">/</kbd>
+      </button>
+      <button type="button" class="icon-btn" data-scheme-toggle aria-label="Toggle dark mode">
+        <span class="scheme-icon scheme-icon-light"><MoonIcon size={20} /></span>
+        <span class="scheme-icon scheme-icon-dark"><SunIcon size={20} /></span>
+      </button>
+      <a class="icon-btn github-link" href="https://github.com/Ten-James/react-slides" aria-label="GitHub repository">
+        <GithubLogoIcon size={20} />
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: var(--header-h);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header {
+      background: var(--bg);
+      backdrop-filter: none;
+    }
+  }
+
+  .site-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(0.75rem, 2.5vw, 1.5rem);
+  }
+
+  .home-link {
+    display: inline-flex;
+    padding: 0.35rem 0.25rem;
+    text-decoration: none;
+    border-radius: 999px;
+  }
+
+  .menu-btn {
+    margin-left: -0.35rem;
+  }
+
+  .section-nav {
+    display: none;
+    gap: 0.25rem;
+    margin-left: 1.25rem;
+  }
+
+  .section-nav a {
+    position: relative;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .section-nav a:hover {
+    background: var(--bg-sunken);
+    color: var(--ink);
+  }
+
+  .section-nav a[aria-current='page'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+  }
+
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 2.5rem;
+    padding: 0 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font: 500 0.88rem/1 var(--font-text);
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+
+  .search-trigger-label,
+  .search-trigger-kbd {
+    display: none;
+  }
+
+  .search-trigger:hover {
+    background: var(--bg-sunken);
+  }
+
+  .scheme-icon {
+    display: inline-flex;
+  }
+
+  .scheme-icon-dark,
+  :global(:root[data-scheme='dark']) .scheme-icon-light {
+    display: none;
+  }
+
+  :global(:root[data-scheme='dark']) .scheme-icon-dark {
+    display: inline-flex;
+  }
+
+  @media (min-width: 48rem) {
+    .section-nav {
+      display: flex;
+    }
+    .search-trigger {
+      min-width: 13rem;
+      margin-right: 0.35rem;
+      border-color: var(--line);
+      background: var(--bg-raised);
+      color: var(--ink-3);
+    }
+    .search-trigger-label {
+      display: inline;
+    }
+    .search-trigger-kbd {
+      display: inline;
+      margin-left: auto;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .menu-btn {
+      display: none;
+    }
+  }
+</style>

@@ -4,23 +4,10 @@ description: Animated reveals with Framer Motion presets.
 ---
 
 import Demo from '~/components/Demo.astro'
-import { slidesExample } from '~/components/slidesExample'
 
 ## Built-in presets
 
-<Demo
-  demoId="motion-presets"
-  code={slidesExample(
-    "import { Slide } from '@react-slides/core'\nimport { MotionFragment, fadeIn, slideUp, slideLeft, scaleIn, blur } from '@react-slides/plugin-motion'",
-    `<Slide>
-  <MotionFragment animation={fadeIn}><p>fadeIn</p></MotionFragment>
-  <MotionFragment animation={slideUp}><p>slideUp</p></MotionFragment>
-  <MotionFragment animation={slideLeft}><p>slideLeft</p></MotionFragment>
-  <MotionFragment animation={scaleIn}><p>scaleIn</p></MotionFragment>
-  <MotionFragment animation={blur}><p>blur</p></MotionFragment>
-</Slide>`,
-  )}
-/>
+<Demo demoId="motion-presets" />
 
 ## Custom preset
 

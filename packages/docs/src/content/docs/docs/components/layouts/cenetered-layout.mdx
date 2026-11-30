@@ -5,14 +5,10 @@ description: "Pre-built layouts and slide chrome."
 
 import Demo from '~/components/Demo.astro'
 import { ApiTable } from '~/components/ApiTable'
-import { slidesExample } from '~/components/slidesExample'
 
 All components honor `--rs-bg`, `--rs-fg`, and other theme variables.
 
-<Demo
-  demoId="layout-centered"
-  code={slidesExample("import { Slide } from '@react-slides/core'\nimport { CenteredLayout } from '@react-slides/components'", "<Slide layout={CenteredLayout}>\n  <h1>Centered</h1>\n  <p>Vertically + horizontally.</p>\n</Slide>")}
-/>
+<Demo demoId="layout-centered" />
 
 <ApiTable client:load rows={[
   { name: "children", type: "ReactNode", required: true, description: "Centered content." },

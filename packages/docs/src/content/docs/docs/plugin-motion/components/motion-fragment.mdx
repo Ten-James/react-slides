@@ -4,14 +4,10 @@ title: "<MotionFragment>"
 
 import Demo from '~/components/Demo.astro'
 import { ApiTable } from '~/components/ApiTable'
-import { slidesExample } from '~/components/slidesExample'
 
 Drop-in replacement for core's `<Fragment>` with Framer Motion animations. Defaults to `fadeIn`.
 
-<Demo
-  demoId="motion-fragments"
-  code={slidesExample("import { Slide, Fragment } from '@react-slides/core'\nimport { MotionFragment, fadeIn, slideUp, scaleIn } from '@react-slides/plugin-motion'", "<Slide>\n  <MotionFragment animation={fadeIn}><p>fadeIn</p></MotionFragment>\n  <MotionFragment animation={slideUp}><p>slideUp</p></MotionFragment>\n  <MotionFragment animation={scaleIn}><p>scaleIn</p></MotionFragment>\n</Slide>")}
-/>
+<Demo demoId="motion-fragments" />
 
 Inherits all `FragmentProps`, plus:
 
